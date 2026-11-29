@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2c3e50">
     <title>Mudasir Ayuba | Computer Engineer</title>
     <meta name="description" content="Portfolio of Mudasir Ayuba, a computer engineer working on full-stack development, UI/UX design, PCB design and system optimization.">
     <link rel="icon" type="image/svg+xml" href="assets/images/muda-logo.svg">
@@ -13,6 +14,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 </head>
 <body class="home">
+    <a class="skip-link" href="#main">Skip to content</a>
     <header>
         <div class="logo"><a href="index.html" class="logo"><img src="assets/images/muda-logo.svg" alt="MUDA's logo" class="logo"></a></div>
         <nav>
@@ -28,9 +30,9 @@
         </div>
     </header>
 
-    <section class="intro">
+    <section class="intro" id="main" tabindex="-1">
         <div class="intro-content">
-            <h1>Hi, I’m Mudasir Ayuba <br><span>‘A Computer Engineer’</span></h1>
+            <h1>Hi, I’m Mudasir Ayuba <br><span data-roles='["A Computer Engineer","A UI/UX Designer","A PCB Designer","A Full-Stack Developer"]'>‘A Computer Engineer’</span></h1>
             <p>"Passionate Computer Engineer focusing on full-stack development, UI/UX Designs, PCB Designs and system optimization. 
             Available for discussions on impactful projects and roles - reach out!".</p>
             <div class="social-links">
@@ -51,6 +53,35 @@
             <img src="assets/images/mo.png" alt="Mudasir Ayuba">
         </div>
     </section>
+
+    <!-- FRONTEND-EXTRAS:HIGHLIGHTS:START -->
+    <section class="highlights" aria-label="At a glance">
+        <div class="hl-stats">
+            <div class="hl-stat">
+                <span class="hl-num" data-count="10" data-suffix="+">10+</span>
+                <span class="hl-label">Years of experience</span>
+            </div>
+            <div class="hl-stat">
+                <span class="hl-num" data-count="3">3</span>
+                <span class="hl-label">Disciplines: software, hardware and design</span>
+            </div>
+        </div>
+        <div class="hl-tools">
+            <p class="hl-title">Tools I work with</p>
+            <ul class="hl-tools-list">
+                <li class="hl-tool"><i class="fab fa-html5" aria-hidden="true"></i><span>HTML5</span></li>
+                <li class="hl-tool"><i class="fab fa-css3-alt" aria-hidden="true"></i><span>CSS3</span></li>
+                <li class="hl-tool"><i class="fab fa-js" aria-hidden="true"></i><span>JavaScript</span></li>
+                <li class="hl-tool"><i class="fab fa-python" aria-hidden="true"></i><span>Python</span></li>
+                <li class="hl-tool"><i class="fab fa-react" aria-hidden="true"></i><span>React</span></li>
+                <li class="hl-tool"><i class="fab fa-node-js" aria-hidden="true"></i><span>Node.js</span></li>
+                <li class="hl-tool"><i class="fab fa-git-alt" aria-hidden="true"></i><span>Git</span></li>
+                <li class="hl-tool"><i class="fab fa-figma" aria-hidden="true"></i><span>Figma</span></li>
+                <li class="hl-tool"><i class="fas fa-microchip" aria-hidden="true"></i><span>KiCad</span></li>
+            </ul>
+        </div>
+    </section>
+    <!-- FRONTEND-EXTRAS:HIGHLIGHTS:END -->
 
     <section class="experiences">
         <h2>Expertise and Experience</h2>

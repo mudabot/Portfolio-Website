@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<!-- FRONTEND-EXTRAS:404 -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#2c3e50">
+    <meta name="robots" content="noindex">
+    <title>Page not found | Mudasir Ayuba</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root { --accent: #f39c12; color-scheme: light dark; }
+        * { box-sizing: border-box; }
+        body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px;
+               font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+               background: #e7e6e6; color: #2c3e50; text-align: center; line-height: 1.7; }
+        main { max-width: 520px; }
+        .code { margin: 0; font-family: 'Space Grotesk', 'Poppins', sans-serif; font-weight: 700; font-size: clamp(5rem, 22vw, 9rem); line-height: 1; color: var(--accent); }
+        h1 { margin: 10px 0; font-family: 'Space Grotesk', 'Poppins', sans-serif; font-size: 1.75rem; }
+        p { margin: 0 0 28px; color: #555; }
+        .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+        a { display: inline-block; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 500; }
+        .primary { background: var(--accent); color: #fff; }
+        .primary:hover { background: #e67e22; }
+        .secondary { border: 2px solid var(--accent); color: inherit; }
+        .secondary:hover { background: rgba(243,156,18,.12); }
+        @media (prefers-color-scheme: dark) { body { background: #1a1a1a; color: #fff; } p { color: #bbb; } }
+    </style>
+</head>
+<body>
+    <main>
+        <p class="code" aria-hidden="true">404</p>
+        <h1>This page doesn't exist</h1>
+        <p>The link may be broken, or the page may have moved. Let's get you back on track.</p>
+        <div class="actions">
+            <a class="primary" href="index.html" data-href="index.html">Back to home</a>
+            <a class="secondary" href="pages/projects.html" data-href="pages/projects.html">See my projects</a>
+            <a class="secondary" href="pages/contact.html" data-href="pages/contact.html">Contact me</a>
+        </div>
+    </main>
+    <script>
+        // Works from any missing URL depth, and on GitHub Pages project sites (user.github.io/repo/)
+        (function () {
+            var seg = location.pathname.split('/').filter(Boolean), base = '/';
+            if (/github\.io$/.test(location.hostname) && seg.length) base = '/' + seg[0] + '/';
+            document.querySelectorAll('[data-href]').forEach(function (a) { a.href = base + a.getAttribute('data-href'); });
+        })();
+    </script>
+</body>
+</html>

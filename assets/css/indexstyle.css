@@ -1317,3 +1317,501 @@ a.platform-btn:focus-visible i {
     }
 }
 /* ABOUT-V2:END */
+
+/* FRONTEND-EXTRAS:START */
+/* ---- skip link (keyboard users) ---- */
+.skip-link {
+    position: absolute;
+    top: 8px;
+    left: -9999px;
+    z-index: 3000;
+    padding: 10px 16px;
+    border-radius: 6px;
+    background-color: var(--accent);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.skip-link:focus {
+    left: 8px;
+}
+
+/* ---- header shadow once scrolled ---- */
+header {
+    transition: box-shadow 0.3s ease;
+}
+
+header.scrolled {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+/* ---- back to top ---- */
+.back-to-top {
+    position: fixed;
+    right: 2rem;
+    bottom: 5.5rem; /* sits above the theme toggle */
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--accent);
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease, background-color 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+.back-to-top:hover,
+.back-to-top:focus-visible {
+    background-color: #e67e22;
+}
+
+/* ---- scroll reveal (uses the separate "translate" property so card hover effects keep working) ---- */
+@media (prefers-reduced-motion: no-preference) {
+    .reveal {
+        opacity: 0;
+        translate: 0 24px;
+        transition: opacity 0.6s ease var(--reveal-delay, 0ms), translate 0.6s ease var(--reveal-delay, 0ms),
+            transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .reveal.is-visible {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+/* ---- hero typing cursor ---- */
+.intro h1 span.typing::after {
+    content: "";
+    display: inline-block;
+    width: 2px;
+    height: 0.9em;
+    margin-left: 3px;
+    vertical-align: -0.1em;
+    background-color: var(--accent);
+    animation: caret-blink 1s steps(1) infinite;
+}
+
+@keyframes caret-blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* ---- highlights: stats + tools strip (homepage) ---- */
+.highlights {
+    padding: 50px var(--side-pad) 10px;
+    text-align: center;
+}
+
+.hl-stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px 70px;
+    margin-bottom: 40px;
+}
+
+.hl-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 160px;
+}
+
+.hl-num {
+    font-family: var(--font-heading);
+    font-size: var(--fs-display);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--accent);
+}
+
+.hl-label {
+    max-width: 220px;
+    margin-top: 6px;
+    font-size: var(--fs-small);
+    color: #555;
+}
+
+.dark-theme .hl-label {
+    color: #bbb;
+}
+
+.hl-title {
+    margin: 0 0 20px;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #7f8c8d;
+}
+
+.hl-tools-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px 12px;
+    max-width: var(--content-max);
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+}
+
+.hl-tool {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 96px;
+    padding: 14px 6px;
+    border-radius: 10px;
+    color: #2c3e50;
+    font-size: var(--fs-xs);
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.hl-tool i {
+    font-size: 2rem;
+    color: #2c3e50;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.hl-tool:hover {
+    background-color: rgba(243, 156, 18, 0.12);
+}
+
+.hl-tool:hover i {
+    color: var(--accent);
+    transform: scale(1.15);
+}
+
+.dark-theme .hl-tool,
+.dark-theme .hl-tool i {
+    color: #eee;
+}
+
+.dark-theme .hl-tool:hover i {
+    color: var(--accent);
+}
+
+/* ---- testimonials carousel ---- */
+.testimonials {
+    padding: 30px var(--gutter) 50px;
+    text-align: center;
+}
+
+.testimonials h2 {
+    margin-top: 0;
+    margin-bottom: 30px;
+    color: #2c3e50;
+}
+
+.dark-theme .testimonials h2 {
+    color: var(--accent);
+}
+
+.t-carousel {
+    position: relative;
+    max-width: 820px;
+    margin: 0 auto;
+}
+
+.t-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.t-track::-webkit-scrollbar {
+    display: none;
+}
+
+.t-slide {
+    flex: 0 0 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 36px 56px;
+    scroll-snap-align: center;
+    border-radius: 8px;
+    background-color: #fff;
+    color: #333;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.dark-theme .t-slide {
+    background-color: #2c3e50;
+    color: #eee;
+}
+
+.t-slide blockquote {
+    margin: 0 0 20px;
+    font-size: var(--fs-lead);
+    font-style: italic;
+    line-height: 1.7;
+}
+
+.t-slide blockquote::before {
+    content: "\201C";
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    line-height: 1;
+    color: var(--accent);
+}
+
+.t-slide figcaption strong {
+    display: block;
+    font-family: var(--font-heading);
+    color: #2c3e50;
+}
+
+.dark-theme .t-slide figcaption strong {
+    color: var(--accent);
+}
+
+.t-slide figcaption span {
+    font-size: var(--fs-small);
+    color: #7f8c8d;
+}
+
+.t-nav {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--accent);
+    color: #fff;
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: background-color 0.3s ease, opacity 0.3s ease;
+}
+
+.t-nav:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.t-prev { left: -1.25rem; }
+.t-next { right: -1.25rem; }
+
+.t-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.t-dots button {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: #bdc3c7;
+    cursor: pointer;
+}
+
+.t-dots button.active {
+    background-color: var(--accent);
+}
+
+/* ---- projects page: tab for the section you are reading ---- */
+.project-categories a.active {
+    color: var(--accent);
+    border-bottom: 2px solid var(--accent);
+}
+
+@media (max-width: 767px) {
+    .back-to-top {
+        right: 1rem;
+        bottom: 4.5rem;
+    }
+
+    .t-slide {
+        padding: 28px 24px;
+    }
+
+    /* phones: swipe the quote or tap the dots; arrows would cover the text */
+    .t-nav {
+        display: none;
+    }
+
+    .hl-tool {
+        width: 84px;
+    }
+}
+
+/* ---- print: About page works as a clean one-page profile ---- */
+@media print {
+    @page {
+        margin: 12mm;
+    }
+
+    header,
+    footer,
+    nav,
+    .theme-toggle,
+    .back-to-top,
+    .skip-link,
+    .call-to-action,
+    .projects-cta,
+    .highlights,
+    .testimonials {
+        display: none !important;
+    }
+
+    body {
+        padding: 0 !important;
+        background: #fff !important;
+        color: #000 !important;
+        font-size: 11pt;
+    }
+
+    * {
+        box-shadow: none !important;
+        text-shadow: none !important;
+    }
+
+    .reveal {
+        opacity: 1 !important;
+        translate: none !important;
+    }
+
+    a {
+        color: #000 !important;
+        text-decoration: none !important;
+    }
+
+    .about-intro,
+    .skills-showcase,
+    .education-certificates {
+        padding: 0 !important;
+        margin: 0 0 6mm !important;
+        background: none !important;
+    }
+
+    .about-intro h1 {
+        margin: 0 0 2mm !important;
+        font-size: 24pt !important;
+    }
+
+    .about-intro .lead-text {
+        margin: 0 0 6mm !important;
+        font-size: 12pt !important;
+    }
+
+    .profile-section {
+        display: grid !important;
+        grid-template-columns: 38mm 1fr !important;
+        gap: 6mm !important;
+        padding: 5mm !important;
+        break-inside: avoid;
+        border: 1px solid #ccc;
+        background: #fff !important;
+    }
+
+    .profile-image {
+        width: 38mm !important;
+        height: 38mm !important;
+        margin: 0 !important;
+    }
+
+    .profile-content,
+    .contact-info {
+        text-align: left !important;
+        overflow-wrap: anywhere;
+    }
+
+    .about-details {
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 0 6mm !important;
+    }
+
+    .profile-content p,
+    .contact-info p,
+    .contact-info li {
+        margin: 0 0 2mm !important;
+        font-size: 10pt !important;
+        line-height: 1.45 !important;
+    }
+
+    .profile-content h2 {
+        margin: 0 0 2mm !important;
+        font-size: 13pt !important;
+    }
+
+    .contact-section {
+        margin-top: 3mm !important;
+        padding: 0 !important;
+    }
+
+    .skills-showcase h2,
+    .philosophy-section h2 {
+        margin: 0 0 3mm !important;
+        font-size: 16pt !important;
+    }
+
+    .skills-intro {
+        display: none !important;
+    }
+
+    .skills-showcase-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 4mm !important;
+    }
+
+    .skill-card {
+        grid-column: auto !important;
+        break-inside: avoid;
+        padding: 3mm !important;
+        border: 1px solid #ccc;
+        background: #fff !important;
+        font-size: 9pt;
+    }
+
+    .skill-card h3 {
+        font-size: 11pt !important;
+    }
+
+    .chip-list li {
+        padding: 2px 8px !important;
+        font-size: 8pt !important;
+    }
+
+    .philosophy-section {
+        break-inside: avoid;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .philosophy-section p {
+        font-size: 10pt !important;
+    }
+
+    .resume-download {
+        display: none !important;
+    }
+}
+/* FRONTEND-EXTRAS:END */

@@ -242,3 +242,193 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 });
+
+/* FRONTEND-EXTRAS:START */
+(function () {
+  "use strict";
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function ready(fn) {
+    if (document.readyState !== "loading") fn();
+    else document.addEventListener("DOMContentLoaded", fn);
+  }
+
+  ready(function () {
+    /* ---- header shadow once the page is scrolled ---- */
+    var header = document.querySelector("header");
+    var backBtn = null;
+    function onScroll() {
+      var y = window.pageYOffset || document.documentElement.scrollTop;
+      if (header) header.classList.toggle("scrolled", y > 10);
+      if (backBtn) backBtn.classList.toggle("visible", y > 500);
+    }
+
+    /* ---- back-to-top button ---- */
+    backBtn = document.createElement("button");
+    backBtn.type = "button";
+    backBtn.className = "back-to-top";
+    backBtn.setAttribute("aria-label", "Back to top");
+    backBtn.innerHTML = '<i class="fas fa-arrow-up" aria-hidden="true"></i>';
+    backBtn.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+    });
+    document.body.appendChild(backBtn);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    /* ---- scroll reveal ---- */
+    if (!reduceMotion && "IntersectionObserver" in window) {
+      var targets = document.querySelectorAll(
+        ".experience-item, .featured-card, .skill-card, .service-card, .project-card, .hl-stat, .hl-tools, " +
+          ".t-carousel, .philosophy-section, .profile-section, .contact-option, .about-details, section > h2"
+      );
+      var revealObserver = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      );
+      targets.forEach(function (el, i) {
+        el.classList.add("reveal");
+        el.style.setProperty("--reveal-delay", (i % 3) * 90 + "ms");
+        revealObserver.observe(el);
+      });
+    }
+
+    /* ---- stat counters ---- */
+    var nums = document.querySelectorAll(".hl-num[data-count]");
+    function setNum(el, value) {
+      el.textContent = value + (el.getAttribute("data-suffix") || "");
+    }
+    if (nums.length) {
+      if (reduceMotion || !("IntersectionObserver" in window)) {
+        nums.forEach(function (el) { setNum(el, el.getAttribute("data-count")); });
+      } else {
+        var countObserver = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              var el = entry.target, end = parseInt(el.getAttribute("data-count"), 10), start = null;
+              countObserver.unobserve(el);
+              function step(ts) {
+                if (start === null) start = ts;
+                var p = Math.min((ts - start) / 1200, 1);
+                setNum(el, Math.round(end * (1 - Math.pow(1 - p, 3))));
+                if (p < 1) requestAnimationFrame(step);
+              }
+              setNum(el, 0);
+              requestAnimationFrame(step);
+            });
+          },
+          { threshold: 0.6 }
+        );
+        nums.forEach(function (el) { countObserver.observe(el); });
+      }
+    }
+
+    /* ---- rotating hero subtitle (typing effect) ---- */
+    var roleEl = document.querySelector(".intro h1 span[data-roles]");
+    if (roleEl && !reduceMotion) {
+      var roles;
+      try { roles = JSON.parse(roleEl.getAttribute("data-roles")); } catch (e) { roles = null; }
+      if (roles && roles.length > 1) {
+        var wrap = function (r) { return "\u2018" + r + "\u2019"; };
+        var reserve = function () {
+          roleEl.style.minWidth = "";
+          roleEl.style.display = "inline-block";
+          var max = 0, keep = roleEl.textContent;
+          roles.forEach(function (r) {
+            roleEl.textContent = wrap(r);
+            max = Math.max(max, roleEl.getBoundingClientRect().width);
+          });
+          roleEl.textContent = keep;
+          roleEl.style.minWidth = Math.ceil(max) + "px";
+        };
+        var run = function () {
+          reserve();
+          var resizeTimer;
+          window.addEventListener("resize", function () {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(reserve, 200);
+          });
+          roleEl.classList.add("typing");
+          var roleIndex = 0, text = roles[0], pos = text.length, deleting = true;
+          function tick() {
+            var delay;
+            roleEl.textContent = wrap(text.slice(0, pos));
+            if (!deleting && pos === text.length) { deleting = true; delay = 1800; }
+            else if (deleting && pos === 0) {
+              deleting = false; roleIndex = (roleIndex + 1) % roles.length; text = roles[roleIndex]; delay = 350;
+            } else { pos += deleting ? -1 : 1; delay = deleting ? 35 : 70; }
+            setTimeout(tick, delay);
+          }
+          setTimeout(tick, 2200);
+        };
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(run); else run();
+      }
+    }
+
+    /* ---- projects page: highlight the tab for the section you are reading ---- */
+    var tabLinks = document.querySelectorAll('.project-categories a[href^="#"]');
+    if (tabLinks.length && "IntersectionObserver" in window) {
+      var byId = {};
+      tabLinks.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
+      var spy = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            tabLinks.forEach(function (a) { a.classList.remove("active"); a.removeAttribute("aria-current"); });
+            var link = byId[entry.target.id];
+            if (link) { link.classList.add("active"); link.setAttribute("aria-current", "true"); }
+          });
+        },
+        { rootMargin: "-35% 0px -60% 0px" }
+      );
+      Object.keys(byId).forEach(function (id) {
+        var sec = document.getElementById(id);
+        if (sec) spy.observe(sec);
+      });
+    }
+
+    /* ---- testimonials carousel ---- */
+    document.querySelectorAll(".t-carousel").forEach(function (car) {
+      var track = car.querySelector(".t-track");
+      var slides = car.querySelectorAll(".t-slide");
+      var prev = car.querySelector(".t-prev"), next = car.querySelector(".t-next");
+      var dots = car.parentElement.querySelector(".t-dots");
+      if (slides.length < 2) {
+        [prev, next, dots].forEach(function (el) { if (el) el.hidden = true; });
+        return;
+      }
+      var go = function (i) {
+        i = Math.max(0, Math.min(slides.length - 1, i));
+        track.scrollTo({ left: slides[i].offsetLeft - track.offsetLeft, behavior: reduceMotion ? "auto" : "smooth" });
+      };
+      var current = function () { return Math.round(track.scrollLeft / track.clientWidth); };
+      var dotEls = [];
+      if (dots) {
+        slides.forEach(function (_, i) {
+          var b = document.createElement("button");
+          b.type = "button"; b.setAttribute("aria-label", "Show testimonial " + (i + 1));
+          b.addEventListener("click", function () { go(i); });
+          dots.appendChild(b); dotEls.push(b);
+        });
+      }
+      var sync = function () {
+        var c = current();
+        dotEls.forEach(function (d, i) { d.classList.toggle("active", i === c); });
+        if (prev) prev.disabled = c === 0;
+        if (next) next.disabled = c === slides.length - 1;
+      };
+      if (prev) prev.addEventListener("click", function () { go(current() - 1); });
+      if (next) next.addEventListener("click", function () { go(current() + 1); });
+      track.addEventListener("scroll", function () { window.requestAnimationFrame(sync); }, { passive: true });
+      sync();
+    });
+  });
+})();
+/* FRONTEND-EXTRAS:END */
