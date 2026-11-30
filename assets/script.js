@@ -432,3 +432,97 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 })();
 /* FRONTEND-EXTRAS:END */
+
+/* CERTS:START */
+(function () {
+  "use strict";
+  var modal = document.getElementById("cert-modal");
+  if (!modal) return;
+  var openers = document.querySelectorAll(".cert-open");
+  var thumbs = [].slice.call(modal.querySelectorAll(".cert-thumb"));
+  var gridWrap = modal.querySelector(".cert-gallery");
+  var viewer = modal.querySelector(".cert-viewer");
+  var stage = modal.querySelector(".cert-stage");
+  var caption = modal.querySelector(".cert-caption");
+  var prev = modal.querySelector(".cert-prev");
+  var next = modal.querySelector(".cert-next");
+  var back = modal.querySelector(".cert-back");
+  var closeBtn = modal.querySelector(".cert-close");
+  var lastFocus = null, index = -1, viewable = [];
+
+  thumbs.forEach(function (t) { if (t.getAttribute("data-type") !== "external") viewable.push(t); });
+
+  function openModal() {
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add("cert-lock");
+    showGrid();
+    closeBtn.focus();
+  }
+  function closeModal() {
+    modal.hidden = true;
+    document.body.classList.remove("cert-lock");
+    stage.innerHTML = "";
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function showGrid() {
+    stage.innerHTML = "";
+    viewer.hidden = true;
+    gridWrap.hidden = false;
+    if (index > -1 && viewable[index]) viewable[index].focus();
+  }
+  function show(i) {
+    index = (i + viewable.length) % viewable.length;
+    var t = viewable[index], type = t.getAttribute("data-type"), src = t.getAttribute("data-src");
+    stage.innerHTML = "";
+    if (type === "image") {
+      var img = new Image();
+      img.src = src; img.alt = t.getAttribute("data-title") || "";
+      stage.appendChild(img);
+    } else {
+      var f = document.createElement("iframe");
+      f.src = src; f.title = t.getAttribute("data-title") || "Document";
+      stage.appendChild(f);
+    }
+    var meta = t.getAttribute("data-meta");
+    caption.innerHTML = "";
+    var strong = document.createElement("strong");
+    strong.textContent = t.getAttribute("data-title") || "";
+    caption.appendChild(strong);
+    if (meta) { var s = document.createElement("span"); s.textContent = meta; caption.appendChild(s); }
+    var single = viewable.length < 2;
+    prev.hidden = single; next.hidden = single;
+    gridWrap.hidden = true; viewer.hidden = false;
+    back.focus();
+  }
+
+  openers.forEach(function (b) { b.addEventListener("click", openModal); });
+  closeBtn.addEventListener("click", closeModal);
+  modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
+  back.addEventListener("click", showGrid);
+  prev.addEventListener("click", function () { show(index - 1); });
+  next.addEventListener("click", function () { show(index + 1); });
+  thumbs.forEach(function (t) {
+    t.addEventListener("click", function () {
+      if (t.getAttribute("data-type") === "external") { window.open(t.getAttribute("data-src"), "_blank", "noopener"); return; }
+      show(viewable.indexOf(t));
+    });
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (modal.hidden) return;
+    if (e.key === "Escape") { e.stopPropagation(); if (!viewer.hidden) showGrid(); else closeModal(); return; }
+    if (!viewer.hidden && viewable.length > 1) {
+      if (e.key === "ArrowLeft") { show(index - 1); return; }
+      if (e.key === "ArrowRight") { show(index + 1); return; }
+    }
+    if (e.key === "Tab") {  // keep focus inside the dialog
+      var f = [].slice.call(modal.querySelectorAll("button, a[href], iframe")).filter(function (el) { return !el.hidden && el.offsetParent !== null; });
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  }, true);
+})();
+/* CERTS:END */
