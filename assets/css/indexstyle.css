@@ -2131,6 +2131,32 @@ body.cert-lock {
     color: #7f8c8d;
 }
 
+.cert-status {
+    margin: 0 0 16px;
+    font-size: var(--fs-small);
+    color: #7f8c8d;
+}
+
+.cert-embed iframe {
+    display: block;
+    width: 100%;
+    height: 60vh;
+    border: none;
+    border-radius: 8px;
+}
+
+.cert-grid:empty {
+    display: none;
+}
+
+.cert-status a {
+    color: var(--accent);
+}
+
+.cert-embed[hidden] {
+    display: none;
+}
+
 @media (max-width: 767px) {
     .cert-dialog {
         padding: 20px 16px;
@@ -2144,3 +2170,52 @@ body.cert-lock {
     }
 }
 /* CERTS:END */
+
+/* ML:START */
+/* four skill cards: two per row (one on mobile) */
+.skills-showcase-grid.four-up {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.skill-badge {
+    margin-left: auto;
+    padding: 2px 10px;
+    border: 1px solid var(--accent);
+    border-radius: 20px;
+    color: var(--accent);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+/* a two-line label ("Machine Learning") should not push the other icons out of line */
+.hl-tools-list {
+    align-items: flex-start;
+}
+
+@media (max-width: 767px) {
+    .skills-showcase-grid.four-up {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media print {
+    .skills-showcase-grid.four-up {
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 3mm !important;
+    }
+
+    .skills-showcase-grid.four-up .skill-card {
+        padding: 2.5mm !important;
+    }
+
+    .skills-showcase-grid.four-up .chip-list li {
+        padding: 1px 6px !important;
+        font-size: 7pt !important;
+    }
+
+    .skill-badge {
+        display: none;
+    }
+}
+/* ML:END */

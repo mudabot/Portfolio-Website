@@ -346,7 +346,7 @@ document.addEventListener("DOMContentLoaded", function () {
             max = Math.max(max, roleEl.getBoundingClientRect().width);
           });
           roleEl.textContent = keep;
-          roleEl.style.minWidth = Math.ceil(max) + "px";
+          roleEl.style.minWidth = Math.ceil(max) + 6 + "px";
         };
         var run = function () {
           reserve();
@@ -439,7 +439,7 @@ document.addEventListener("DOMContentLoaded", function () {
   var modal = document.getElementById("cert-modal");
   if (!modal) return;
   var openers = document.querySelectorAll(".cert-open");
-  var thumbs = [].slice.call(modal.querySelectorAll(".cert-thumb"));
+  var grid = modal.querySelector(".cert-grid");
   var gridWrap = modal.querySelector(".cert-gallery");
   var viewer = modal.querySelector(".cert-viewer");
   var stage = modal.querySelector(".cert-stage");
@@ -448,16 +448,82 @@ document.addEventListener("DOMContentLoaded", function () {
   var next = modal.querySelector(".cert-next");
   var back = modal.querySelector(".cert-back");
   var closeBtn = modal.querySelector(".cert-close");
-  var lastFocus = null, index = -1, viewable = [];
+  var status = modal.querySelector(".cert-status");
+  var embed = modal.querySelector(".cert-embed");
+  var folder = modal.getAttribute("data-drive-folder") || "", key = modal.getAttribute("data-drive-key") || "";
+  var lastFocus = null, index = -1, driveLoaded = false;
 
-  thumbs.forEach(function (t) { if (t.getAttribute("data-type") !== "external") viewable.push(t); });
+  function viewable() {
+    return [].slice.call(modal.querySelectorAll(".cert-thumb")).filter(function (t) { return t.getAttribute("data-type") !== "external"; });
+  }
 
+  /* ---------- Google Drive folder ---------- */
+  function cleanTitle(name) {  // "01- My Certificate_final.pdf" -> "My Certificate final"
+    return name.replace(/\.[A-Za-z0-9]{2,5}$/, "").replace(/^\s*\d{1,3}\s*[-.)_]\s*/, "").replace(/_/g, " ").replace(/\s+/g, " ").trim();
+  }
+  function addDriveItem(file) {
+    var li = document.createElement("li");
+    var btn = document.createElement("button");
+    var isPdf = file.mimeType === "application/pdf", isImg = /^image\//.test(file.mimeType || "");
+    btn.type = "button"; btn.className = "cert-thumb";
+    btn.setAttribute("data-type", isPdf || isImg ? (isImg ? "image" : "frame") : "external");
+    btn.setAttribute("data-title", cleanTitle(file.name));
+    btn.setAttribute("data-meta", file.description || "");
+    btn.setAttribute("data-src", isImg ? "https://drive.google.com/thumbnail?id=" + file.id + "&sz=w1600"
+      : isPdf ? "https://drive.google.com/file/d/" + file.id + "/preview" : (file.webViewLink || "https://drive.google.com/file/d/" + file.id + "/view"));
+    btn.setAttribute("data-fallback", "https://drive.google.com/file/d/" + file.id + "/preview");
+    var media = document.createElement("span"); media.className = "cert-thumb-media";
+    var img = new Image(); img.alt = ""; img.loading = "lazy";
+    img.src = file.thumbnailLink || "https://drive.google.com/thumbnail?id=" + file.id + "&sz=w600";
+    img.onerror = function () { media.innerHTML = '<i class="fas fa-file" aria-hidden="true"></i>'; };
+    media.appendChild(img);
+    var text = document.createElement("span"); text.className = "cert-thumb-text";
+    var strong = document.createElement("strong"); strong.textContent = cleanTitle(file.name);
+    text.appendChild(strong);
+    if (file.description) { var sm = document.createElement("small"); sm.textContent = file.description; text.appendChild(sm); }
+    btn.appendChild(media); btn.appendChild(text); li.appendChild(btn); grid.appendChild(li);
+  }
+  function loadDrive() {
+    if (driveLoaded || !folder) return;
+    driveLoaded = true;
+    if (!key) {  // simple mode: Google's own folder view
+      var f = document.createElement("iframe");
+      f.src = "https://drive.google.com/embeddedfolderview?id=" + encodeURIComponent(folder) + "#grid";
+      f.title = "Certificates in Google Drive"; f.loading = "lazy";
+      embed.appendChild(f); embed.hidden = false;
+      return;
+    }
+    status.hidden = false; status.textContent = "Loading certificates from Google Drive\u2026";
+    var q = "'" + folder + "' in parents and trashed=false and mimeType != 'application/vnd.google-apps.folder'";
+    var url = "https://www.googleapis.com/drive/v3/files?q=" + encodeURIComponent(q) +
+      "&fields=" + encodeURIComponent("files(id,name,mimeType,thumbnailLink,webViewLink,description)") +
+      "&orderBy=name&pageSize=100&supportsAllDrives=true&includeItemsFromAllDrives=true&key=" + encodeURIComponent(key);
+    fetch(url).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function (data) {
+      var files = (data && data.files) || [];
+      files.forEach(addDriveItem);
+      if (files.length) status.hidden = true;
+      else status.textContent = "No certificates in the Google Drive folder yet.";
+    }).catch(function () {
+      status.hidden = false; status.textContent = "";
+      status.appendChild(document.createTextNode("Couldn\u2019t load the certificates from Google Drive right now. "));
+      var a = document.createElement("a");
+      a.href = "https://drive.google.com/drive/folders/" + folder; a.target = "_blank"; a.rel = "noopener noreferrer";
+      a.textContent = "Open the folder in Drive";
+      status.appendChild(a);
+    });
+  }
+
+  /* ---------- dialog ---------- */
   function openModal() {
     lastFocus = document.activeElement;
     modal.hidden = false;
     document.body.classList.add("cert-lock");
     showGrid();
     closeBtn.focus();
+    loadDrive();
   }
   function closeModal() {
     modal.hidden = true;
@@ -469,16 +535,25 @@ document.addEventListener("DOMContentLoaded", function () {
     stage.innerHTML = "";
     viewer.hidden = true;
     gridWrap.hidden = false;
-    if (index > -1 && viewable[index]) viewable[index].focus();
+    var v = viewable();
+    if (index > -1 && v[index]) v[index].focus();
   }
   function show(i) {
-    index = (i + viewable.length) % viewable.length;
-    var t = viewable[index], type = t.getAttribute("data-type"), src = t.getAttribute("data-src");
+    var v = viewable();
+    if (!v.length) return;
+    index = (i + v.length) % v.length;
+    var t = v[index], type = t.getAttribute("data-type"), src = t.getAttribute("data-src");
     stage.innerHTML = "";
     if (type === "image") {
       var img = new Image();
-      img.src = src; img.alt = t.getAttribute("data-title") || "";
-      stage.appendChild(img);
+      img.alt = t.getAttribute("data-title") || "";
+      var fb = t.getAttribute("data-fallback");
+      img.onerror = function () {
+        if (!fb) return;
+        stage.innerHTML = "";
+        var f2 = document.createElement("iframe"); f2.src = fb; f2.title = img.alt || "Document"; stage.appendChild(f2);
+      };
+      img.src = src; stage.appendChild(img);
     } else {
       var f = document.createElement("iframe");
       f.src = src; f.title = t.getAttribute("data-title") || "Document";
@@ -490,7 +565,7 @@ document.addEventListener("DOMContentLoaded", function () {
     strong.textContent = t.getAttribute("data-title") || "";
     caption.appendChild(strong);
     if (meta) { var s = document.createElement("span"); s.textContent = meta; caption.appendChild(s); }
-    var single = viewable.length < 2;
+    var single = v.length < 2;
     prev.hidden = single; next.hidden = single;
     gridWrap.hidden = true; viewer.hidden = false;
     back.focus();
@@ -502,17 +577,17 @@ document.addEventListener("DOMContentLoaded", function () {
   back.addEventListener("click", showGrid);
   prev.addEventListener("click", function () { show(index - 1); });
   next.addEventListener("click", function () { show(index + 1); });
-  thumbs.forEach(function (t) {
-    t.addEventListener("click", function () {
-      if (t.getAttribute("data-type") === "external") { window.open(t.getAttribute("data-src"), "_blank", "noopener"); return; }
-      show(viewable.indexOf(t));
-    });
+  grid.addEventListener("click", function (e) {
+    var t = e.target.closest ? e.target.closest(".cert-thumb") : null;
+    if (!t) return;
+    if (t.getAttribute("data-type") === "external") { window.open(t.getAttribute("data-src"), "_blank", "noopener"); return; }
+    show(viewable().indexOf(t));
   });
 
   document.addEventListener("keydown", function (e) {
     if (modal.hidden) return;
     if (e.key === "Escape") { e.stopPropagation(); if (!viewer.hidden) showGrid(); else closeModal(); return; }
-    if (!viewer.hidden && viewable.length > 1) {
+    if (!viewer.hidden && viewable().length > 1) {
       if (e.key === "ArrowLeft") { show(index - 1); return; }
       if (e.key === "ArrowRight") { show(index + 1); return; }
     }
