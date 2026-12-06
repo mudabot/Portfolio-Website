@@ -14,9 +14,12 @@
     <link rel="stylesheet" href="../assets/css/servicesstyle.css">
     <link rel="stylesheet" href="../assets/css/aboutstyle.css">
     <link rel="stylesheet" href="../assets/css/contact.css">    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <!-- SPEED:FONTS:START -->
+    <link rel="preload" href="../assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/poppins-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/fonts.css">
+    <!-- SPEED:FONTS:END -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
 </head>
@@ -25,7 +28,7 @@
     <!-- Same Header as index.html -->
     <header>
         <div class="logo"><a href="../index.html" class="logo"><img src="../assets/images/muda-logo.svg" alt="MUDA's logo" class="logo"></a></div>
-        <nav>
+        <nav aria-label="Main">
             <ul>
                 <li><a href="../index.html" aria-label="Home"><span><i class="fas fa-home"></i></span><p>Home</p></a></li>
                 <li><a href="projects.html" aria-label="Projects"><span><i class="fas fa-layer-group"></i></span><p>Projects</p></a></li>
@@ -38,7 +41,9 @@
         </div>
     </header>
 
-    <section class="about-intro" id="main" tabindex="-1">
+    <main id="main" tabindex="-1">
+
+    <section class="about-intro">
         <div class="about-content">
             <h1>Mudasir Ayuba</h1>
             <p class="lead-text">Bridging Hardware and Software with Innovation</p>
@@ -48,7 +53,7 @@
     <section class="about-details">
         <div class="profile-section">
             <div class="profile-image">
-                <img src="../assets/images/mo.png" alt="Mudasir Ayuba">
+                <img src="../assets/images/mo.webp" alt="Mudasir Ayuba" decoding="async">
             </div>
             <div class="profile-content">
                 <section class="professional-summary">
@@ -203,6 +208,8 @@
     
 
     <!-- Same Footer as index.html -->
+    </main>
+
     <footer>
         <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
             <i class="fas fa-sun sun-icon"></i>

@@ -187,7 +187,7 @@ nav ul li a.active {
 
 .intro {
     /*background-color: #34495e;*/
-    background-image: url(../images/intro.svg);
+    background-image: url(../images/intro-bg.webp);
     background-size: cover; /* Scale the image to cover the entire header */
     background-position: center center; /* Center the image within the header */
     background-repeat: no-repeat; /* Prevent the image from tiling */
@@ -2219,3 +2219,122 @@ body.cert-lock {
     }
 }
 /* ML:END */
+
+/* A11Y:START */
+/* Colours checked against WCAG AA (4.5:1 for normal text, 3:1 for large text). The bright orange stays for backgrounds,
+   icons and big shapes; text uses these readable variants. */
+:root {
+    --accent-text: #9c5400;        /* orange text on light surfaces */
+    --accent-text-hover: #6b3900;
+    --accent-large: #b45f06;       /* orange for very large text (48px numbers, big headings) */
+    --on-accent: #1a1a1a;          /* text on the bright orange buttons (white was only 2.2:1) */
+    --label-gray: #566163;         /* small grey labels */
+}
+
+.dark-theme {
+    --accent-text: #ffb040;        /* orange text on dark surfaces */
+    --accent-text-hover: #ffd08a;
+    --accent-large: #f39c12;
+    --label-gray: #c0c8ca;
+}
+
+/* buttons on the bright orange: dark text */
+body.dark-theme .cta-button,
+body .submit-btn,
+body .contact-button a p,
+body .contact-button a span,
+body .intro-buttons .primary-button,
+body .experiences .cta-button a,
+body .call-to-action .primary-button,
+body .comment-content form button,
+body a.platform-btn:hover,
+body a.platform-btn:focus-visible,
+body .exp-btn:hover,
+body .exp-btn:focus-visible,
+body .skip-link,
+body .back-to-top,
+body .t-nav,
+body .cert-back:hover,
+body .cert-prev:hover,
+body .cert-next:hover,
+body .primary-button:hover,
+body .submit-btn:hover,
+body .comment-link:hover,
+body .comment-link,
+body .cta-button a:hover {
+    color: var(--on-accent);
+}
+
+body a.platform-btn:hover i,
+body a.platform-btn:focus-visible i,
+body .exp-btn:hover i,
+body .exp-btn:focus-visible i {
+    color: var(--on-accent);
+}
+
+/* orange links and small orange text */
+body .experience-item .read-more,
+body .featured-body .read-more,
+body .service-card .order-now,
+body .project-links a,
+body.dark-theme .project-links a,
+body .case-study-link a,
+body.dark-theme .case-study-link a,
+body .cert-status a,
+body .worked-with a:hover,
+body .skill-badge,
+body.dark-theme .download-button {
+    color: var(--accent-text);
+}
+
+body .experience-item .read-more:hover,
+body .featured-body .read-more:hover,
+body .service-card .order-now:hover,
+body .project-links a:hover,
+body .case-study-link a:hover {
+    color: var(--accent-text-hover);
+}
+
+body .skill-badge {
+    border-color: var(--accent-text);
+}
+
+/* big orange numbers / headline words */
+body .hl-num,
+body .contact-container .highlight {
+    color: var(--accent-large);
+}
+
+/* services intro band is dark in both themes */
+body .tagline {
+    color: #ffb040;
+}
+
+/* the header is slightly see-through: make it solid enough for the orange menu text to stay readable */
+body header {
+    background-color: #2c3e50fc;
+}
+
+/* small grey labels */
+body .hl-title,
+body .skill-card h4,
+body .worked-with-label,
+body .cert-thumb-text small,
+body .cert-caption span,
+body .t-slide figcaption span {
+    color: var(--label-gray);
+}
+
+/* visually hidden, still read by screen readers */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+/* A11Y:END */

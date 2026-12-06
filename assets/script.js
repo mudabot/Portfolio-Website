@@ -184,7 +184,7 @@ document.addEventListener("DOMContentLoaded", function () {
         calendarDiv.innerHTML = calendarHtml;
       })
       .catch((error) => {
-        console.error("GitHub Calendar Error:", error);
+        console.warn("GitHub Calendar:", error);
         calendarDiv.innerHTML = "<p>Failed to load GitHub contributions</p>";
       });
   }

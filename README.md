@@ -39,8 +39,7 @@ Portfolio-Website/
 │   └── script.js
 ├── pages/          (about, contact, projects, services)
 ├── index.html
-├── README.md
-└── WEBSITE DESIGN PROPOSAL.docx
+└── README.md
 ```
 
 ## Quick Start
