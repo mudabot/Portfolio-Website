@@ -601,3 +601,87 @@ document.addEventListener("DOMContentLoaded", function () {
   }, true);
 })();
 /* CERTS:END */
+
+/* VISIBLE-FIXES:START */
+(function () {
+  "use strict";
+  var form = document.getElementById("contact-form");
+  if (!form) return;
+
+  var status = form.querySelector(".form-status");
+  var select = form.querySelector("#service");
+  var endpoint = form.getAttribute("data-endpoint") || "";
+  var mail = form.getAttribute("data-email") || "";
+  var button = form.querySelector(".submit-btn");
+
+  // The Services buttons open this page as contact.html?service=Web%20Development
+  var wanted = new URLSearchParams(window.location.search).get("service");
+  if (select && wanted) {
+    [].slice.call(select.options).forEach(function (o) {
+      if (o.value.toLowerCase() === wanted.toLowerCase()) select.value = o.value;
+    });
+  }
+
+  function say(text, type, linkHref, linkText) {
+    if (!status) return;
+    status.className = "form-status " + (type || "");
+    status.textContent = text;
+    if (linkHref) {
+      status.appendChild(document.createTextNode(" "));
+      var a = document.createElement("a");
+      a.href = linkHref; a.textContent = linkText;
+      status.appendChild(a);
+    }
+  }
+  function invalid(field, text) {
+    field.setAttribute("aria-invalid", "true");
+    field.focus();
+    say(text, "error");
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    e.stopImmediatePropagation();   // replaces the old alert-based handler in script.js
+
+    var f = form.elements;
+    [].slice.call(form.querySelectorAll("[aria-invalid]")).forEach(function (el) { el.removeAttribute("aria-invalid"); });
+    var data = {
+      name: (f.name.value || "").trim(), email: (f.email.value || "").trim(),
+      service: select ? select.value : "", message: (f.message.value || "").trim()
+    };
+    if (f._gotcha && f._gotcha.value) { say("Thank you!", "success"); form.reset(); return; }   // spam trap
+    if (!data.name) return invalid(f.name, "Please tell me your name.");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) return invalid(f.email, "Please enter a valid email address so I can reply.");
+    if (!data.message) return invalid(f.message, "Please write a short message.");
+
+    var subject = "Portfolio enquiry" + (data.service ? ": " + data.service : "");
+    var body = "Name: " + data.name + "\nEmail: " + data.email + (data.service ? "\nRegarding: " + data.service : "") + "\n\n" + data.message;
+    var mailto = "mailto:" + mail + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+
+    if (endpoint) {
+      if (button) button.disabled = true;
+      say("Sending\u2026", "info");
+      fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ name: data.name, email: data.email, service: data.service, message: data.message })
+      }).then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        say("Thank you, " + data.name + "! Your message has been sent and I will reply to " + data.email + ".", "success");
+        form.reset();
+      }).catch(function () {
+        say("Sorry, the message could not be sent right now.", "error", mailto, "Send it by email instead");
+      }).then(function () { if (button) button.disabled = false; });
+    } else {
+      // no form service yet: open the visitor's email app with the message ready to send
+      var a = document.createElement("a");
+      a.href = mailto; a.style.display = "none"; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      say("Your email app should open with your message ready to send. If nothing opens, write to me at " + mail + ".", "success");
+    }
+  }, true);
+
+  form.addEventListener("input", function (e) {
+    if (e.target && e.target.removeAttribute) e.target.removeAttribute("aria-invalid");
+  });
+})();
+/* VISIBLE-FIXES:END */

@@ -44,7 +44,7 @@
         
         <!-- Contact Form -->
         <div class="contact-form">
-            <form id="contact-form">
+            <form id="contact-form" data-endpoint="" data-email="sir.muda1505@gmail.com" novalidate>
                 <div class="form-group">
                     <label for="name">Name</label>
                     <input type="text" id="name" name="name" required>
@@ -55,25 +55,46 @@
                     <input type="email" id="email" name="email" required>
                 </div>
                 
+                            <!-- CONTACT:SERVICE:START -->
+            <div class="form-group">
+                <label for="service">What do you need help with?</label>
+                <select id="service" name="service">
+                    <option value="General enquiry">General enquiry</option>
+                    <option value="Web Development">Web Development</option>
+                    <option value="UI / UX Design">UI / UX Design</option>
+                    <option value="Backend Systems">Backend Systems</option>
+                    <option value="PCB Design">PCB Design</option>
+                    <option value="Graphic Design">Graphic Design</option>
+                    <option value="Technical Tutoring">Technical Tutoring</option>
+                    <option value="AI / Machine Learning">AI / Machine Learning</option>
+                </select>
+            </div>
+            <!-- CONTACT:SERVICE:END -->
+
                 <div class="form-group">
                     <label for="message">Message</label>
                     <textarea id="message" name="message" required></textarea>
                 </div>
                 
+                            <div class="form-group hp" aria-hidden="true">
+                <label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+            </div>
+            <p class="form-status" role="status" aria-live="polite"></p>
+
                 <button type="submit" class="submit-btn">Send Message</button>
             </form>
         </div>
 
         <!-- Contact Options -->
         <div id="Contact-Options" class="contact-options">
-            <div class="contact-option whatsapp">
+            <div class="contact-option whatsapp" data-placeholder>
                 <i class="fab fa-whatsapp"></i>
                 <a href="https://wa.me/YOUR_PHONE_NUMBER" target="_blank">
                     Chat on WhatsApp
                 </a>
             </div>
 
-            <div class="contact-option telegram">
+            <div class="contact-option telegram" data-placeholder>
                 <i class="fab fa-telegram-plane"></i>
                 <a href="YOUR_TELEGRAM_LINK">
                     Chat on Telegram
@@ -82,7 +103,7 @@
 
             <div class="contact-option phone">
                 <i class="fas fa-phone"></i>
-                <a href="#">
+                <a href="tel:+233241891874">
                     Call me 
                 </a>
             </div>
@@ -102,8 +123,8 @@
                 <li><a href="https://www.linkedin.com/in/mudasir-ayuba-0a2093274/" class="social-icon" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i></a></li>
                 <li><a href="https://github.com/mudabot" class="social-icon" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a></li>
                 <li><a href="https://x.com/mudda_15" class="social-icon" aria-label="X" target="_blank" rel="noopener noreferrer"><i class="fab fa-x-twitter"></i></a></li>
-                <li><a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a></li>
-                <li><a href="#" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook"></i></a></li>
+                <li data-placeholder><a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a></li>
+                <li data-placeholder><a href="#" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook"></i></a></li>
             </ul>
         </div>
     </footer>

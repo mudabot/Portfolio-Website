@@ -2338,3 +2338,383 @@ body .t-slide figcaption span {
     border: 0;
 }
 /* A11Y:END */
+
+/* POLISH:START */
+/* ---- About: profile photo as a circle ---- */
+body .profile-image {
+    flex: 0 0 300px;
+    width: 300px;
+    height: 300px;
+    align-self: center;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+body .profile-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    object-fit: cover;
+    object-position: center 15%;
+}
+
+/* ---- About: My Approach in normal weight ---- */
+body .philosophy-section p {
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+    font-weight: 400;
+    line-height: 1.8;
+}
+
+/* ---- About: availability line ---- */
+.availability {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0 28px;
+    padding: 8px 18px;
+    border: 1px solid rgba(44, 62, 80, 0.25);
+    border-radius: 30px;
+    color: #2c3e50;
+    font-size: var(--fs-small);
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.availability i {
+    font-size: 0.8em;
+}
+
+.availability:hover,
+.availability:focus-visible {
+    border-color: #2ecc71;
+    background-color: rgba(46, 204, 113, 0.12);
+}
+
+.dark-theme .availability {
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #eee;
+}
+
+.availability-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #2ecc71;
+    box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.6);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .availability-dot {
+        animation: availability-pulse 2s infinite;
+    }
+}
+
+@keyframes availability-pulse {
+    70% {
+        box-shadow: 0 0 0 9px rgba(46, 204, 113, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(46, 204, 113, 0);
+    }
+}
+
+/* ---- About: short personal paragraph ---- */
+.about-story {
+    padding: 30px var(--side-pad) 10px;
+    text-align: center;
+}
+
+.about-story h2 {
+    margin-top: 0;
+    margin-bottom: 14px;
+    color: #2c3e50;
+}
+
+.dark-theme .about-story h2 {
+    color: var(--accent);
+}
+
+.about-story p {
+    max-width: 720px;
+    margin: 0 auto;
+    font-size: var(--fs-lead);
+    line-height: 1.8;
+    color: #444;
+}
+
+.dark-theme .about-story p {
+    color: #ddd;
+}
+
+/* ---- Services: what you get (cards line up: the order link sits at the bottom) ---- */
+body .service-card {
+    display: flex;
+    flex-direction: column;
+}
+
+body .service-card .order-now {
+    margin-top: auto;
+}
+
+.service-points {
+    margin: 0 0 18px;
+    padding: 0;
+    list-style: none;
+    font-size: var(--fs-small);
+    text-align: left;
+}
+
+.service-points li {
+    position: relative;
+    margin-bottom: 6px;
+    padding-left: 24px;
+    line-height: 1.5;
+}
+
+.service-points li::before {
+    content: "\f00c";
+    position: absolute;
+    top: 0.2em;
+    left: 0;
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-size: 0.8em;
+    color: var(--accent);
+}
+
+/* ---- Services: AI / machine learning card (full width, two columns on desktop) ---- */
+body .service-card--ai {
+    position: relative;
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 50px;
+    align-items: start;
+    text-align: left;
+    border: 2px solid var(--accent);
+}
+
+.service-card--ai .ai-side {
+    display: flex;
+    flex-direction: column;
+    align-self: center;
+}
+
+body .service-card--ai .order-now {
+    margin-top: 6px;
+}
+
+.service-badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    padding: 2px 12px;
+    border-radius: 20px;
+    background-color: var(--accent);
+    color: var(--on-accent, #1a1a1a);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+@media (max-width: 1199px) {
+    body .service-card--ai {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---- Services: how it works ---- */
+.how-it-works {
+    padding: 20px var(--side-pad) 60px;
+    text-align: center;
+}
+
+.how-it-works h2 {
+    margin-top: 0;
+    margin-bottom: 30px;
+    color: #2c3e50;
+}
+
+.dark-theme .how-it-works h2 {
+    color: var(--accent);
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    max-width: var(--content-max);
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+}
+
+.step {
+    padding: 24px 20px;
+    border-radius: 8px;
+    background-color: #fff;
+    color: #333;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.dark-theme .step {
+    background-color: #2c3e50;
+    color: #eee;
+    box-shadow: 0 2px 5px rgba(255, 255, 255, 0.1);
+}
+
+.step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-bottom: 12px;
+    border-radius: 50%;
+    background-color: var(--accent);
+    color: var(--on-accent, #1a1a1a);
+    font-family: var(--font-heading);
+    font-weight: 700;
+}
+
+.step h3 {
+    margin: 0 0 8px;
+    color: #2c3e50;
+}
+
+.dark-theme .step h3 {
+    color: var(--accent);
+}
+
+.step p {
+    margin: 0;
+    font-size: var(--fs-small);
+    line-height: 1.6;
+}
+
+@media (max-width: 1199px) {
+    .steps {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 767px) {
+    body .profile-image {
+        flex: 0 0 auto;
+        width: 200px;
+        height: 200px;
+        margin: 0 auto;
+    }
+
+    .steps {
+        grid-template-columns: 1fr;
+    }
+}
+/* POLISH:END */
+
+/* VISIBLE-FIXES:START */
+/* anything marked as a placeholder stays hidden until real content is filled in */
+[data-placeholder] {
+    display: none !important;
+}
+
+/* ---- contact form ---- */
+.form-group select {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e7e6e6;
+    border-radius: 8px;
+    background-color: #fff;
+    color: inherit;
+    font: inherit;
+}
+
+.dark-theme .form-group select {
+    border-color: #34495e;
+    background-color: #2c3e50;
+    color: #eee;
+}
+
+.form-group [aria-invalid="true"] {
+    border-color: #c0392b !important;
+}
+
+.form-status {
+    min-height: 1.5em;
+    margin: 0 0 14px;
+    font-size: var(--fs-small);
+    line-height: 1.5;
+}
+
+.form-status.error {
+    color: #b03a2e;
+}
+
+.form-status.success {
+    color: #1e7e46;
+}
+
+.form-status.info {
+    color: #555;
+}
+
+.dark-theme .form-status.error {
+    color: #ff8a80;
+}
+
+.dark-theme .form-status.success {
+    color: #7be0a5;
+}
+
+.dark-theme .form-status.info {
+    color: #ccc;
+}
+
+.form-status a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+.form-group.hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+/* contact options: as many columns as options that are shown */
+body .contact-options {
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    grid-template-columns: none;
+}
+
+@media (max-width: 767px) {
+    body .contact-options {
+        grid-auto-flow: row;
+        grid-auto-columns: auto;
+    }
+}
+
+/* ---- projects page: a section with no real projects yet ---- */
+.section-empty {
+    display: none;
+    margin: 10px 0 20px;
+    color: #566163;
+}
+
+.dark-theme .section-empty {
+    color: #c0c8ca;
+}
+
+.project-section:not(:has(.project-card:not([data-placeholder]), .design-card:not([data-placeholder]), .graphic-item:not([data-placeholder]))) .section-empty {
+    display: block;
+}
+/* VISIBLE-FIXES:END */
