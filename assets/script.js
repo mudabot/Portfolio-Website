@@ -97,7 +97,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (commentLink && commentPopup) {
     const closeCommentBtn = document.createElement("button");
-    closeCommentBtn.innerHTML = "close";
+    closeCommentBtn.innerHTML = "Close";
     closeCommentBtn.classList.add("comment-close-btn");
     commentPopup.appendChild(closeCommentBtn);
 
@@ -173,11 +173,11 @@ document.addEventListener("DOMContentLoaded", function () {
         const calendarHtml = contributions
           .map(
             (contribution) => `
-                    <div class="day" data-level="${contribution.level}">
-                        <span class="date">${contribution.date}</span>
-                        <span class="count">${contribution.count} contribution${contribution.count !== 1 ? "s" : ""}</span>
-                    </div>
-                `,
+                <div class="day" data-level="${contribution.level}">
+                    <span class="date">${contribution.date}</span>
+                    <span class="count">${contribution.count} contribution${contribution.count !== 1 ? "s" : ""}</span>
+                </div>
+            `,
           )
           .join("");
 
@@ -372,6 +372,23 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     }
 
+    /* ---- projects page: show category dock only after scrolling down ---- */
+    var categoryDock = document.querySelector(".project-categories");
+    if (categoryDock) {
+      var introSection = document.querySelector(".projects-intro");
+      var toggleCategoryDock = function () {
+        var threshold = introSection
+          ? Math.max(120, introSection.offsetHeight - 60)
+          : 200;
+        var showDock = (window.pageYOffset || document.documentElement.scrollTop) > threshold;
+        categoryDock.classList.toggle("is-visible", showDock);
+        categoryDock.setAttribute("aria-hidden", String(!showDock));
+      };
+      toggleCategoryDock();
+      window.addEventListener("scroll", toggleCategoryDock, { passive: true });
+      window.addEventListener("resize", toggleCategoryDock);
+    }
+
     /* ---- projects page: highlight the tab for the section you are reading ---- */
     var tabLinks = document.querySelectorAll('.project-categories a[href^="#"]');
     if (tabLinks.length && "IntersectionObserver" in window) {
@@ -459,7 +476,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   /* ---------- Google Drive folder ---------- */
   function cleanTitle(name) {  // "01- My Certificate_final.pdf" -> "My Certificate final"
-    return name.replace(/\.[A-Za-z0-9]{2,5}$/, "").replace(/^\s*\d{1,3}\s*[-.)_]\s*/, "").replace(/_/g, " ").replace(/\s+/g, " ").trim();
+    return name.replace(/\.[A-Za-z0-9]{2,5}$/, "").replace(/^\s*\d{1,3}\s*[-._)]\s*/, "").replace(/_/g, " ").replace(/\s+/g, " ").trim();
   }
   function addDriveItem(file) {
     var li = document.createElement("li");
@@ -591,7 +608,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (e.key === "ArrowLeft") { show(index - 1); return; }
       if (e.key === "ArrowRight") { show(index + 1); return; }
     }
-    if (e.key === "Tab") {  // keep focus inside the dialog
+    if (e.key === "Tab") { // keep focus inside the dialog
       var f = [].slice.call(modal.querySelectorAll("button, a[href], iframe")).filter(function (el) { return !el.hidden && el.offsetParent !== null; });
       if (!f.length) return;
       var first = f[0], last = f[f.length - 1];

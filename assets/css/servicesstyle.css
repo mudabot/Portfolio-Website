@@ -17,6 +17,7 @@ body.dark-theme {
 .intro-service {
     background-color: #34495e;
     color: #fff;
+    font-family: var(--font-body);
     padding: 120px var(--side-pad);
     text-align: center;
 }
@@ -26,23 +27,17 @@ body.dark-theme {
     margin: 0 auto;
 }
 
-.tagline {
-    color: #f39c12;
-    margin-bottom: 10px;
-    font-size: var(--fs-body);
-}
-
 .intro-service h1 {
+    font-family: var(--font-heading);
     font-size: var(--fs-display);
     margin-bottom: 20px;
 }
 
 .intro-service p {
+    font-family: var(--font-body);
     font-size: var(--fs-lead);
-    line-height: 1.8;
-}
-
-.services {
+    line-height: var(--lh-body, 1.7);
+}.services {
     padding: 40px 0;
     display: grid;
     grid-template-columns: repeat(var(--cols), 1fr);
