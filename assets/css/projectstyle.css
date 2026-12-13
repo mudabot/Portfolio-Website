@@ -582,8 +582,7 @@ html {
 @media (max-width: 767px) {
 
     .projects-intro {
-        padding-top: 0;
-
+        padding: calc(40px + 18px) var(--side-pad) 40px;
     }
 
     .project-categories {

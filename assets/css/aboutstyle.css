@@ -455,6 +455,32 @@
     display: grid;
     grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
     gap: 20px;
+    max-height: clamp(460px, 68vh, 640px);
+    overflow-y: auto;
+    padding: 4px 8px 4px 0;
+    scrollbar-gutter: stable;
+}
+
+.career-grid::-webkit-scrollbar {
+    width: 8px;
+}
+
+.career-grid::-webkit-scrollbar-track {
+    background: #e7e6e6;
+    border-radius: 4px;
+}
+
+.career-grid::-webkit-scrollbar-thumb {
+    background: #bbb;
+    border-radius: 4px;
+}
+
+.dark-theme .career-grid::-webkit-scrollbar-track {
+    background: #1e1e1e;
+}
+
+.dark-theme .career-grid::-webkit-scrollbar-thumb {
+    background: #f39c12;
 }
 
 .career-item {
@@ -823,7 +849,7 @@
 @media (max-width: 767px) {
     /* intro section adjustments */
     .about-intro {
-        padding: 40px 20px;  /* Added consistent padding */
+        padding: calc(40px + 18px) 20px 40px;  /* Added consistent padding */
     }
     
     .about-intro h1 {

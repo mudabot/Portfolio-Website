@@ -170,6 +170,10 @@ body.dark-theme {
 
 /* Responsive adjustments */
 @media (max-width: 767px) {
+    .intro-service {
+        padding: calc(40px + 18px) var(--side-pad) 40px;
+    }
+
    
     .services {
         grid-template-columns: 1fr;

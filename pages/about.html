@@ -31,8 +31,8 @@
         <nav aria-label="Main">
             <ul>
                 <li><a href="../index.html" aria-label="Home"><span><i class="fas fa-home"></i></span><p>Home</p></a></li>
-                <li><a href="projects.html" aria-label="Projects"><span><i class="fas fa-layer-group"></i></span><p>Projects</p></a></li>
-                <li><a href="services.html" aria-label="Services"><span><i class="fas fa-toolbox"></i></span><p>Services</p></a></li>
+                <li><a href="projects.html" aria-label="Projects"><span><i class="fas fa-folder-open"></i></span><p>Projects</p></a></li>
+                <li><a href="services.html" aria-label="Services"><span><i class="fas fa-gears"></i></span><p>Services</p></a></li>
                 <li><a href="about.html" class="active" aria-label="About"><span><i class="fas fa-user-circle"></i></span><p>About</p></a></li>
             </ul>
         </nav>
@@ -108,16 +108,16 @@
         </div>
 
         <div class="career-grid">
-            <figure class="career-item" data-category="academic" data-pdf="../assets/certificates/basic-school-cert.pdf">
-                <img src="../assets/certificates/basic-school-cert.jpg" alt="Basic School Certificate" loading="lazy">
+            <figure class="career-item" data-category="academic" data-pdf="https://drive.google.com/file/d/1fAV6eATfANRBXe3LWZo4duwwJxjtR2ew/preview">
+                <img src="https://drive.google.com/thumbnail?id=1fAV6eATfANRBXe3LWZo4duwwJxjtR2ew&sz=w1000" alt="Basic School Certificate" loading="lazy">
                 <figcaption>
                     <strong>Basic School Certificate</strong>
                     <span>Academic • Click to view PDF</span>
                 </figcaption>
             </figure>
 
-            <figure class="career-item" data-category="academic" data-pdf="../assets/certificates/high-school-cert.pdf">
-                <img src="../assets/certificates/high-school-cert.jpg" alt="High School Certificate" loading="lazy">
+            <figure class="career-item" data-category="academic" data-pdf="https://drive.google.com/file/d/1-E3zRTRh0Rgfodx-CGZsxaVMj6qHcAVt/preview">
+                <img src="https://drive.google.com/thumbnail?id=1-E3zRTRh0Rgfodx-CGZsxaVMj6qHcAVt&sz=w1000" alt="High School Certificate" loading="lazy">
                 <figcaption>
                     <strong>High School Certificate</strong>
                     <span>Academic • Click to view PDF</span>
@@ -225,43 +225,137 @@
     <!-- ABOUT-V2:SKILLS:END -->
     
 
-<section class="career-gallery" id="career-gallery">
-    <h2>Career & Milestones</h2>
-    <p class="gallery-subtitle">Moments from graduation, engineering work, and company projects.</p>
+<section class="career-gallery" id="career-gallery" aria-labelledby="career-gallery-title">
+        <h2 id="career-gallery-title">Career & Milestones</h2>
+        <p class="gallery-subtitle">Moments from work, excursions, and engineering projects.</p>
 
-    <div class="gallery-filters" role="tablist" aria-label="Filter career photos">
-        <button type="button" class="filter-btn active" data-filter="all">All</button>
-        <button type="button" class="filter-btn" data-filter="graduation">Graduation</button>
-        <button type="button" class="filter-btn" data-filter="work">Work</button>
-        <button type="button" class="filter-btn" data-filter="company">Company</button>
-    </div>
+        <div class="gallery-filters" role="tablist" aria-label="Filter career photos">
+            <button type="button" class="filter-btn active" data-filter="all">All</button>
+            <button type="button" class="filter-btn" data-filter="work">Work</button>
+            <button type="button" class="filter-btn" data-filter="excursion">Excursion</button>
+            <button type="button" class="filter-btn" data-filter="project">Project</button>
+        </div>
 
-    <div class="career-grid">
-        <figure class="career-item" data-category="graduation">
-            <img src="../assets/images/career/graduation-1.jpg" alt="Graduation day" loading="lazy">
-            <figcaption>
-                <strong>Graduation Day</strong>
-                <span>BSc Engineering</span>
-            </figcaption>
-        </figure>
+        <div class="career-grid">
+            <!-- Work -->
+            <figure class="career-item" data-category="work">
+                <img src="https://drive.google.com/thumbnail?id=1_jabxToz2wifUwvO-G8PcpiB3svnrbmo&sz=w1000" alt="Work at Global Community School" loading="lazy">
+                <figcaption>
+                    <strong>Teaching & IT Leadership</strong>
+                    <span>Work</span>
+                </figcaption>
+            </figure>
+            <figure class="career-item" data-category="work">
+                <img src="https://drive.google.com/thumbnail?id=1CO77Hc1XQWgh7gg-M59Ky0R4vfflLJoH&sz=w1000" alt="Work milestone" loading="lazy">
+                <figcaption>
+                    <strong>School & Team Activities</strong>
+                    <span>Work</span>
+                </figcaption>
+            </figure>
+            <figure class="career-item" data-category="work">
+                <img src="https://drive.google.com/thumbnail?id=1zvXB0Smz6PfH2e6gYmI9ERiWQUFsOZSq&sz=w1000" alt="Work collaboration" loading="lazy">
+                <figcaption>
+                    <strong>Classroom & Mentorship</strong>
+                    <span>Work</span>
+                </figcaption>
+            </figure>
+            <figure class="career-item" data-category="work">
+                <img src="https://drive.google.com/thumbnail?id=10Jn_zg9jghlmdyPz0OFzcthbSX7cKU7a&sz=w1000" alt="Work session" loading="lazy">
+                <figcaption>
+                    <strong>On-Site Work</strong>
+                    <span>Work</span>
+                </figcaption>
+            </figure>
+            <figure class="career-item" data-category="work">
+                <img src="https://drive.google.com/thumbnail?id=10aRn_6VEhGbhHU7Rf3Az-u0SHbwctGKT&sz=w1000" alt="Work moment" loading="lazy">
+                <figcaption>
+                    <strong>Technical Support</strong>
+                    <span>Work</span>
+                </figcaption>
+            </figure>
+            <figure class="career-item" data-category="work">
+                <img src="https://drive.google.com/thumbnail?id=10TEuB4qoKQJzXMzTFRBa-FPOgkGP7MoN&sz=w1000" alt="Work activity" loading="lazy">
+                <figcaption>
+                    <strong>Team Collaboration</strong>
+                    <span>Work</span>
+                </figcaption>
+            </figure>
 
-        <figure class="career-item" data-category="work">
-            <img src="../assets/images/career/work-1.jpg" alt="Hardware prototyping at the lab" loading="lazy">
-            <figcaption>
-                <strong>Hardware Prototyping</strong>
-                <span>PCB testing & assembly</span>
-            </figcaption>
-        </figure>
+            <!-- Excursion -->
+            <figure class="career-item" data-category="excursion">
+                <img src="https://drive.google.com/thumbnail?id=16xxAtozcaA30OwidYJmzTdVWEK_ghEC2&sz=w1000" alt="Field excursion" loading="lazy">
+                <figcaption>
+                    <strong>Field Excursion</strong>
+                    <span>Excursion</span>
+                </figcaption>
+            </figure>
+            <figure class="career-item" data-category="excursion">
+                <img src="https://drive.google.com/thumbnail?id=10QZ0fhXweQRwYQywvRup_wDwsvyZgK7a&sz=w1000" alt="Educational excursion" loading="lazy">
+                <figcaption>
+                    <strong>Educational Visit</strong>
+                    <span>Excursion</span>
+                </figcaption>
+            </figure>
+            <figure class="career-item" data-category="excursion">
+                <img src="https://drive.google.com/thumbnail?id=19fGyaSPFv7BF5oXbcw7dlCNcsgKsDNCU&sz=w1000" alt="Group excursion" loading="lazy">
+                <figcaption>
+                    <strong>Group Excursion</strong>
+                    <span>Excursion</span>
+                </figcaption>
+            </figure>
+            <figure class="career-item" data-category="excursion">
+                <img src="https://drive.google.com/thumbnail?id=1SBLomTFFRMWWUOMNyL-epNYwZWxFMO7q&sz=w1000" alt="Excursion trip" loading="lazy">
+                <figcaption>
+                    <strong>Excursion Highlights</strong>
+                    <span>Excursion</span>
+                </figcaption>
+            </figure>
 
-        <figure class="career-item" data-category="company">
-            <img src="../assets/images/career/company-1.jpg" alt="Team photo at the office" loading="lazy">
-            <figcaption>
-                <strong>Team Collaboration</strong>
-                <span>Company milestone</span>
-            </figcaption>
-        </figure>
-    </div>
-</section>
+            <!-- Project -->
+            <figure class="career-item" data-category="project">
+                <img src="https://drive.google.com/thumbnail?id=1QgotRdsAz0lGSfukC4q3EnNefn0qmyGF&sz=w1000" alt="Engineering project build" loading="lazy">
+                <figcaption>
+                    <strong>Project Build</strong>
+                    <span>Project</span>
+                </figcaption>
+            </figure>
+            <figure class="career-item" data-category="project">
+                <img src="https://drive.google.com/thumbnail?id=1GbTfEIVMfoucBKyGknwif06FjHhqNmmk&sz=w1000" alt="Hardware project testing" loading="lazy">
+                <figcaption>
+                    <strong>Hardware & Testing</strong>
+                    <span>Project</span>
+                </figcaption>
+            </figure>
+            <figure class="career-item" data-category="project">
+                <img src="https://drive.google.com/thumbnail?id=10i93tb0fL6fBTWcYUz_zBLqXSzC0S_mO&sz=w1000" alt="Project prototyping" loading="lazy">
+                <figcaption>
+                    <strong>Prototyping Session</strong>
+                    <span>Project</span>
+                </figcaption>
+            </figure>
+            <figure class="career-item" data-category="project">
+                <img src="https://drive.google.com/thumbnail?id=1099TpJuPKlYPX0dJ9kwRWjgxDaIMUMKV&sz=w1000" alt="Project assembly" loading="lazy">
+                <figcaption>
+                    <strong>System Assembly</strong>
+                    <span>Project</span>
+                </figcaption>
+            </figure>
+            <figure class="career-item" data-category="project">
+                <img src="https://drive.google.com/thumbnail?id=1P2a4kSn8KFJEaXJmGXjm1CNk3B7qQCm8&sz=w1000" alt="Project teamwork" loading="lazy">
+                <figcaption>
+                    <strong>Project Collaboration</strong>
+                    <span>Project</span>
+                </figcaption>
+            </figure>
+            <figure class="career-item" data-category="project">
+                <img src="https://drive.google.com/thumbnail?id=18J1yT7FeeNmah0WgS35n_FBHzmp2g0AD&sz=w1000" alt="Project demonstration" loading="lazy">
+                <figcaption>
+                    <strong>Project Demo</strong>
+                    <span>Project</span>
+                </figcaption>
+            </figure>
+        </div>
+    </section>
 
 
 

@@ -759,67 +759,65 @@ footer .social-links a {
     }
 
     body {
-        padding-top: var(--header-height, 115px); /* Use CSS variable for flexibility */
+        padding-top: calc(var(--header-h, 60px) - 18px); /* Use CSS variable for flexibility */
     }
 
     /* homepage: the hero starts right under the header (height is set from script.js) */
     body.home {
-        padding-top: var(--header-h, 60px);
-    }
-
-    
-    header {
+        padding-top: calc(var(--header-h, 60px) - 18px);
+    }    header {
         background-color: #2c3e50;
         padding: 10px var(--side-pad);
         height: auto;
+        border-radius: 0 0 18px 18px;
+        justify-content: space-between;
+        align-items: center;
     }
 
     .logo {
         font-size: 1.3em;
         font-weight: bold;
         padding-left: 0;
+        flex-shrink: 0;
     }
     .logo img {
         height: 36px; /* smaller logo on mobile */
     }
 
-    nav {
-        margin-left: 0;
-    }
-
+    nav,
     nav ul {
-        align-items: center;
-        gap: 10px; /* Use gap instead of margins for better spacing */
-        
+        display: contents;
     }
 
     nav ul li {
-        margin: 0; /* Remove margin and let gap handle spacing */
+        margin: 0;
     }
 
-    nav ul li a span{
+    nav ul li a span {
         display: block;
         font-size: 1.5em;
         padding: 5px;
     }
+
     nav ul li a p {
-       
         display: none;
     }
 
-
     .contact-button {
-        margin-top: 5px;
+        margin: 0;
+        flex-shrink: 0;
     }
 
-    .contact-button a span{
-        display: block;
-    }
-    .contact-button a span{
+    .contact-button a span {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
         background-color: #f39c12;
         color: #fff;
-        padding: 8px 15px;
-        border-radius: 20px 0 20px 20px;
+        font-size: 1.15em;
+        line-height: 1;
+        padding: 8px 11px;
+        border-radius: 12px 0 12px 12px;
         text-decoration: none;
         transition: background-color 0.3s ease;
     }
@@ -834,7 +832,7 @@ footer .social-links a {
 
     .intro {
         
-        padding-top: 0;
+        padding-top: 18px;
         margin-top: 0;
         padding-left: var(--side-pad);
         padding-right: var(--side-pad);
@@ -2718,3 +2716,63 @@ body .contact-options {
     display: block;
 }
 /* VISIBLE-FIXES:END */
+
+/* EVEN-FLOATING-BUTTONS */
+.theme-toggle,
+.back-to-top {
+    box-sizing: border-box;
+    width: 3rem;
+    height: 3rem;
+    min-width: 3rem;
+    min-height: 3rem;
+    padding: 0;
+    margin: 0;
+}
+
+.theme-toggle i,
+.back-to-top i {
+    font-size: 1.2rem;
+    line-height: 1;
+}
+
+@media (max-width: 767px) {
+    .theme-toggle {
+        width: 3rem;
+        height: 3rem;
+        right: 1rem;
+        bottom: 1rem;
+    }
+
+    .back-to-top {
+        width: 3rem;
+        height: 3rem;
+        right: 1rem;
+        bottom: 4.75rem;
+    }
+
+    .theme-toggle i,
+    .back-to-top i {
+        font-size: 1.2rem;
+    }
+}
+
+/* INTRO-WALLPAPER-BLUR */
+.intro {
+    position: relative;
+    overflow: hidden;
+}
+
+.intro::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.intro > * {
+    position: relative;
+    z-index: 1;
+}
