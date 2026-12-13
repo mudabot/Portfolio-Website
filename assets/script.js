@@ -228,6 +228,70 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  // Scoped gallery category filters (Career & Certificates on About page)
+  document.querySelectorAll(".career-gallery").forEach((gallery) => {
+    const filterButtons = gallery.querySelectorAll(".gallery-filters .filter-btn");
+    const items = gallery.querySelectorAll(".career-grid .career-item");
+    if (!filterButtons.length || !items.length) return;
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const filter = btn.getAttribute("data-filter");
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        items.forEach((item) => {
+          const match = filter === "all" || item.getAttribute("data-category") === filter;
+          item.classList.toggle("is-hidden", !match);
+        });
+      });
+    });
+  });
+
+  // Certificate PDF overlay modal (About page)
+  const pdfCards = document.querySelectorAll(".cert-showcase .career-item[data-pdf]");
+  if (pdfCards.length) {
+    const modal = document.createElement("div");
+    modal.className = "pdf-modal";
+    modal.hidden = true;
+    modal.innerHTML = `
+      <div class="pdf-modal-box" role="dialog" aria-modal="true" aria-label="Certificate PDF viewer">
+        <div class="pdf-modal-bar">
+          <a class="pdf-modal-open" href="#" target="_blank" rel="noopener noreferrer">Open PDF in new tab</a>
+          <button type="button" class="pdf-modal-close" aria-label="Close">×</button>
+        </div>
+        <iframe title="Certificate PDF"></iframe>
+      </div>
+    `;
+    document.body.appendChild(modal);
+
+    const frame = modal.querySelector("iframe");
+    const openLink = modal.querySelector(".pdf-modal-open");
+    const closeBtn = modal.querySelector(".pdf-modal-close");
+
+    const closeModal = () => {
+      modal.hidden = true;
+      frame.src = "";
+    };
+
+    pdfCards.forEach((card) => {
+      card.addEventListener("click", () => {
+        const pdfUrl = card.getAttribute("data-pdf");
+        frame.src = pdfUrl;
+        openLink.href = pdfUrl;
+        modal.hidden = false;
+      });
+    });
+
+    closeBtn.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !modal.hidden) closeModal();
+    });
+  }
+
   // Smooth scrolling
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener("click", function (e) {
@@ -618,6 +682,30 @@ document.addEventListener("DOMContentLoaded", function () {
   }, true);
 })();
 /* CERTS:END */
+
+// Career gallery category filter (About page)
+  const filterButtons = document.querySelectorAll(".gallery-filters .filter-btn");
+  const careerItems = document.querySelectorAll(".career-grid .career-item");
+
+  if (filterButtons.length && careerItems.length) {
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const filter = btn.getAttribute("data-filter");
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        careerItems.forEach((item) => {
+          const match = filter === "all" || item.getAttribute("data-category") === filter;
+          item.classList.toggle("is-hidden", !match);
+        });
+      });
+    });
+  }
+
+
+
+
+
 
 /* VISIBLE-FIXES:START */
 (function () {

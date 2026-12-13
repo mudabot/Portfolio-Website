@@ -377,6 +377,151 @@
     color: #bbb;
 }
 
+/* Career & Milestones Gallery */
+.career-gallery {
+    width: calc(100% - 2 * var(--gutter));
+    max-width: var(--content-max);
+    margin: 60px auto;
+    text-align: center;
+}
+
+.career-gallery h2 {
+    font-family: var(--font-heading);
+    font-size: var(--fs-h2);
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+.dark-theme .career-gallery h2 {
+    color: #f39c12;
+}
+
+.gallery-subtitle {
+    color: #555;
+    font-size: var(--fs-body);
+    margin: 0 auto 24px;
+    max-width: 600px;
+}
+
+.dark-theme .gallery-subtitle {
+    color: #bbb;
+}
+
+.gallery-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.filter-btn {
+    background: #fff;
+    color: #2c3e50;
+    border: 1px solid rgba(44, 62, 80, 0.2);
+    padding: 8px 18px;
+    border-radius: 9999px;
+    font-family: var(--font-body);
+    font-size: var(--fs-small);
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.filter-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.filter-btn.active {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+
+.dark-theme .filter-btn {
+    background-color: #2c3e50;
+    color: #eee;
+    border-color: rgba(255, 255, 255, 0.14);
+}
+
+.dark-theme .filter-btn.active {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+
+.career-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    gap: 20px;
+}
+
+.career-item {
+    position: relative;
+    margin: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    aspect-ratio: 4 / 3;
+    cursor: pointer;
+}
+
+.career-item.is-hidden {
+    display: none;
+}
+
+.career-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+.career-item:hover img {
+    transform: scale(1.04);
+}
+
+.career-item figcaption {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 16px;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+    color: #fff;
+    text-align: left;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.career-item:hover figcaption {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.career-item figcaption strong {
+    display: block;
+    font-size: var(--fs-body);
+}
+
+.career-item figcaption span {
+    font-size: var(--fs-xs);
+    color: #f39c12;
+}
+
+@media (max-width: 767px) {
+    .career-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .career-item figcaption {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 
 /* Education & Cerficate Section */
 .education-certificates {
@@ -793,4 +938,82 @@
         max-width: 300px;
         margin: 0 auto;
     }
+}
+
+/* Keep full certificate borders visible without cropping */
+.cert-showcase .career-item {
+    background: #f8f9fa;
+}
+
+.dark-theme .cert-showcase .career-item {
+    background: #2c3e50;
+}
+
+.cert-showcase .career-item img {
+    object-fit: contain;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.cert-showcase .career-item {
+    cursor: pointer;
+}
+
+.pdf-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(0, 0, 0, 0.78);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.pdf-modal[hidden] {
+    display: none;
+}
+
+.pdf-modal-box {
+    position: relative;
+    width: min(900px, 100%);
+    height: min(85vh, 760px);
+    background: #1e1e1e;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+.pdf-modal-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px;
+    background: #2c3e50;
+    color: #fff;
+}
+
+.pdf-modal-bar a {
+    color: #f39c12;
+    font-size: var(--fs-small);
+    text-decoration: none;
+}
+
+.pdf-modal-close {
+    background: transparent;
+    border: 0;
+    color: #fff;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.pdf-modal-box iframe {
+    flex: 1;
+    width: 100%;
+    border: 0;
+    background: #fff;
 }
