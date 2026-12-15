@@ -1033,3 +1033,9 @@
     border: 0;
     background: #fff;
 }
+
+.cert-showcase .career-item img {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
+}

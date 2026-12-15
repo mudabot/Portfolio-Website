@@ -213,6 +213,59 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
+  // CERT-DRIVE-AUTOSYNC: auto-load certificates from Drive folder if key or API URL is set
+  const certSection = document.getElementById("certificates-gallery");
+  if (certSection) {
+    const driveFolder = certSection.getAttribute("data-drive-folder") || "";
+    const driveKey = certSection.getAttribute("data-drive-key") || "";
+    const apiUrl = certSection.getAttribute("data-api-url") || "";
+    const grid = certSection.querySelector(".career-grid");
+
+    const renderCertCards = (files) => {
+      if (!grid || !files.length) return;
+      grid.innerHTML = files
+        .map((f) => {
+          const title = (f.name || "Certificate")
+            .replace(/\.[A-Za-z0-9]{2,5}$/, "")
+            .replace(/[_-]+/g, " ")
+            .trim();
+          const cat = /python|cisco|software|code|dev|ml|ai/i.test(title) ? "software" : "academic";
+          const thumb = f.thumb || `https://drive.google.com/thumbnail?id=${f.id}&sz=w1000`;
+          const pdf = f.preview || `https://drive.google.com/file/d/${f.id}/preview`;
+          return `
+            <figure class="career-item" data-category="${cat}" data-pdf="${pdf}">
+              <img src="${thumb}" alt="${title}" loading="lazy">
+              <figcaption>
+                <strong>${title}</strong>
+                <span>${cat === "software" ? "Software / Technical" : "Academic"} • Click to view PDF</span>
+              </figcaption>
+            </figure>`;
+        })
+        .join("");
+    };
+
+    if (apiUrl) {
+      fetch(apiUrl)
+        .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+        .then((data) => renderCertCards(data.files || data || []))
+        .catch(() => {});
+    } else if (driveFolder && driveKey) {
+      const q = `'${driveFolder}' in parents and trashed=false and mimeType != 'application/vnd.google-apps.folder'`;
+      const url = `https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(q)}&fields=files(id,name,mimeType)&orderBy=name&key=${encodeURIComponent(driveKey)}`;
+      fetch(url)
+        .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+        .then((data) => renderCertCards(data.files || []))
+        .catch(() => {});
+    }
+  }
+
+  // Disable right-click on certificate thumbnails
+  document.addEventListener("contextmenu", (e) => {
+    if (e.target.closest(".cert-showcase, .pdf-modal-box")) {
+      e.preventDefault();
+    }
+  });
+
   // Certificate PDF overlay modal (About page)
   const pdfCards = document.querySelectorAll(".cert-showcase .career-item[data-pdf]");
   if (pdfCards.length) {
@@ -222,7 +275,7 @@ document.addEventListener("DOMContentLoaded", function () {
     modal.innerHTML = `
       <div class="pdf-modal-box" role="dialog" aria-modal="true" aria-label="Certificate PDF viewer">
         <div class="pdf-modal-bar">
-          <a class="pdf-modal-open" href="#" target="_blank" rel="noopener noreferrer">Open PDF in new tab</a>
+          <span>Certificate Preview (View Only)</span>
           <button type="button" class="pdf-modal-close" aria-label="Close">×</button>
         </div>
         <iframe title="Certificate PDF"></iframe>
@@ -231,21 +284,19 @@ document.addEventListener("DOMContentLoaded", function () {
     document.body.appendChild(modal);
 
     const frame = modal.querySelector("iframe");
-    const openLink = modal.querySelector(".pdf-modal-open");
-    const closeBtn = modal.querySelector(".pdf-modal-close");
+        const closeBtn = modal.querySelector(".pdf-modal-close");
 
     const closeModal = () => {
       modal.hidden = true;
       frame.src = "";
     };
 
-    pdfCards.forEach((card) => {
-      card.addEventListener("click", () => {
-        const pdfUrl = card.getAttribute("data-pdf");
-        frame.src = pdfUrl;
-        openLink.href = pdfUrl;
-        modal.hidden = false;
-      });
+    document.addEventListener("click", (e) => {
+      const card = e.target.closest(".cert-showcase .career-item[data-pdf]");
+      if (!card) return;
+      const pdfUrl = card.getAttribute("data-pdf");
+      frame.src = pdfUrl;
+            modal.hidden = false;
     });
 
     closeBtn.addEventListener("click", closeModal);

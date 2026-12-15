@@ -623,3 +623,10 @@ html {
         font-size: var(--fs-small);
     }
 }
+
+/* Hide unfinished placeholder cards until real projects are added */
+.project-card[data-placeholder],
+.design-card[data-placeholder],
+.graphic-item[data-placeholder] {
+    display: none;
+}
