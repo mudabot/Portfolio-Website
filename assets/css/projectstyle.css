@@ -160,6 +160,8 @@ html {
 }
 
 .project-card {
+    display: flex;
+    flex-direction: column;
     background: #fff;
     border-radius: 12px;
     overflow: hidden;
@@ -194,6 +196,9 @@ html {
 
 .project-content {
     padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
 }
 
 .project-content h3 {
@@ -227,7 +232,8 @@ html {
 .project-links {
     display: flex;
     gap: 15px;
-    margin-top: 20px;
+    margin-top: auto;
+    padding-top: 20px;
     justify-content: flex-start;
     align-items: center;
 }

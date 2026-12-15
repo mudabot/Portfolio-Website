@@ -89,16 +89,6 @@
 }
 
 
-.profile-image {
-    flex: 0 0 300px;
-}
-
-.profile-image img {
-    width: 100%;
-    border-radius: 10px;
-}
-
-
 /* Contact Section Styling */
 .contact-section {
     background: var(--background-color);

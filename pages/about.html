@@ -10,10 +10,7 @@
     <!-- Add these before your other stylesheets -->
     <link rel="stylesheet" href="https://unpkg.com/github-calendar@latest/dist/github-calendar-responsive.css"/>
     <link rel="stylesheet" href="../assets/css/indexstyle.css">
-    <link rel="stylesheet" href="../assets/css/projectstyle.css">
-    <link rel="stylesheet" href="../assets/css/servicesstyle.css">
-    <link rel="stylesheet" href="../assets/css/aboutstyle.css">
-    <link rel="stylesheet" href="../assets/css/contact.css">    
+    <link rel="stylesheet" href="../assets/css/aboutstyle.css">    
     <!-- SPEED:FONTS:START -->
     <link rel="preload" href="../assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../assets/fonts/poppins-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -83,7 +80,7 @@
                         <div class="social-links-professional">
                             <a href="https://www.linkedin.com/in/mudasir-ayuba-0a2093274/" target="_blank" aria-label="LinkedIn" rel="noopener noreferrer"><i class="fab fa-linkedin"></i></a>
                             <a href="https://github.com/mudabot" target="_blank" aria-label="GitHub" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
-                            <a href="#" target="_blank" aria-label="Instagram" rel="noopener noreferrer" data-placeholder><i class="fab fa-instagram"></i></a>
+                            <a href="#" aria-label="Instagram" rel="noopener noreferrer" data-placeholder><i class="fab fa-instagram"></i></a>
                             <a href="https://x.com/mudda_15" target="_blank" aria-label="X" rel="noopener noreferrer"><i class="fab fa-x-twitter"></i></a><!-- Add more social links -->
                         </div>
                     </div>
@@ -102,9 +99,9 @@
         <p class="gallery-subtitle">Academic milestones and technical certifications.</p>
 
         <div class="gallery-filters" role="tablist" aria-label="Filter certificates">
-            <button type="button" class="filter-btn active" data-filter="all">All</button>
-            <button type="button" class="filter-btn" data-filter="academic">Academic</button>
-            <button type="button" class="filter-btn" data-filter="software">Software</button>
+            <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button type="button" class="filter-btn" data-filter="academic" role="tab" aria-selected="false">Academic</button>
+            <button type="button" class="filter-btn" data-filter="software" role="tab" aria-selected="false">Software</button>
         </div>
 
         <div class="career-grid">
@@ -230,10 +227,10 @@
         <p class="gallery-subtitle">Moments from work, excursions, and engineering projects.</p>
 
         <div class="gallery-filters" role="tablist" aria-label="Filter career photos">
-            <button type="button" class="filter-btn active" data-filter="all">All</button>
-            <button type="button" class="filter-btn" data-filter="work">Work</button>
-            <button type="button" class="filter-btn" data-filter="excursion">Excursion</button>
-            <button type="button" class="filter-btn" data-filter="project">Project</button>
+            <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button type="button" class="filter-btn" data-filter="work" role="tab" aria-selected="false">Work</button>
+            <button type="button" class="filter-btn" data-filter="excursion" role="tab" aria-selected="false">Excursion</button>
+            <button type="button" class="filter-btn" data-filter="project" role="tab" aria-selected="false">Project</button>
         </div>
 
         <div class="career-grid">

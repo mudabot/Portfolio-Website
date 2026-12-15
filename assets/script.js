@@ -189,44 +189,6 @@ document.addEventListener("DOMContentLoaded", function () {
       });
   }
 
-  // Contact form functionality
-  const form = document.getElementById("contact-form");
-
-  if (form) {
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-
-      const name = document.getElementById("name")?.value;
-      const email = document.getElementById("email")?.value;
-      const message = document.getElementById("message")?.value;
-
-      if (!name || !email || !message) {
-        alert("Please fill in all fields");
-        return;
-      }
-
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(email)) {
-        alert("Please enter a valid email address");
-        return;
-      }
-
-      alert("Thank you for your message! We will get back to you soon.");
-      form.reset();
-    });
-
-    // Make form inputs responsive
-    const inputs = form.querySelectorAll("input, textarea");
-    inputs.forEach((input) => {
-      input.addEventListener("focus", function () {
-        this.style.borderColor = "#3498db";
-      });
-
-      input.addEventListener("blur", function () {
-        this.style.borderColor = "";
-      });
-    });
-  }
 
   // Scoped gallery category filters (Career & Certificates on About page)
   document.querySelectorAll(".career-gallery").forEach((gallery) => {
@@ -237,8 +199,11 @@ document.addEventListener("DOMContentLoaded", function () {
     filterButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         const filter = btn.getAttribute("data-filter");
-        filterButtons.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
+        filterButtons.forEach((b) => {
+          const isActive = b === btn;
+          b.classList.toggle("active", isActive);
+          b.setAttribute("aria-selected", String(isActive));
+        });
 
         items.forEach((item) => {
           const match = filter === "all" || item.getAttribute("data-category") === filter;
@@ -691,8 +656,11 @@ document.addEventListener("DOMContentLoaded", function () {
     filterButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         const filter = btn.getAttribute("data-filter");
-        filterButtons.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
+        filterButtons.forEach((b) => {
+          const isActive = b === btn;
+          b.classList.toggle("active", isActive);
+          b.setAttribute("aria-selected", String(isActive));
+        });
 
         careerItems.forEach((item) => {
           const match = filter === "all" || item.getAttribute("data-category") === filter;
