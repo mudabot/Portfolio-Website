@@ -213,6 +213,54 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
+  // CAREER-DRIVE-AUTOSYNC: auto-load career photos from portfolio-api
+  const careerSection = document.getElementById("career-gallery");
+  if (careerSection) {
+    const careerApi = careerSection.getAttribute("data-api-url") || "";
+    const grid = careerSection.querySelector(".career-grid");
+    const filtersWrap = careerSection.querySelector(".gallery-filters");
+    if (careerApi && grid && filtersWrap) {
+      fetch(careerApi)
+        .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+        .then((data) => {
+          const items = data.items || [];
+          const categories = data.categories || [];
+          if (!items.length) return;
+          filtersWrap.innerHTML =
+            `<button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>` +
+            categories.map((c) => {
+              const label = c.charAt(0).toUpperCase() + c.slice(1);
+              return `<button type="button" class="filter-btn" data-filter="${c}" role="tab" aria-selected="false">${label}</button>`;
+            }).join("");
+          grid.innerHTML = items.map((item) => {
+            const catLabel = item.category.charAt(0).toUpperCase() + item.category.slice(1);
+            return `
+              <figure class="career-item" data-category="${item.category}">
+                <img src="${item.thumb}" alt="${item.name}" loading="lazy">
+                <figcaption><strong>${item.name}</strong><span>${catLabel}</span></figcaption>
+              </figure>`;
+          }).join("");
+          const btns = filtersWrap.querySelectorAll(".filter-btn");
+          const cards = grid.querySelectorAll(".career-item");
+          btns.forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const filter = btn.getAttribute("data-filter");
+              btns.forEach((b) => {
+                const isActive = b === btn;
+                b.classList.toggle("active", isActive);
+                b.setAttribute("aria-selected", String(isActive));
+              });
+              cards.forEach((card) => {
+                const match = filter === "all" || card.getAttribute("data-category") === filter;
+                card.classList.toggle("is-hidden", !match);
+              });
+            });
+          });
+        })
+        .catch(() => {});
+    }
+  }
+
   // CERT-DRIVE-AUTOSYNC: auto-load certificates from Drive folder if key or API URL is set
   const certSection = document.getElementById("certificates-gallery");
   if (certSection) {
@@ -353,7 +401,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const grouped = {};
         projects.forEach((p) => {
-          const cat = p.category || "software";
+          const catMap = { uiux: "design", "graphic-design": "graphics" };
+          const cat = catMap[p.category] || p.category || "software";
           if (!grouped[cat]) grouped[cat] = [];
           grouped[cat].push(p);
         });
