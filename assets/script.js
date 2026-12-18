@@ -308,6 +308,53 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  // PROJECTS-GITHUB-AUTOSYNC: auto-load repos tagged with 'portfolio' from portfolio-api
+  const projectsApi = document.body.getAttribute("data-projects-api") || "";
+  if (projectsApi) {
+    fetch(projectsApi)
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((data) => {
+        const projects = data.projects || [];
+        if (!projects.length) return;
+
+        const grouped = {};
+        projects.forEach((p) => {
+          const cat = p.category || "software";
+          if (!grouped[cat]) grouped[cat] = [];
+          grouped[cat].push(p);
+        });
+
+        Object.keys(grouped).forEach((cat) => {
+          const sec = document.getElementById(cat);
+          const grid = sec && sec.querySelector(".projects-grid, .design-grid, .graphics-grid");
+          if (!grid) return;
+
+          grid.innerHTML = grouped[cat]
+            .map((p) => {
+              const tags = (p.tags || []).map((t) => `<span>${t}</span>`).join("");
+              return `
+                <div class="project-card">
+                  <div class="project-image">
+                    <img src="${p.image}" alt="${p.title}" loading="lazy">
+                  </div>
+                  <div class="project-content">
+                    <h3>${p.title}</h3>
+                    <p>${p.description}</p>
+                    <div class="tech-stack">${tags}</div>
+                    <div class="project-links">
+                      <a href="${p.url}" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-github"></i> View on GitHub
+                      </a>
+                    </div>
+                  </div>
+                </div>`;
+            })
+            .join("");
+        });
+      })
+      .catch(() => {});
+  }
+
   // Smooth scrolling
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener("click", function (e) {
