@@ -542,3 +542,13 @@ html {
     background: #34495e;
     color: #f39c12;
 }
+
+/* DARK-THEME-TAG-FIX-STRONG */
+body.dark-theme .project-card .tech-stack span,
+body.dark-theme .featured-card .tech-stack span,
+body.dark-theme .design-card .tools-used span,
+body.dark-theme .tech-stack span,
+body.dark-theme .tools-used span {
+    background-color: #34495e;
+    color: #f39c12;
+}
