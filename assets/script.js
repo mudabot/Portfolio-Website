@@ -123,60 +123,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-        // Process the events data to create a contributions map
-        const contributionsMap = new Map();
-        const today = new Date();
-        const oneYearAgo = new Date(
-          today.getFullYear() - 1,
-          today.getMonth(),
-          today.getDate(),
-        );
-
-        // Initialize the past year's worth of dates
-        for (
-          let d = new Date(oneYearAgo);
-          d <= today;
-          d.setDate(d.getDate() + 1)
-        ) {
-          contributionsMap.set(d.toISOString().split("T")[0], 0);
-        }
-
-        // Count push events
-        data.forEach((event) => {
-          if (event.type === "PushEvent") {
-            const date = event.created_at.split("T")[0];
-            if (contributionsMap.has(date)) {
-              contributionsMap.set(date, (contributionsMap.get(date) || 0) + 1);
-            }
-          }
-        });
-
-        // Convert to array and sort
-        const contributions = Array.from(contributionsMap, ([date, count]) => ({
-          date,
-          count,
-          level: count === 0 ? 0 : Math.min(Math.ceil(count / 2), 4),
-        }));
-
-        // Generate HTML
-        const calendarHtml = contributions
-          .map(
-            (contribution) => `
-                <div class="day" data-level="${contribution.level}">
-                    <span class="date">${contribution.date}</span>
-                    <span class="count">${contribution.count} contribution${contribution.count !== 1 ? "s" : ""}</span>
-                </div>
-            `,
-          )
-          .join("");
-
-        calendarDiv.innerHTML = calendarHtml;
-      })
-      .catch((error) => {
-        console.warn("GitHub Calendar:", error);
-        calendarDiv.innerHTML = "<p>Failed to load GitHub contributions</p>";
-      });
-  }
 
 
   // Scoped gallery category filters (Career & Certificates on About page)
