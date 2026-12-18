@@ -123,17 +123,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // In your existing script.js, update the GitHub Calendar section:
-  const calendarDiv = document.querySelector(".calendar");
-  const username = "mudabot"; // Replace with your GitHub username
-
-  if (calendarDiv) {
-    fetch(`https://api.github.com/users/${username}/events`)
-      .then((response) => {
-        if (!response.ok) throw new Error("GitHub API request failed");
-        return response.json();
-      })
-      .then((data) => {
         // Process the events data to create a contributions map
         const contributionsMap = new Map();
         const today = new Date();
