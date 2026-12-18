@@ -308,6 +308,40 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  // FEATURED-GITHUB-AUTOSYNC: show repos tagged 'portfolio' + 'featured' on index.html
+  const homeProjectsApi = document.body.getAttribute("data-projects-api") || "";
+  const featuredGrid = document.querySelector(".featured-grid, .featured-projects .projects-grid");
+  if (homeProjectsApi && featuredGrid) {
+    fetch(homeProjectsApi)
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((data) => {
+        const featured = (data.projects || []).filter((p) => p.featured);
+        if (!featured.length) return;
+        featuredGrid.innerHTML = featured
+          .map((p) => {
+            const tags = (p.tags || []).map((t) => `<span>${t}</span>`).join("");
+            return `
+              <div class="featured-card">
+                <div class="project-image">
+                  <img src="${p.image}" alt="${p.title}" loading="lazy">
+                </div>
+                <div class="project-content">
+                  <h3>${p.title}</h3>
+                  <p>${p.description}</p>
+                  <div class="tech-stack">${tags}</div>
+                  <div class="project-links">
+                    <a href="${p.url}" target="_blank" rel="noopener noreferrer">
+                      <i class="fab fa-github"></i> View on GitHub
+                    </a>
+                  </div>
+                </div>
+              </div>`;
+          })
+          .join("");
+      })
+      .catch(() => {});
+  }
+
   // PROJECTS-GITHUB-AUTOSYNC: auto-load repos tagged with 'portfolio' from portfolio-api
   const projectsApi = document.body.getAttribute("data-projects-api") || "";
   if (projectsApi) {
