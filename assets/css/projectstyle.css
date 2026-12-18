@@ -552,3 +552,30 @@ body.dark-theme .tools-used span {
     background-color: #34495e;
     color: #f39c12;
 }
+
+/* ALIGN-TECH-STACK-AND-LINKS */
+.project-card,
+.featured-card,
+.design-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.project-content,
+.design-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.project-content .tech-stack,
+.design-content .tools-used {
+    margin: auto 0 0 0;
+    padding-top: 16px;
+}
+
+.project-content .project-links,
+.design-content .case-study-link {
+    margin-top: 14px;
+    padding-top: 0;
+}
