@@ -535,3 +535,10 @@ html {
 .graphic-item[data-placeholder] {
     display: none;
 }
+
+/* DARK-THEME-TAG-FIX */
+.dark-theme .tech-stack span,
+.dark-theme .tools-used span {
+    background: #34495e;
+    color: #f39c12;
+}
