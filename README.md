@@ -64,3 +64,20 @@ To modify this portfolio:
 2. Test in multiple browsers
 3. Ensure mobile responsiveness
 4. Validate HTML/CSS
+
+
+## API address
+
+The pages talk to the portfolio API. The address lives in one place, `assets/config.js`:
+
+```js
+window.PORTFOLIO_API_BASE = "http://127.0.0.1:8000";   // local default
+```
+
+When the API is deployed, change it to your live address (for example `https://your-api.onrender.com`).
+Nothing else needs editing.
+
+## Icons
+
+Icons are a small local set in `assets/css/icons.css` (Font Awesome Free, CC BY 4.0), so there is no icon-font download.
+To add one, copy its SVG from fontawesome.com and add a `.fa-name` rule like the existing ones.

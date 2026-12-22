@@ -1,3 +1,11 @@
+/* Turns "/api/xyz" into "<PORTFOLIO_API_BASE>/api/xyz" (full URLs pass through). */
+function resolveApi(value) {
+  if (!value) return "";
+  if (/^https?:\/\//i.test(value)) return value;
+  var base = (window.PORTFOLIO_API_BASE || "").replace(/\/+$/, "");
+  return base + (value.charAt(0) === "/" ? value : "/" + value);
+}
+
 document.addEventListener("DOMContentLoaded", function () {
   // Publish the real header / sticky-nav heights as CSS variables so sticky
   // offsets and anchor scrolling stay correct at every screen size.
@@ -151,7 +159,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // CAREER-DRIVE-AUTOSYNC: auto-load career photos from portfolio-api
   const careerSection = document.getElementById("career-gallery");
   if (careerSection) {
-    const careerApi = careerSection.getAttribute("data-api-url") || "";
+    const careerApi = resolveApi(careerSection.getAttribute("data-api-url"));
     const grid = careerSection.querySelector(".career-grid");
     const filtersWrap = careerSection.querySelector(".gallery-filters");
     if (careerApi && grid && filtersWrap) {
@@ -200,8 +208,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const certSection = document.getElementById("certificates-gallery");
   if (certSection) {
     const driveFolder = certSection.getAttribute("data-drive-folder") || "";
-    const driveKey = certSection.getAttribute("data-drive-key") || "";
-    const apiUrl = certSection.getAttribute("data-api-url") || "";
+    const apiUrl = resolveApi(certSection.getAttribute("data-api-url"));
     const grid = certSection.querySelector(".career-grid");
 
     const renderCertCards = (files) => {
@@ -231,13 +238,6 @@ document.addEventListener("DOMContentLoaded", function () {
       fetch(apiUrl)
         .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
         .then((data) => renderCertCards(data.files || data || []))
-        .catch(() => {});
-    } else if (driveFolder && driveKey) {
-      const q = `'${driveFolder}' in parents and trashed=false and mimeType != 'application/vnd.google-apps.folder'`;
-      const url = `https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(q)}&fields=files(id,name,mimeType)&orderBy=name&key=${encodeURIComponent(driveKey)}`;
-      fetch(url)
-        .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-        .then((data) => renderCertCards(data.files || []))
         .catch(() => {});
     }
   }
@@ -292,7 +292,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // FEATURED-GITHUB-AUTOSYNC: show repos tagged 'portfolio' + 'featured' on index.html
-  const homeProjectsApi = document.body.getAttribute("data-projects-api") || "";
+  const homeProjectsApi = resolveApi(document.body.getAttribute("data-projects-api"));
   const featuredGrid = document.querySelector(".featured-grid, .featured-projects .projects-grid");
   if (homeProjectsApi && featuredGrid) {
     fetch(homeProjectsApi)
@@ -326,7 +326,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // PROJECTS-GITHUB-AUTOSYNC: auto-load repos tagged with 'portfolio' from portfolio-api
-  const projectsApi = document.body.getAttribute("data-projects-api") || "";
+  const projectsApi = resolveApi(document.body.getAttribute("data-projects-api"));
   if (projectsApi) {
     fetch(projectsApi)
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
@@ -612,7 +612,7 @@ document.addEventListener("DOMContentLoaded", function () {
   var closeBtn = modal.querySelector(".cert-close");
   var status = modal.querySelector(".cert-status");
   var embed = modal.querySelector(".cert-embed");
-  var folder = modal.getAttribute("data-drive-folder") || "", key = modal.getAttribute("data-drive-key") || "";
+  var folder = modal.getAttribute("data-drive-folder") || "";
   var lastFocus = null, index = -1, driveLoaded = false;
 
   function viewable() {
@@ -648,34 +648,11 @@ document.addEventListener("DOMContentLoaded", function () {
   function loadDrive() {
     if (driveLoaded || !folder) return;
     driveLoaded = true;
-    if (!key) {  // simple mode: Google's own folder view
-      var f = document.createElement("iframe");
-      f.src = "https://drive.google.com/embeddedfolderview?id=" + encodeURIComponent(folder) + "#grid";
-      f.title = "Certificates in Google Drive"; f.loading = "lazy";
-      embed.appendChild(f); embed.hidden = false;
-      return;
-    }
-    status.hidden = false; status.textContent = "Loading certificates from Google Drive\u2026";
-    var q = "'" + folder + "' in parents and trashed=false and mimeType != 'application/vnd.google-apps.folder'";
-    var url = "https://www.googleapis.com/drive/v3/files?q=" + encodeURIComponent(q) +
-      "&fields=" + encodeURIComponent("files(id,name,mimeType,thumbnailLink,webViewLink,description)") +
-      "&orderBy=name&pageSize=100&supportsAllDrives=true&includeItemsFromAllDrives=true&key=" + encodeURIComponent(key);
-    fetch(url).then(function (r) {
-      if (!r.ok) throw new Error("HTTP " + r.status);
-      return r.json();
-    }).then(function (data) {
-      var files = (data && data.files) || [];
-      files.forEach(addDriveItem);
-      if (files.length) status.hidden = true;
-      else status.textContent = "No certificates in the Google Drive folder yet.";
-    }).catch(function () {
-      status.hidden = false; status.textContent = "";
-      status.appendChild(document.createTextNode("Couldn\u2019t load the certificates from Google Drive right now. "));
-      var a = document.createElement("a");
-      a.href = "https://drive.google.com/drive/folders/" + folder; a.target = "_blank"; a.rel = "noopener noreferrer";
-      a.textContent = "Open the folder in Drive";
-      status.appendChild(a);
-    });
+    // Google's own folder view: no API key is ever placed in the page.
+    var f = document.createElement("iframe");
+    f.src = "https://drive.google.com/embeddedfolderview?id=" + encodeURIComponent(folder) + "#grid";
+    f.title = "Certificates in Google Drive"; f.loading = "lazy";
+    embed.appendChild(f); embed.hidden = false;
   }
 
   /* ---------- dialog ---------- */
@@ -799,7 +776,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   var status = form.querySelector(".form-status");
   var select = form.querySelector("#service");
-  var endpoint = form.getAttribute("data-endpoint") || "";
+  var endpoint = resolveApi(form.getAttribute("data-endpoint"));
   var mail = form.getAttribute("data-email") || "";
   var button = form.querySelector(".submit-btn");
 
