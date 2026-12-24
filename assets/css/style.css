@@ -1166,3 +1166,120 @@ header .theme-toggle i {
         right: 1rem;
     }
 }
+
+/* ==========================================================================
+   TRANSPARENT FLOATING GLASS DOCK NAVBAR (Theme Toggle Last)
+   ========================================================================== */
+body {
+    padding-top: 90px;
+}
+
+header {
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: min(var(--max-w), calc(100% - 24px));
+    height: 62px;
+    padding: 0 12px 0 20px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(0, 0, 0, 0.09);
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.14);
+    z-index: 1000;
+}
+
+body.dark-theme header {
+    background: rgba(18, 18, 18, 0.42);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 14px 38px rgba(0, 0, 0, 0.45);
+}
+
+header .logo a,
+header nav ul li a {
+    color: #111111;
+}
+
+body.dark-theme header .logo a,
+body.dark-theme header nav ul li a {
+    color: #f4f4f5;
+}
+
+header nav ul li a:hover {
+    color: #0a0a0a;
+    background: rgba(245, 184, 0, 0.22);
+}
+
+body.dark-theme header nav ul li a:hover {
+    color: var(--gold);
+    background: rgba(245, 184, 0, 0.14);
+}
+
+header nav ul li a.active {
+    background: var(--gold);
+    color: #0a0a0a;
+    font-weight: 600;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+header .theme-toggle {
+    order: 2;
+    position: static;
+    width: auto;
+    height: auto;
+    min-width: 0;
+    min-height: 0;
+    padding: 9px 14px;
+    border-radius: var(--radius-pill);
+    background: var(--gold);
+    color: #0a0a0a;
+    border: 0;
+    box-shadow: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+header .contact-button {
+    order: 1;
+}
+
+header .theme-toggle:hover {
+    background: var(--gold-hover);
+    color: #0a0a0a;
+    transform: translateY(-1px);
+}
+
+@media (max-width: 767px) {
+    body {
+        padding-top: 78px;
+    }
+
+    header {
+        top: 10px;
+        width: calc(100% - 16px);
+        height: 56px;
+        padding: 0 10px 0 14px;
+        border-radius: var(--radius-pill);
+    }
+
+    .header-actions {
+        gap: 6px;
+    }
+
+    header .theme-toggle,
+    .contact-button a {
+        padding: 8px 10px;
+    }
+}
