@@ -579,3 +579,19 @@ body.dark-theme .tools-used span {
     margin-top: 14px;
     padding-top: 0;
 }
+
+/* CASE-STUDY: Locus design page */
+.cs { max-width: 1100px; margin: 0 auto; padding: 24px 20px 56px; }
+.cs-back { margin: 0 0 20px; }
+.cs-back a { color: #2c3e50; text-decoration: none; font-weight: 500; }
+.cs-back a:hover { color: #b45f06; }
+.cs-intro { max-width: 760px; margin-bottom: 40px; }
+.cs-intro h2 { margin-top: 0; }
+.cs-intro p { line-height: 1.7; }
+.cs-shot { margin: 0 0 48px; }
+.cs-shot img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+.cs-shot figcaption { padding: 16px 4px 0; max-width: 760px; }
+.cs-shot figcaption h3 { margin: 0 0 6px; color: #2c3e50; }
+.cs-shot figcaption p { margin: 0; line-height: 1.65; color: #444; }
+.dark-theme .cs-back a, .dark-theme .cs-shot figcaption h3 { color: #f39c12; }
+.dark-theme .cs-shot figcaption p, .dark-theme .cs-intro p { color: #ccc; }

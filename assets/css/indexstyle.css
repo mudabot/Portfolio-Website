@@ -2815,3 +2815,6 @@ body.dark-theme .tools-used span {
     margin-top: 14px;
     padding-top: 0;
 }
+
+/* images with width/height attributes keep their proportions when CSS sets only a width */
+:where(img[width][height]) { height: auto; }
