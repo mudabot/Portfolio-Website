@@ -1,18 +1,17 @@
 /* ==========================================================================
-   FIGMA REDESIGN THEME (Obsidian / Gold / Crisp White Rounded Cards)
-   Applied on branch: redesign
+   FIGMA REDESIGN THEME — CLEANED & FIXED
+   Branch: redesign
    ========================================================================== */
 
 :root {
     --rd-bg: #f5f5f5;
     --rd-surface: #ffffff;
-    --rd-surface-alt: #fafafa;
-    --rd-border: rgba(0, 0, 0, 0.08);
+    --rd-border: rgba(0, 0, 0, 0.09);
     --rd-text: #111111;
     --rd-muted: #555555;
+    --rd-heading: #111111;
     --rd-gold: #f5b800;
     --rd-gold-hover: #ffc928;
-    --rd-gold-soft: rgba(245, 184, 0, 0.16);
     --rd-radius-card: 22px;
     --rd-radius-pill: 9999px;
     --accent: #f5b800;
@@ -21,13 +20,12 @@
 body.dark-theme {
     --rd-bg: #0a0a0a;
     --rd-surface: #141414;
-    --rd-surface-alt: #1b1b1b;
-    --rd-border: rgba(255, 255, 255, 0.09);
-    --rd-text: #f5f5f5;
-    --rd-muted: #b0b0b0;
+    --rd-border: rgba(255, 255, 255, 0.1);
+    --rd-text: #f2f2f2;
+    --rd-muted: #b5b5b5;
+    --rd-heading: #f5b800;
 }
 
-/* Base Canvas */
 html {
     scroll-behavior: smooth;
 }
@@ -38,13 +36,13 @@ body {
     transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-/* Obsidian Top Header Bar */
+/* Header Bar (Clean Obsidian Glass, No Double-Pill Contact Button) */
 header {
-    background-color: rgba(12, 12, 12, 0.88) !important;
+    background-color: rgba(12, 12, 12, 0.92) !important;
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.28);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25);
 }
 
 header .logo a,
@@ -54,95 +52,140 @@ header nav ul li a {
 
 header nav ul li a {
     border-radius: var(--rd-radius-pill);
-    padding: 8px 14px;
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 header nav ul li a:hover {
     color: var(--rd-gold);
-    background-color: rgba(245, 184, 0, 0.1);
 }
 
 header nav ul li a.active {
-    color: #0a0a0a !important;
-    background-color: var(--rd-gold);
-    font-weight: 600;
+    color: var(--rd-gold) !important;
 }
 
-/* Pill CTA Buttons (Header Contact, Hero, Resume, Project Links) */
-.contact-button a,
+/* Single Clean Pill for Header Contact Button */
+.contact-button a {
+    border-radius: var(--rd-radius-pill) !important;
+    background-color: var(--rd-gold) !important;
+    color: #0a0a0a !important;
+    border: 0 !important;
+    font-weight: 600;
+    box-shadow: 0 6px 18px rgba(245, 184, 0, 0.25);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
 .contact-button a span,
+.contact-button a p {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: #0a0a0a !important;
+    transform: none !important;
+    padding: 0 !important;
+}
+
+.contact-button a:hover {
+    background-color: var(--rd-gold-hover) !important;
+    transform: translateY(-1px);
+}
+
+/* Primary Pill Buttons (targeted cleanly to <a> / <button>, never wrapper divs) */
+.cta-button {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+.cta-button a,
 .submit-btn,
-.cta-button,
 .btn-primary {
     border-radius: var(--rd-radius-pill) !important;
     background-color: var(--rd-gold) !important;
     color: #0a0a0a !important;
+    border: 1px solid var(--rd-gold) !important;
     font-weight: 600;
-    border: 1px solid var(--rd-gold);
-    box-shadow: 0 6px 20px rgba(245, 184, 0, 0.22);
-    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 6px 18px rgba(245, 184, 0, 0.2);
+    transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
-.contact-button a:hover,
-.contact-button a span:hover,
+.cta-button a:hover,
 .submit-btn:hover,
-.cta-button:hover,
 .btn-primary:hover {
     background-color: var(--rd-gold-hover) !important;
     transform: translateY(-2px);
-    box-shadow: 0 10px 26px rgba(245, 184, 0, 0.3);
 }
 
-/* Gold Display Headings */
+/* Headings: Gold on dark, crisp charcoal on light */
 h1, h2,
-.projects-intro h1,
-.intro-service h1,
-.about-intro h1,
 .project-section h2,
 .career-gallery h2 {
-    color: var(--rd-gold) !important;
+    color: var(--rd-heading);
     letter-spacing: -0.02em;
 }
 
-/* Page Intro Banners (Unified Obsidian + Subtle Gold Radial Glow) */
+/* Intro Banners (always dark obsidian with gold heading & readable light text) */
 .intro,
 .projects-intro,
 .intro-service,
-.about-intro {
+.about-intro,
+.contact-intro {
     background:
         radial-gradient(circle at 50% 0%, rgba(245, 184, 0, 0.14), transparent 55%),
         #0a0a0a !important;
     color: #f5f5f5 !important;
 }
 
+.intro h1,
+.projects-intro h1,
+.intro-service h1,
+.about-intro h1,
+.contact-intro h1 {
+    color: var(--rd-gold) !important;
+}
+
 .intro p,
 .projects-intro p,
 .intro-service p,
-.about-intro p {
-    color: #d4d4d4 !important;
+.about-intro p,
+.contact-intro p {
+    color: #d6d6d6 !important;
 }
 
-/* Hero Portrait Gold Aura (Home) */
-.intro img,
+/* True Circular Hero & Profile Portraits (fixes 808x912 oval stretch) */
+.intro-image img,
 .profile-image img {
+    width: min(320px, 80vw);
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: center top;
     border-radius: 50%;
     border: 4px solid var(--rd-gold);
     box-shadow: 0 0 0 10px rgba(245, 184, 0, 0.1), 0 18px 40px rgba(0, 0, 0, 0.45);
 }
 
-/* Dark Elevated Surfaces & Stat Cards */
+/* Theme-Aware Elevated Surfaces (explicit text color so nothing disappears) */
 .professional-summary,
 .philosophy-section,
 .about-details,
 .hl-stat,
 .hl-tools,
-.contact-form-container,
 .contact-option {
     background-color: var(--rd-surface) !important;
+    color: var(--rd-text) !important;
     border: 1px solid var(--rd-border) !important;
     border-radius: var(--rd-radius-card) !important;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.1);
+}
+
+.professional-summary p,
+.philosophy-section p,
+.about-details p,
+.hl-stat p,
+.hl-tools p,
+.contact-option p {
+    color: var(--rd-muted) !important;
 }
 
 body.dark-theme .professional-summary,
@@ -150,12 +193,11 @@ body.dark-theme .philosophy-section,
 body.dark-theme .about-details,
 body.dark-theme .hl-stat,
 body.dark-theme .hl-tools,
-body.dark-theme .contact-form-container,
 body.dark-theme .contact-option {
-    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
 }
 
-/* Crisp White Cards (Education / Experience / Certificates / Services / Skills) */
+/* Crisp White Cards (Education / Experience / Services / Skills / Certificates) */
 .experience-item,
 .education-item,
 .skill-card,
@@ -164,23 +206,28 @@ body.dark-theme .contact-option {
     background-color: #ffffff !important;
     color: #111111 !important;
     border-radius: var(--rd-radius-card) !important;
-    border: 1px solid rgba(0, 0, 0, 0.06);
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.14);
     transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .experience-item:nth-child(even),
-.education-item:nth-child(odd),
+.education-item:nth-child(even),
 .service-card:nth-child(even) {
     background:
-        radial-gradient(circle at 50% 45%, rgba(245, 184, 0, 0.26), transparent 68%),
-        #f2f2f2 !important;
+        radial-gradient(circle at 50% 45%, rgba(245, 184, 0, 0.22), transparent 68%),
+        #f5f5f5 !important;
 }
 
 .experience-item h3,
 .education-item h3,
 .skill-card h3,
-.service-card h3 {
+.service-card h3,
+.experience-item .worked-with-label,
+.experience-item .platform-btn,
+.experience-item .exp-btn,
+.skill-card .icon,
+.service-card .icon {
     color: #111111 !important;
 }
 
@@ -197,10 +244,10 @@ body.dark-theme .contact-option {
 .skill-card:hover,
 .service-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 16px 36px rgba(245, 184, 0, 0.18);
+    box-shadow: 0 14px 32px rgba(245, 184, 0, 0.18);
 }
 
-/* Tinted Showcase Project Cards (matches Figma CricTracker / SportsBuzz style) */
+/* Showcase Project & Featured Cards */
 .project-card,
 .featured-card,
 .design-card,
@@ -212,7 +259,7 @@ body.dark-theme .contact-option {
     overflow: hidden;
     background: linear-gradient(145deg, #0e2245 0%, #101827 100%) !important;
     color: #f5f5f5 !important;
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.3);
     transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
@@ -228,14 +275,6 @@ body.dark-theme .contact-option {
     background: linear-gradient(145deg, #1b2430 0%, #0f141a 100%) !important;
 }
 
-.project-card:hover,
-.featured-card:hover,
-.design-card:hover,
-.graphic-item:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 18px 42px rgba(245, 184, 0, 0.18);
-}
-
 .project-card h3,
 .featured-card h3,
 .design-card h3 {
@@ -245,18 +284,19 @@ body.dark-theme .contact-option {
 .project-card p,
 .featured-card p,
 .design-card p {
-    color: rgba(255, 255, 255, 0.82) !important;
+    color: rgba(255, 255, 255, 0.84) !important;
 }
 
 .project-content,
+.featured-body,
 .design-content {
     display: flex;
     flex-direction: column;
     flex: 1;
 }
 
-/* Crisp White Tool & Tech Pills (matches Figma Skills + Project chips) */
 .project-content .tech-stack,
+.featured-body .featured-tags,
 .design-content .tools-used {
     margin: auto 0 0 0;
     padding-top: 16px;
@@ -264,9 +304,11 @@ body.dark-theme .contact-option {
 
 body .project-card .tech-stack span,
 body .featured-card .tech-stack span,
+body .featured-card .featured-tags li,
 body .design-card .tools-used span,
 body.dark-theme .project-card .tech-stack span,
 body.dark-theme .featured-card .tech-stack span,
+body.dark-theme .featured-card .featured-tags li,
 body.dark-theme .design-card .tools-used span,
 body.dark-theme .tech-stack span,
 body.dark-theme .tools-used span {
@@ -276,57 +318,57 @@ body.dark-theme .tools-used span {
     font-weight: 600;
     padding: 5px 12px;
     border: 1px solid rgba(0, 0, 0, 0.08);
+    list-style: none;
 }
 
-/* Outlined Pill Project Buttons */
 .project-content .project-links,
 .design-content .case-study-link {
-    margin-top: 16px;
+    margin-top: 14px;
     padding-top: 0;
 }
 
 .project-links a,
-.case-study-link a {
+.case-study-link a,
+.featured-card a.read-more {
     background-color: rgba(255, 255, 255, 0.08) !important;
     color: #ffffff !important;
-    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
     border-radius: var(--rd-radius-pill) !important;
     padding: 8px 18px !important;
     font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
     transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .project-links a:hover,
-.case-study-link a:hover {
+.case-study-link a:hover,
+.featured-card a.read-more:hover {
     background-color: var(--rd-gold) !important;
     border-color: var(--rd-gold) !important;
     color: #0a0a0a !important;
 }
 
-/* Floating Category Dock (Projects Page) */
+/* Floating Category Dock & Filter Pills */
 .project-categories {
-    background-color: rgba(14, 14, 14, 0.9) !important;
+    background-color: rgba(14, 14, 14, 0.92) !important;
     border: 1px solid rgba(245, 184, 0, 0.25) !important;
     border-radius: var(--rd-radius-pill) !important;
 }
 
-.project-categories a.active {
-    background-color: var(--rd-gold) !important;
-    color: #0a0a0a !important;
-    font-weight: 600;
-}
-
-/* Gallery Filter Pills (About Page) */
-.filter-btn {
-    border-radius: var(--rd-radius-pill) !important;
-    font-weight: 600;
-}
-
+.project-categories a.active,
 .filter-btn.active,
 body.dark-theme .filter-btn.active {
     background-color: var(--rd-gold) !important;
     border-color: var(--rd-gold) !important;
     color: #0a0a0a !important;
+    font-weight: 600;
+}
+
+.filter-btn {
+    border-radius: var(--rd-radius-pill) !important;
 }
 
 /* View-only Certificate Image Protection */
@@ -336,7 +378,7 @@ body.dark-theme .filter-btn.active {
     -webkit-user-drag: none;
 }
 
-/* White Social Pill Icons in Footer & Connect */
+/* Footer */
 footer {
     background-color: #0a0a0a !important;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
@@ -346,7 +388,7 @@ footer {
 footer .social-icon {
     background-color: #ffffff;
     color: #111111 !important;
-    border-radius: var(--rd-radius-pill);
+    border-radius: 50%;
     width: 38px;
     height: 38px;
     display: inline-flex;
@@ -360,7 +402,7 @@ footer .social-icon:hover {
     transform: translateY(-2px);
 }
 
-/* Even 3rem Floating Buttons Across All Devices */
+/* Even 3rem Floating Buttons */
 .theme-toggle,
 .back-to-top {
     box-sizing: border-box !important;
@@ -383,10 +425,6 @@ footer .social-icon:hover {
 }
 
 @media (max-width: 767px) {
-    header {
-        border-radius: 0 0 18px 18px !important;
-    }
-
     .theme-toggle {
         right: 1rem !important;
         bottom: 1rem !important;
