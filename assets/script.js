@@ -477,7 +477,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     /* ---- rotating hero subtitle (typing effect) ---- */
     var roleEl = document.querySelector(".intro span[data-roles], .hero-roles span[data-roles]");
-    if (roleEl && !reduceMotion) {
+    if (roleEl) {
       var roles;
       try { roles = JSON.parse(roleEl.getAttribute("data-roles")); } catch (e) { roles = null; }
       if (roles && roles.length > 1) {
@@ -511,7 +511,7 @@ document.addEventListener("DOMContentLoaded", function () {
             } else { pos += deleting ? -1 : 1; delay = deleting ? 35 : 70; }
             setTimeout(tick, delay);
           }
-          setTimeout(tick, 2200);
+          setTimeout(tick, 1000);
         };
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(run); else run();
       }

@@ -1968,12 +1968,22 @@ html .home-hero-bg {
 }
 
 /* === HERO TYPING ROLE === */
+.home-hero-bg .hero-roles {
+  width: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: left !important;
+}
+
 .hero-roles span[data-roles] {
   display: inline-block;
-  font-weight: 700;
-  color: #f39c12;
+  font-weight: 600;
+  color: #e2e8f0 !important;
+  text-align: left !important;
   min-height: 1.5em;
   white-space: nowrap;
+  padding: 0 !important;
+  margin: 0 !important;
 }
 
 .hero-roles span[data-roles].typing::after {
@@ -1986,4 +1996,331 @@ html .home-hero-bg {
 @keyframes heroRoleBlink {
   0%, 50%   { opacity: 1; }
   51%, 100% { opacity: 0; }
+}
+
+@media (max-width: 960px) {
+  .home-hero-bg .hero-roles,
+  .hero-roles span[data-roles] {
+    text-align: center !important;
+  }
+}
+
+/* === HERO MODERN FONT PAIRING === */
+.home-hero-bg .hero-headline {
+  font-family: "Righteous", "Space Grotesk", sans-serif !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.015em !important;
+}
+
+.home-hero-bg .hero-headline .hero-accent {
+  font-family: "Righteous", "Space Grotesk", sans-serif !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.02em !important;
+}
+
+.home-hero-bg .hero-roles,
+.home-hero-bg .hero-roles span[data-roles],
+.home-hero-bg .hero-cta-group a {
+  font-family: "Space Grotesk", "Poppins", sans-serif !important;
+}
+
+/* === ALIGN NAV & HERO CONTAINER === */
+:root {
+  --site-max-w: 1200px;
+  --site-gutter: 1.5rem;
+  --site-inner-pad: 1.5rem;
+}
+
+body header {
+  width: min(var(--site-max-w), calc(100% - (var(--site-gutter) * 2))) !important;
+  max-width: var(--site-max-w) !important;
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 1rem !important;
+  padding-inline: var(--site-inner-pad) !important;
+  border-radius: 999px !important;
+  box-sizing: border-box !important;
+}
+
+body header nav,
+body header .nav-links,
+body header .navbar-links {
+  flex: 1 1 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.4rem !important;
+  padding-inline: 0 !important;
+  margin-inline: 0 !important;
+}
+
+body header .logo,
+body header .brand,
+body header > a:first-child {
+  flex: 0 0 auto !important;
+  margin-right: 0 !important;
+}
+
+body header .nav-actions,
+body header .header-actions,
+body header .nav-right {
+  flex: 0 0 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 0.55rem !important;
+}
+
+body .home-hero-bg,
+body.dark-theme .home-hero-bg,
+html .home-hero-bg {
+  padding-inline: var(--site-gutter) !important;
+  box-sizing: border-box !important;
+}
+
+.home-hero-bg .intro-content {
+  width: 100% !important;
+  max-width: var(--site-max-w) !important;
+  margin-inline: auto !important;
+  padding-inline: var(--site-inner-pad) !important;
+  box-sizing: border-box !important;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --site-gutter: 1rem;
+    --site-inner-pad: 1rem;
+  }
+}
+
+
+/* === HERO VERTICAL BREATHING ROOM === */
+body .home-hero-bg,
+body.dark-theme .home-hero-bg,
+html .home-hero-bg {
+  min-height: 620px !important;
+  padding-top: 11.5rem !important;
+  padding-bottom: 6.5rem !important;
+}
+
+.home-hero-bg .hero-copy-stack {
+  gap: 1.85rem !important;
+}
+
+.home-hero-bg .hero-headline {
+  line-height: 1.38 !important;
+}
+
+.home-hero-bg .hero-roles {
+  line-height: 1.8 !important;
+}
+
+.home-hero-bg .hero-cta-group {
+  margin-top: 1.75rem !important;
+}
+
+@media (max-width: 960px) {
+  body .home-hero-bg,
+  body.dark-theme .home-hero-bg,
+  html .home-hero-bg {
+    min-height: auto !important;
+    padding-top: 8.5rem !important;
+    padding-bottom: 4.5rem !important;
+  }
+
+  .home-hero-bg .hero-copy-stack {
+    gap: 1.35rem !important;
+  }
+}
+
+/* === FLOATING THEME TOGGLE (LIKE MAIN) === */
+body > .theme-toggle,
+.theme-toggle {
+  position: fixed !important;
+  right: 1.5rem !important;
+  bottom: 1.5rem !important;
+  top: auto !important;
+  left: auto !important;
+  width: 3rem !important;
+  height: 3rem !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background-color: #2c3e50 !important;
+  color: #f39c12 !important;
+  border: 1.5px solid rgba(243, 156, 18, 0.45) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28) !important;
+  cursor: pointer !important;
+  z-index: 999 !important;
+  transition: transform 0.2s ease, background-color 0.2s ease !important;
+}
+
+body > .theme-toggle:hover,
+.theme-toggle:hover {
+  transform: translateY(-3px) !important;
+  background-color: #34495e !important;
+}
+
+@media (max-width: 768px) {
+  body > .theme-toggle,
+  .theme-toggle {
+    right: 1rem !important;
+    bottom: 1rem !important;
+  }
+}
+
+/* === THEME TOGGLE SUN/MOON VISIBILITY === */
+.theme-toggle .fa-sun,
+.theme-toggle .sun-icon,
+.theme-toggle .icon-sun {
+  display: none !important;
+}
+
+.theme-toggle .fa-moon,
+.theme-toggle .moon-icon,
+.theme-toggle .icon-moon {
+  display: inline-block !important;
+}
+
+body.dark-theme .theme-toggle .fa-sun,
+body.dark-theme .theme-toggle .sun-icon,
+body.dark-theme .theme-toggle .icon-sun {
+  display: inline-block !important;
+}
+
+body.dark-theme .theme-toggle .fa-moon,
+body.dark-theme .theme-toggle .moon-icon,
+body.dark-theme .theme-toggle .icon-moon {
+  display: none !important;
+}
+
+/* === FOOTER BACK TO TOP === */
+.back-to-top {
+  display: none !important;
+}
+
+.footer-top-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+}
+
+.footer-back-to-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #f39c12;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  opacity: 0.9;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.footer-back-to-top:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+/* === HIGHLIGHTS TOOLS ONLY === */
+.highlights {
+  display: block !important;
+  text-align: center;
+  padding: 3.5rem 1.5rem !important;
+}
+
+.highlights .hl-tools {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.highlights .hl-title {
+  margin: 0 !important;
+  color: #f39c12 !important;
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em;
+}
+
+.highlights .hl-tools-list {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: 0.85rem !important;
+}
+
+.highlights .hl-tool {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  padding: 0.55rem 1.15rem !important;
+  border-radius: 999px !important;
+  background: #ffffff !important;
+  color: #1e293b !important;
+  font-weight: 600 !important;
+  font-size: 0.92rem !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.highlights .hl-tool:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2) !important;
+}
+
+.highlights .hl-see-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: #f39c12;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  padding: 0.45rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(243, 156, 18, 0.45);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.highlights .hl-see-more:hover {
+  background: rgba(243, 156, 18, 0.12);
+  transform: translateY(-2px);
+}
+
+/* === HIGHLIGHTS WIDTH MATCH NAV === */
+main {
+  max-width: none !important;
+  width: 100% !important;
+  padding-inline: 0 !important;
+}
+
+body .highlights,
+body.dark-theme .highlights {
+  width: min(var(--site-max-w, 1200px), calc(100% - (var(--site-gutter, 1.5rem) * 2))) !important;
+  max-width: var(--site-max-w, 1200px) !important;
+  margin-inline: auto !important;
+  padding-inline: var(--site-inner-pad, 1.5rem) !important;
+  box-sizing: border-box !important;
+}
+
+.highlights .hl-tools {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-inline: auto !important;
+  box-sizing: border-box !important;
 }

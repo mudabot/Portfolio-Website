@@ -33,7 +33,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/style.css?v=18">
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -51,10 +51,7 @@
             <div class="contact-button">
             <a href="contact.html" aria-label="Contact"><span><i class="fas fa-phone"></i></span><p>Contact</p></a>
         </div>
-            <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
-            <i class="fas fa-sun sun-icon"></i>
-            <i class="fas fa-moon moon-icon"></i>
-        </button>
+            
         </div>
     </header>
 
@@ -196,10 +193,15 @@
                 <li data-placeholder><a href="#" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook"></i></a></li>
             </ul>
         </div>
-    </footer>
+      <div class="footer-top-row"><a href="#top" class="footer-back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">Back to top <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></a></div>
+</footer>
 
     <script src="../assets/config.js"></script>
     <script src="../assets/script.js"></script>
 
+  <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+            <i class="fas fa-sun sun-icon"></i>
+            <i class="fas fa-moon moon-icon"></i>
+        </button>
 </body>
 </html>

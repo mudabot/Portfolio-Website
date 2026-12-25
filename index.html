@@ -52,7 +52,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/style.css?v=8">
+    <link rel="stylesheet" href="assets/css/style.css?v=23">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Righteous&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body class="home" data-projects-api="/api/projects">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -70,10 +72,7 @@
             <div class="contact-button">
             <a href="pages/contact.html" aria-label="Contact"><span><i class="fas fa-phone"></i></span><p>Contact</p></a>
         </div>
-            <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
-            <i class="fas fa-sun sun-icon"></i>
-            <i class="fas fa-moon moon-icon"></i>
-        </button>
+            
         </div>
     </header>
 
@@ -83,10 +82,10 @@
         <div class="intro-content">
             <div class="hero-copy-stack">
   <h1 class="hero-headline">Hello, World!<br>I’m <span class="hero-accent">Mudasir Ayuba</span></h1>
-  <p class="hero-roles">A <strong>Computer Engineer | AI/ML Engineer | Web Designer | Graphic Designer</strong></p>
+  <p class="hero-roles"><span data-roles='["A Computer Engineer", "An AI/ML Engineer", "A Web Designer", "A Graphic Designer"]'>‘A Computer Engineer’</span></p>
   <div class="hero-cta-group">
     <a href="assets/resume.pdf" class="hero-btn-outline" target="_blank" rel="noopener">
-      <i class="fa-solid fa-download"></i> Resume
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg> Resume
     </a>
     <a href="pages/contact.html" class="hero-btn-primary">Reach Out</a>
   </div>
@@ -109,18 +108,8 @@
 
     <!-- FRONTEND-EXTRAS:HIGHLIGHTS:START -->
     <section class="highlights" aria-label="At a glance">
-        <div class="hl-stats">
-            <div class="hl-stat">
-                <span class="hl-num" data-count="10" data-suffix="+">10+</span>
-                <span class="hl-label">Years of experience</span>
-            </div>
-            <div class="hl-stat">
-                <span class="hl-num" data-count="3">3</span>
-                <span class="hl-label">Disciplines: software, hardware and design</span>
-            </div>
-        </div>
         <div class="hl-tools">
-            <p class="hl-title">Tools I work with</p>
+            <h2 class="hl-title">Tools I Work With</h2>
             <ul class="hl-tools-list">
                 <li class="hl-tool"><i class="fab fa-html5" aria-hidden="true"></i><span>HTML5</span></li>
                 <li class="hl-tool"><i class="fab fa-css3-alt" aria-hidden="true"></i><span>CSS3</span></li>
@@ -133,6 +122,7 @@
                 <li class="hl-tool"><i class="fab fa-figma" aria-hidden="true"></i><span>Figma</span></li>
                 <li class="hl-tool"><i class="fas fa-microchip" aria-hidden="true"></i><span>KiCad</span></li>
             </ul>
+            <a href="pages/about.html#skills" class="hl-see-more">See more skills & tools →</a>
         </div>
     </section>
     <!-- FRONTEND-EXTRAS:HIGHLIGHTS:END -->
@@ -265,10 +255,15 @@
                 <li data-placeholder><a href="#" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook"></i></a></li>
             </ul>
         </div>
-    </footer>
+      <div class="footer-top-row"><a href="#top" class="footer-back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">Back to top <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></a></div>
+</footer>
 
  <script src="assets/config.js"></script>
-    <script src="assets/script.js"></script>
+    <script src="assets/script.js?v=2"></script>
 
+  <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+            <i class="fas fa-sun sun-icon"></i>
+            <i class="fas fa-moon moon-icon"></i>
+        </button>
 </body>
 </html>
