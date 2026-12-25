@@ -476,7 +476,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     /* ---- rotating hero subtitle (typing effect) ---- */
-    var roleEl = document.querySelector(".intro h1 span[data-roles]");
+    var roleEl = document.querySelector(".intro span[data-roles], .hero-roles span[data-roles]");
     if (roleEl && !reduceMotion) {
       var roles;
       try { roles = JSON.parse(roleEl.getAttribute("data-roles")); } catch (e) { roles = null; }

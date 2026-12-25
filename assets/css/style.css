@@ -1848,11 +1848,19 @@ html .home-hero-bg {
 body .home-hero-bg,
 body.dark-theme .home-hero-bg,
 html .home-hero-bg {
+  display: block !important;
+  padding-inline: 1.5rem !important;
+}
+
+.home-hero-bg .intro-content {
   display: grid !important;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) !important;
   align-items: center !important;
-  gap: 2.5rem !important;
-  padding-inline: max(2rem, calc((100vw - 1180px) / 2)) !important;
+  gap: 3rem !important;
+  max-width: 1160px !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
 }
 
 .home-hero-bg .hero-copy-stack {
@@ -1869,11 +1877,10 @@ html .home-hero-bg {
 
 .home-hero-bg .hero-visual-stage {
   margin: 0 auto !important;
-  max-width: 540px !important;
+  max-width: 520px !important;
   min-height: 290px !important;
 }
 
-/* Pull the outer floating pills slightly closer inside the right column */
 .home-hero-bg .pill-l1 { left: 2%; }
 .home-hero-bg .pill-l2 { left: -4%; }
 .home-hero-bg .pill-l3 { left: 4%; }
@@ -1882,12 +1889,9 @@ html .home-hero-bg {
 .home-hero-bg .pill-r3 { right: 4%; }
 
 @media (max-width: 960px) {
-  body .home-hero-bg,
-  body.dark-theme .home-hero-bg,
-  html .home-hero-bg {
+  .home-hero-bg .intro-content {
     grid-template-columns: 1fr !important;
-    gap: 2rem !important;
-    padding-inline: 1.25rem !important;
+    gap: 2.25rem !important;
   }
 
   .home-hero-bg .hero-copy-stack {
@@ -1907,4 +1911,79 @@ html .home-hero-bg {
   .home-hero-bg .pill-r1 { right: 6%; }
   .home-hero-bg .pill-r2 { right: 0%; }
   .home-hero-bg .pill-r3 { right: 8%; }
+}
+
+/* === HERO SPACING & SCALE TUNING === */
+body .home-hero-bg,
+body.dark-theme .home-hero-bg,
+html .home-hero-bg {
+  min-height: 540px !important;
+  padding-top: 10.5rem !important;
+  padding-bottom: 5.5rem !important;
+  padding-inline: 2rem !important;
+}
+
+.home-hero-bg .intro-content {
+  max-width: 1280px !important;
+  gap: 4rem !important;
+}
+
+.home-hero-bg .hero-copy-stack {
+  max-width: 640px !important;
+  gap: 1.15rem !important;
+}
+
+.home-hero-bg .hero-headline {
+  font-size: clamp(2.1rem, 3.8vw, 3.1rem) !important;
+  line-height: 1.25 !important;
+}
+
+.home-hero-bg .hero-roles {
+  font-size: clamp(1.02rem, 1.5vw, 1.18rem) !important;
+  line-height: 1.65 !important;
+}
+
+.home-hero-bg .hero-exp-line {
+  font-size: clamp(1rem, 1.4vw, 1.12rem) !important;
+  line-height: 1.5 !important;
+}
+
+.home-hero-bg .hero-cta-group {
+  margin-top: 1.2rem !important;
+}
+
+@media (max-width: 960px) {
+  body .home-hero-bg,
+  body.dark-theme .home-hero-bg,
+  html .home-hero-bg {
+    min-height: auto !important;
+    padding-top: 8rem !important;
+    padding-bottom: 3.75rem !important;
+    padding-inline: 1.25rem !important;
+  }
+
+  .home-hero-bg .intro-content {
+    gap: 2.5rem !important;
+  }
+}
+
+/* === HERO TYPING ROLE === */
+.hero-roles span[data-roles] {
+  display: inline-block;
+  font-weight: 700;
+  color: #f39c12;
+  min-height: 1.5em;
+  white-space: nowrap;
+}
+
+.hero-roles span[data-roles].typing::after {
+  content: "|";
+  margin-left: 3px;
+  color: #f39c12;
+  animation: heroRoleBlink 0.9s steps(1) infinite;
+}
+
+@keyframes heroRoleBlink {
+  0%, 50%   { opacity: 1; }
+  51%, 100% { opacity: 0; }
 }
