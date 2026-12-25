@@ -2016,6 +2016,8 @@ html .home-hero-bg {
   font-family: "Righteous", "Space Grotesk", sans-serif !important;
   font-weight: 400 !important;
   letter-spacing: 0.02em !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
 }
 
 .home-hero-bg .hero-roles,
@@ -2323,4 +2325,330 @@ body.dark-theme .highlights {
   max-width: 100% !important;
   margin-inline: auto !important;
   box-sizing: border-box !important;
+}
+
+/* === HERO THEME BACKGROUNDS (DAY / NIGHT) === */
+/* Day (light) theme default */
+body:not(.dark-theme) .home-hero-bg,
+html body:not(.dark-theme) .home-hero-bg {
+  background-color: #eef2f6 !important;
+  background-image:
+    linear-gradient(180deg, rgba(248, 250, 252, 0.25) 0%, rgba(231, 230, 230, 0.55) 100%),
+    url("../images/hero-bg-light.jpg") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  color: #1e293b !important;
+}
+
+body:not(.dark-theme) .home-hero-bg .hero-headline,
+body:not(.dark-theme) .home-hero-bg .hero-roles,
+body:not(.dark-theme) .home-hero-bg .hero-roles span[data-roles] {
+  color: #2c3e50 !important;
+}
+
+body:not(.dark-theme) .home-hero-bg .hero-headline .hero-accent {
+  color: #f39c12 !important;
+}
+
+body:not(.dark-theme) .home-hero-bg .hero-btn-outline {
+  color: #2c3e50 !important;
+  border-color: #2c3e50 !important;
+}
+
+body:not(.dark-theme) .home-hero-bg .hero-btn-outline:hover {
+  background: rgba(44, 62, 80, 0.08) !important;
+}
+
+/* Night (dark) theme */
+body.dark-theme .home-hero-bg,
+html body.dark-theme .home-hero-bg {
+  background-color: #1a252f !important;
+  background-image: linear-gradient(180deg, rgba(26, 37, 47, 0.35) 0%, rgba(26, 37, 47, 0.65) 100%), url("../images/hero-bg.jpg") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  color: #f8fafc !important;
+}
+
+body.dark-theme .home-hero-bg .hero-headline {
+  color: #f8fafc !important;
+}
+
+body.dark-theme .home-hero-bg .hero-roles,
+body.dark-theme .home-hero-bg .hero-roles span[data-roles] {
+  color: #e2e8f0 !important;
+}
+
+body.dark-theme .home-hero-bg .hero-headline .hero-accent {
+  color: #f39c12 !important;
+}
+
+body.dark-theme .home-hero-bg .hero-btn-outline {
+  color: #f39c12 !important;
+  border-color: #f39c12 !important;
+}
+
+/* === LIGHT THEME NAVBAR DOCK === */
+/* Day (light) mode frosted white dock */
+body:not(.dark-theme) header {
+  background-color: rgba(255, 255, 255, 0.82) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(44, 62, 80, 0.12) !important;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08) !important;
+}
+
+body:not(.dark-theme) header a,
+body:not(.dark-theme) header nav a,
+body:not(.dark-theme) header .logo,
+body:not(.dark-theme) header .brand {
+  color: #2c3e50 !important;
+}
+
+body:not(.dark-theme) header nav a:hover,
+body:not(.dark-theme) header nav a.active {
+  color: #f39c12 !important;
+}
+
+body:not(.dark-theme) .theme-toggle {
+  background-color: #ffffff !important;
+  color: #2c3e50 !important;
+  border-color: rgba(44, 62, 80, 0.18) !important;
+}
+
+/* Keep dark slate dock in night mode */
+body.dark-theme header {
+  background-color: rgba(44, 62, 80, 0.85) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+}
+
+/* === LIGHT THEME NAVBAR LOGO & ACTIVE TAB FIX === */
+/* Day mode logo color (#2c3e50 matching main header) */
+body:not(.dark-theme) header .logo,
+body:not(.dark-theme) header .logo a,
+body:not(.dark-theme) header .brand,
+body:not(.dark-theme) header > a:first-child {
+  color: #2c3e50 !important;
+}
+
+/* Night mode logo color */
+body.dark-theme header .logo,
+body.dark-theme header .logo a,
+body.dark-theme header .brand,
+body.dark-theme header > a:first-child {
+  color: #f8fafc !important;
+}
+
+/* Selected / active tab in day mode: high-contrast white text on #2c3e50 pill */
+body:not(.dark-theme) header nav a.active,
+body:not(.dark-theme) header nav a[aria-current="page"],
+body:not(.dark-theme) header .active > a {
+  background-color: #2c3e50 !important;
+  color: #ffffff !important;
+  border-radius: 999px !important;
+}
+
+body:not(.dark-theme) header nav a:not(.active):not([aria-current="page"]):hover {
+  color: #f39c12 !important;
+}
+
+/* Selected / active tab in night mode: dark text on #f39c12 pill */
+body.dark-theme header nav a.active,
+body.dark-theme header nav a[aria-current="page"],
+body.dark-theme header .active > a {
+  background-color: #f39c12 !important;
+  color: #1a252f !important;
+  border-radius: 999px !important;
+}
+
+/* Ensure any icons inside active tab match text color */
+header nav a.active i,
+header nav a[aria-current="page"] i {
+  color: inherit !important;
+}
+
+/* === LOGO COLOR FIX (DAY / NIGHT) === */
+/* Day mode: tint text, SVG paths, AND white logo images to #2c3e50 */
+body:not(.dark-theme) header .logo,
+body:not(.dark-theme) header .logo a,
+body:not(.dark-theme) header .brand,
+body:not(.dark-theme) header > a:first-child {
+  color: #2c3e50 !important;
+}
+
+body:not(.dark-theme) header .logo svg,
+body:not(.dark-theme) header .logo svg path,
+body:not(.dark-theme) header .brand svg,
+body:not(.dark-theme) header .brand svg path,
+body:not(.dark-theme) header > a:first-child svg path {
+  fill: #2c3e50 !important;
+}
+
+body:not(.dark-theme) header .logo img,
+body:not(.dark-theme) header .brand img,
+body:not(.dark-theme) header > a:first-child img {
+  filter: brightness(0) saturate(100%) invert(20%) sepia(18%) saturate(900%) hue-rotate(167deg) brightness(94%) contrast(90%) !important;
+}
+
+/* Night mode: keep logo crisp light */
+body.dark-theme header .logo img,
+body.dark-theme header .brand img,
+body.dark-theme header > a:first-child img {
+  filter: brightness(0) invert(1) !important;
+}
+
+/* === LIGHT MODE NAVBAR CONTACT BUTTON === */
+body:not(.dark-theme) header a[href*="contact"],
+body:not(.dark-theme) header .contact-btn,
+body:not(.dark-theme) header .nav-cta {
+  background-color: #2c3e50 !important;
+  color: #ffffff !important;
+  border: 1.5px solid #2c3e50 !important;
+  border-radius: 999px !important;
+  padding: 0.48rem 1.2rem !important;
+}
+
+body:not(.dark-theme) header a[href*="contact"]:hover,
+body:not(.dark-theme) header .contact-btn:hover,
+body:not(.dark-theme) header .nav-cta:hover {
+  background-color: #34495e !important;
+  border-color: #34495e !important;
+  color: #ffffff !important;
+}
+
+body:not(.dark-theme) header a[href*="contact"] i,
+body:not(.dark-theme) header .contact-btn i,
+body:not(.dark-theme) header .nav-cta i {
+  color: #ffffff !important;
+}
+
+/* === NAVBAR TAB HOVER (FAINT GREEN) === */
+/* Day mode: faint #2c3e50 green/slate pill on hover */
+body:not(.dark-theme) header nav a:not(.active):not([aria-current="page"]):hover,
+body:not(.dark-theme) header nav a:not(.active):not([aria-current="page"]):focus-visible {
+  background-color: rgba(44, 62, 80, 0.10) !important;
+  color: #2c3e50 !important;
+  border-radius: 999px !important;
+}
+
+/* Night mode: subtle faint green tint on hover */
+body.dark-theme header nav a:not(.active):not([aria-current="page"]):hover,
+body.dark-theme header nav a:not(.active):not([aria-current="page"]):focus-visible {
+  background-color: rgba(46, 204, 113, 0.14) !important;
+  color: #f8fafc !important;
+  border-radius: 999px !important;
+}
+
+/* === REACH OUT GREEN & ALTERNATING FLOATING PILLS === */
+/* --- Day (light) mode: green Reach Out + alternating green/yellow pills --- */
+body:not(.dark-theme) .home-hero-bg .hero-btn-primary {
+  background-color: #2c3e50 !important;
+  border-color: #2c3e50 !important;
+  color: #ffffff !important;
+}
+
+body:not(.dark-theme) .home-hero-bg .hero-btn-primary:hover {
+  background-color: #34495e !important;
+  border-color: #f39c12 !important;
+  color: #ffffff !important;
+}
+
+body:not(.dark-theme) .hero-float-pill.pill-l1,
+body:not(.dark-theme) .hero-float-pill.pill-l3,
+body:not(.dark-theme) .hero-float-pill.pill-r2 {
+  background-color: #2c3e50 !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(243, 156, 18, 0.35) !important;
+}
+
+body:not(.dark-theme) .hero-float-pill.pill-l1 i,
+body:not(.dark-theme) .hero-float-pill.pill-l3 i,
+body:not(.dark-theme) .hero-float-pill.pill-r2 i {
+  color: #f39c12 !important;
+}
+
+body:not(.dark-theme) .hero-float-pill.pill-l3 svg path[fill="#1e293b"] {
+  fill: #e2e8f0 !important;
+}
+
+body:not(.dark-theme) .hero-float-pill.pill-l2,
+body:not(.dark-theme) .hero-float-pill.pill-r1,
+body:not(.dark-theme) .hero-float-pill.pill-r3 {
+  background-color: #f39c12 !important;
+  color: #1a252f !important;
+  border: 1px solid rgba(26, 37, 47, 0.15) !important;
+}
+
+body:not(.dark-theme) .hero-float-pill.pill-l2 i,
+body:not(.dark-theme) .hero-float-pill.pill-r1 i,
+body:not(.dark-theme) .hero-float-pill.pill-r3 i {
+  color: #1a252f !important;
+}
+
+/* --- Night (dark) mode: revert Reach Out to #f39c12 & pills to white --- */
+body.dark-theme .home-hero-bg .hero-btn-primary {
+  background-color: #f39c12 !important;
+  border-color: #f39c12 !important;
+  color: #1a252f !important;
+}
+
+body.dark-theme .home-hero-bg .hero-btn-primary:hover {
+  background-color: #e08e0b !important;
+  border-color: #e08e0b !important;
+  color: #1a252f !important;
+}
+
+body.dark-theme .hero-float-pill {
+  background-color: #ffffff !important;
+  color: #1e293b !important;
+  border: none !important;
+}
+
+body.dark-theme .hero-float-pill.pill-l1 i { color: #3776ab !important; }
+body.dark-theme .hero-float-pill.pill-l2 i { color: #f39c12 !important; }
+body.dark-theme .hero-float-pill.pill-r1 i { color: #2563eb !important; }
+body.dark-theme .hero-float-pill.pill-r2 i { color: #16a34a !important; }
+body.dark-theme .hero-float-pill.pill-r3 i { color: #5c5543 !important; }
+body.dark-theme .hero-float-pill.pill-l3 svg path[fill="#1e293b"] { fill: #1e293b !important; }
+
+/* === LIGHT THEME NAVBAR POP === */
+body:not(.dark-theme) header {
+  background-color: rgba(255, 255, 255, 0.94) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  border: 1.5px solid rgba(44, 62, 80, 0.22) !important;
+  box-shadow:
+    0 12px 32px rgba(44, 62, 80, 0.16),
+    0 2px 6px rgba(44, 62, 80, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+}
+
+/* === HIGHLIGHTS TOOL PILLS (DAY GREEN/YELLOW, DARK WHITE) === */
+/* Day mode: all solid green (#2c3e50) */
+body:not(.dark-theme) .highlights .hl-tool,
+body:not(.dark-theme) .highlights .hl-tool:nth-child(odd),
+body:not(.dark-theme) .highlights .hl-tool:nth-child(even) {
+  background-color: #2c3e50 !important;
+  color: #ffffff !important;
+  border-color: rgba(243, 156, 18, 0.35) !important;
+}
+
+body:not(.dark-theme) .highlights .hl-tool i,
+body:not(.dark-theme) .highlights .hl-tool:nth-child(odd) i,
+body:not(.dark-theme) .highlights .hl-tool:nth-child(even) i {
+  color: #f39c12 !important;
+}
+
+/* Night mode: crisp white pills */
+body.dark-theme .highlights .hl-tool {
+  background-color: #ffffff !important;
+  color: #1e293b !important;
+  border-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+body.dark-theme .highlights .hl-tool i {
+  color: #2c3e50 !important;
 }
