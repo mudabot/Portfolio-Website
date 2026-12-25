@@ -1283,3 +1283,221 @@ header .theme-toggle:hover {
         padding: 8px 10px;
     }
 }
+
+/* ==========================================================================
+   MAIN BRANCH COLOR PALETTE OVERRIDE (#2c3e50 / #34495e / #f39c12)
+   Keeps the redesign dock, rounded cards, and layout intact.
+   ========================================================================== */
+:root {
+    --bg: #e7e6e6;
+    --surface: #ffffff;
+    --surface-2: #f4f4f4;
+    --border: rgba(44, 62, 80, 0.12);
+    --text: #2c3e50;
+    --muted: #555555;
+    --gold: #f39c12;
+    --gold-hover: #e67e22;
+    --gold-glow: rgba(243, 156, 18, 0.22);
+    --heading: #2c3e50;
+    --card-white: #ffffff;
+    --card-dark-text: #2c3e50;
+    --card-dark-muted: #555555;
+}
+
+body.dark-theme {
+    --bg: #1a1a1a;
+    --surface: #2c3e50;
+    --surface-2: #34495e;
+    --border: rgba(255, 255, 255, 0.12);
+    --text: #eeeeee;
+    --muted: #bbbbbb;
+    --heading: #f39c12;
+}
+
+/* Intro Banners -> #34495e slate with subtle #f39c12 glow */
+.intro,
+.projects-intro,
+.intro-service,
+.about-intro,
+.contact-intro {
+    background:
+        radial-gradient(circle at 50% 0%, rgba(243, 156, 18, 0.18), transparent 60%),
+        #34495e;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.intro p,
+.projects-intro p,
+.intro-service p,
+.about-intro p,
+.contact-intro p {
+    color: #ecf0f1;
+}
+
+/* Transparent Glass Dock tinted with main's slate palette */
+header {
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(44, 62, 80, 0.12);
+}
+
+body.dark-theme header {
+    background: rgba(44, 62, 80, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+header .logo a,
+header nav ul li a {
+    color: #2c3e50;
+}
+
+body.dark-theme header .logo a,
+body.dark-theme header nav ul li a {
+    color: #eeeeee;
+}
+
+header nav ul li a.active,
+.contact-button a,
+header .theme-toggle {
+    background: #f39c12;
+    color: #ffffff;
+}
+
+.contact-button a:hover,
+header .theme-toggle:hover {
+    background: #e67e22;
+    color: #ffffff;
+}
+
+/* Hero portrait ring */
+.intro-image img {
+    background: radial-gradient(circle, #f5ab35 0%, #f39c12 75%);
+    box-shadow: 0 0 0 14px rgba(243, 156, 18, 0.14), 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+
+/* Experience / Education / Service / Skill cards match main theme */
+.experience-item,
+.education-item,
+.service-card,
+.skill-card {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.experience-item:nth-child(even),
+.education-item:nth-child(even),
+.service-card:nth-child(even) {
+    background:
+        radial-gradient(circle at 50% 45%, rgba(243, 156, 18, 0.16), transparent 68%),
+        var(--surface);
+}
+
+.experience-item h3,
+.education-item h3,
+.service-card h3,
+.skill-card h3 {
+    color: var(--heading);
+}
+
+.experience-item p,
+.education-item p,
+.service-card p,
+.skill-card p,
+.experience-item li {
+    color: var(--muted);
+}
+
+/* Project & Featured cards -> main slate blue gradient (#2c3e50 / #34495e) */
+.project-card,
+.featured-card,
+.design-card,
+.graphic-item,
+.project-card:nth-child(3n+2),
+.featured-card:nth-child(3n+2),
+.design-card:nth-child(3n+2),
+.project-card:nth-child(3n),
+.featured-card:nth-child(3n),
+.design-card:nth-child(3n) {
+    background: linear-gradient(145deg, #2c3e50 0%, #34495e 100%);
+    color: #ecf0f1;
+}
+
+.project-card h3,
+.featured-card h3,
+.design-card h3 {
+    color: #f39c12;
+}
+
+.project-card p,
+.featured-card p,
+.design-card p {
+    color: #e0e0e0;
+}
+
+.tech-stack span,
+.tools-used span,
+.featured-tags li {
+    background: #ffffff;
+    color: #2c3e50;
+}
+
+/* Contact option cards follow theme */
+.contact-option {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.contact-option h3,
+.contact-option a {
+    color: var(--heading);
+}
+
+.contact-option p {
+    color: var(--muted);
+}
+
+/* Primary pill buttons */
+.btn-primary,
+.submit-btn,
+.cta-button a,
+.cv-link,
+#download-cv,
+.download-btn {
+    background: #f39c12;
+    color: #ffffff;
+    border-color: #f39c12;
+}
+
+.btn-primary:hover,
+.submit-btn:hover,
+.cta-button a:hover,
+.cv-link:hover,
+#download-cv:hover,
+.download-btn:hover {
+    background: #e67e22;
+    border-color: #e67e22;
+}
+
+/* Footer & Floating Back-to-Top */
+footer {
+    background: #2c3e50;
+    color: #ecf0f1;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.project-categories {
+    background: rgba(44, 62, 80, 0.9);
+    border-color: rgba(243, 156, 18, 0.35);
+}
+
+.back-to-top {
+    background: #2c3e50;
+    color: #f39c12;
+    border-color: rgba(243, 156, 18, 0.45);
+}
+
+.back-to-top:hover {
+    background: #f39c12;
+    color: #ffffff;
+}
