@@ -871,3 +871,220 @@ document.addEventListener("DOMContentLoaded", function () {
     }, 0);
   });
 })();
+
+/* === PROJECTS DOCK TAG FILTER === */
+(function () {
+  var dock = document.querySelector(".project-categories");
+  if (!dock) return;
+
+  function normalizeCat(val) {
+    var s = (val || "").toLowerCase().replace(/[^a-z]/g, "");
+    if (s.indexOf("software") !== -1) return "software";
+    if (s.indexOf("hardware") !== -1 || s.indexOf("pcb") !== -1) return "hardware";
+    if (s.indexOf("ui") !== -1 || s.indexOf("ux") !== -1) return "uiux";
+    if (s.indexOf("graphic") !== -1) return "graphics";
+    if (s === "all") return "all";
+    return s;
+  }
+
+  function ensureTags() {
+    var secs = document.querySelectorAll("section[id]");
+    secs.forEach(function (sec) {
+      var cat = normalizeCat(sec.id);
+      if (!cat || cat === "all") return;
+      var label = cat === "uiux" ? "UI/UX" : cat.charAt(0).toUpperCase() + cat.slice(1);
+      sec.querySelectorAll(".project-card").forEach(function (card) {
+        if (!card.getAttribute("data-category")) card.setAttribute("data-category", cat);
+        if (!card.querySelector(".proj-cat-badge")) {
+          var h = card.querySelector("h2, h3");
+          if (h) {
+            var badge = document.createElement("span");
+            badge.className = "proj-cat-badge";
+            badge.textContent = label;
+            h.insertAdjacentElement("afterend", badge);
+          }
+        }
+      });
+    });
+  }
+
+  function applyFilter(filter) {
+    ensureTags();
+    var target = normalizeCat(filter) || "all";
+    var secs = document.querySelectorAll("section[id]");
+    secs.forEach(function (sec) {
+      var cards = sec.querySelectorAll(".project-card");
+      if (!cards.length) return;
+      var visible = 0;
+      cards.forEach(function (card) {
+        var cat = normalizeCat(card.getAttribute("data-category") || sec.id);
+        var show = (target === "all" || cat === target);
+        card.style.display = show ? "" : "none";
+        if (show) visible++;
+      });
+      sec.style.display = (target === "all" || visible > 0) ? "" : "none";
+    });
+
+    dock.querySelectorAll("a").forEach(function (a) {
+      var f = normalizeCat(a.getAttribute("data-filter") || (a.getAttribute("href") || "").replace("#", ""));
+      a.classList.toggle("active-filter", f === target);
+    });
+  }
+
+  dock.addEventListener("click", function (e) {
+    var link = e.target.closest && e.target.closest("a");
+    if (!link) return;
+    e.preventDefault();
+    var raw = link.getAttribute("data-filter") || (link.getAttribute("href") || "").replace("#", "");
+    applyFilter(raw);
+    window.scrollTo({ top: 280, behavior: "smooth" });
+  });
+
+  // Re-apply after async /api/projects fetch populates cards
+  setTimeout(ensureTags, 800);
+  setTimeout(ensureTags, 2000);
+})();
+
+/* === PROJECTS CARD META LABELS === */
+(function () {
+  function getScopePills(title, cat) {
+    var t = (title || "").toLowerCase();
+    var c = (cat || "").toLowerCase();
+    if (t.indexOf("neovim") !== -1 || t.indexOf("nvim") !== -1) {
+      return ["Editor Setup", "Dotfiles"];
+    }
+    if (t.indexOf("portfolio") !== -1 && t.indexOf("api") !== -1) {
+      return ["Backend API", "REST API"];
+    }
+    if (t.indexOf("portfolio") !== -1) {
+      return ["Website", "UI / UX"];
+    }
+    if (c.indexOf("hardware") !== -1 || c.indexOf("pcb") !== -1) {
+      return ["Hardware", "PCB Design"];
+    }
+    if (c.indexOf("ui") !== -1 || c.indexOf("ux") !== -1) {
+      return ["UI / UX", "Prototype"];
+    }
+    if (c.indexOf("graphic") !== -1) {
+      return ["Branding", "Graphic Design"];
+    }
+    return ["Software", "Development"];
+  }
+
+  function addProjectLabels() {
+    document.querySelectorAll(".projects-grid .project-card").forEach(function (card) {
+      var titleEl = card.querySelector("h2, h3");
+      var titleText = titleEl ? titleEl.textContent.trim() : "";
+      var cat = card.getAttribute("data-category") || "";
+      var badge = card.querySelector(".proj-cat-badge");
+
+      // Ensure "Worked on" label + scope pills right after the title / badge
+      if (!card.querySelector(".proj-scope-pills")) {
+        var anchor = badge || titleEl;
+        if (anchor) {
+          var wLabel = card.querySelector(".proj-worked-label");
+          if (!wLabel) {
+            wLabel = document.createElement("p");
+            wLabel.className = "proj-meta-label proj-worked-label";
+            wLabel.textContent = "Worked on";
+            anchor.insertAdjacentElement("beforebegin", wLabel);
+          }
+          var scopes = document.createElement("div");
+          scopes.className = "proj-scope-pills";
+          getScopePills(titleText, cat).forEach(function (name) {
+            var sp = document.createElement("span");
+            sp.textContent = name;
+            scopes.appendChild(sp);
+          });
+          if (badge) {
+            badge.style.display = "inline-flex";
+            badge.insertAdjacentElement("afterend", scopes);
+          } else {
+            wLabel.insertAdjacentElement("afterend", scopes);
+          }
+        }
+      }
+
+      // Ensure "Technologies I have used" label right before .tech-stack / .tools-used
+      var stack = card.querySelector(".tech-stack, .tools-used");
+      if (stack && !card.querySelector(".proj-tech-label")) {
+        var t = document.createElement("p");
+        t.className = "proj-meta-label proj-tech-label";
+        t.textContent = "Technologies I have used";
+        stack.insertAdjacentElement("beforebegin", t);
+      }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", addProjectLabels);
+  } else {
+    addProjectLabels();
+  }
+  setTimeout(addProjectLabels, 800);
+  setTimeout(addProjectLabels, 2000);
+})();
+
+/* === PROJECTS COLORED TOOL ICONS === */
+(function () {
+  var ICONS = {
+    python:     { color: "#3776ab", svg: '<path fill="currentColor" d="M12 2c-3.2 0-3 1.4-3 1.4V6h3.2v1H6.5S4 6.7 4 10.5s2.2 3.7 2.2 3.7H8v-1.9s-.1-2.2 2.1-2.2h3.5s2-.03 2-1.9V4.8S15.9 2 12 2zm-1.7 1.6a.65.65 0 1 1 0 1.3.65.65 0 0 1 0-1.3zM12 22c3.2 0 3-1.4 3-1.4V18h-3.2v-1h5.7s2.5.3 2.5-3.5-2.2-3.7-2.2-3.7H16v1.9s.1 2.2-2.1 2.2h-3.5s-2 .03-2 1.9v3.4S8.1 22 12 22zm1.7-1.6a.65.65 0 1 1 0-1.3.65.65 0 0 1 0 1.3z"/>' },
+    javascript: { color: "#eab308", svg: '<rect width="20" height="20" x="2" y="2" rx="3" fill="currentColor"/><text x="12" y="16" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1a1a1a" font-family="sans-serif">JS</text>' },
+    html:       { color: "#e34f26", svg: '<path fill="currentColor" d="M3 2l1.6 18L12 22l7.4-2L21 2H3zm14.3 5.7H8.8l.2 2.3h8.1l-.6 6.8L12 18.1l-4.5-1.3-.3-3.4h2.1l.2 1.7 2.5.7 2.5-.7.3-2.9H7l-.6-6.7h11.1l-.2 2.2z"/>' },
+    css:        { color: "#2563eb", svg: '<path fill="currentColor" d="M3 2l1.6 18L12 22l7.4-2L21 2H3zm14.2 5.6l-.2 2.2H9.3l.2 2.1h7.3l-.6 6.2L12 19.3l-4.2-1.2-.3-3.2h2.1l.1 1.6 2.3.6 2.3-.6.2-2.5H7.2l-.6-6.4h10.6z"/>' },
+    react:      { color: "#06b6d4", svg: '<circle cx="12" cy="12" r="2" fill="currentColor"/><ellipse cx="12" cy="12" rx="9" ry="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(60 12 12)" fill="none" stroke="currentColor" stroke-width="1.5"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(120 12 12)" fill="none" stroke="currentColor" stroke-width="1.5"/>' },
+    fastapi:    { color: "#009688", svg: '<path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-.6 15.5v-5H8.5L13 5.5v5h2.9l-4.5 7z"/>' },
+    node:       { color: "#16a34a", svg: '<path fill="currentColor" d="M12 2L3 7v10l9 5 9-5V7l-9-5zm0 2.3L18.8 8 12 11.7 5.2 8 12 4.3z"/>' },
+    lua:        { color: "#3b82f6", svg: '<circle cx="11" cy="13" r="7" fill="currentColor"/><circle cx="18.5" cy="5.5" r="2" fill="currentColor"/><circle cx="13.5" cy="10.5" r="1.4" fill="#fff"/>' },
+    neovim:     { color: "#57a143", svg: '<path fill="currentColor" d="M4 3l4 3.5V21l-4-4V3zm16 0l-4 3.5V21l4-4V3zM8 3l8 18h-3L5 3h3z"/>' },
+    linux:      { color: "#334155", svg: '<path fill="currentColor" d="M12 2c-1.8 0-3 1.4-3 3.2 0 .9.2 1.8.4 2.6-.9 1.5-2.1 3.3-2.5 5.4-.2 1.1.1 2.2.7 3.1-.5.4-1.3.7-1.6 1.3-.3.6 0 1.4.7 1.6 1.1.3 2.3.1 3.1-.4.7.3 1.5.4 2.2.4s1.5-.1 2.2-.4c.8.5 2 .7 3.1.4.7-.2 1-1 .7-1.6-.3-.6-1.1-.9-1.6-1.3.6-.9.9-2 .7-3.1-.4-2.1-1.6-3.9-2.5-5.4.2-.8.4-1.7.4-2.6C15 3.4 13.8 2 12 2z"/><ellipse fill="#fff" cx="12" cy="13.8" rx="3.2" ry="4.2"/>' },
+    git:        { color: "#f05032", svg: '<path fill="currentColor" d="M21.4 11.1L12.9 2.6a1.3 1.3 0 0 0-1.8 0L9.2 4.5l2.3 2.3a1.5 1.5 0 0 1 1.9 1.9l2.2 2.2a1.5 1.5 0 1 1-.9.9l-2-2v5.4a1.5 1.5 0 1 1-1.2-.1V9.6a1.5 1.5 0 0 1-.8-2L8.4 5.3 2.6 11.1a1.3 1.3 0 0 0 0 1.8l8.5 8.5a1.3 1.3 0 0 0 1.8 0l8.5-8.5a1.3 1.3 0 0 0 0-1.8z"/>' },
+    figma:      { color: "#e11d48", svg: '<path fill="#f24e1e" d="M8 2h4v6H8a3 3 0 0 1 0-6z"/><path fill="#ff7262" d="M12 2h4a3 3 0 0 1 0 6h-4V2z"/><path fill="#a259ff" d="M8 8h4v6H8a3 3 0 0 1 0-6z"/><circle fill="#1abcfe" cx="15" cy="11" r="3"/><path fill="#0acf83" d="M8 14h4v3a3 3 0 1 1-4-3z"/>' },
+    kicad:      { color: "#16a34a", svg: '<rect x="5" y="5" width="14" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>' },
+    gimp:       { color: "#78716c", svg: '<path fill="currentColor" d="M20.7 7.1a1 1 0 0 0-1.4-1.4l-9.6 9.6-1.9.5.5-1.9 9.6-9.6-1.4-1.4-9.8 9.8-1.4 5 5-1.4 10.4-9.2z"/>' },
+    sqlite:     { color: "#0284c7", svg: '<ellipse cx="12" cy="6" rx="8" ry="3" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>' },
+    docker:     { color: "#0ea5e9", svg: '<path fill="currentColor" d="M3 13h16c-.4 4.2-3.4 7-8.2 7C6 20 3.2 17.1 3 13zm3-4h3v3H6V9zm4 0h3v3h-3V9zm4 0h3v3h-3V9zm-4-4h3v3h-3V5z"/>' },
+    fallback:   { color: "#f39c12", svg: '<circle cx="12" cy="12" r="5" fill="currentColor"/>' }
+  };
+
+  function pickIcon(label) {
+    var s = (label || "").toLowerCase();
+    if (s.indexOf("python") !== -1) return ICONS.python;
+    if (s.indexOf("javascript") !== -1 || s === "js") return ICONS.javascript;
+    if (s.indexOf("html") !== -1) return ICONS.html;
+    if (s.indexOf("css") !== -1) return ICONS.css;
+    if (s.indexOf("react") !== -1) return ICONS.react;
+    if (s.indexOf("fastapi") !== -1) return ICONS.fastapi;
+    if (s.indexOf("node") !== -1) return ICONS.node;
+    if (s.indexOf("lua") !== -1) return ICONS.lua;
+    if (s.indexOf("neovim") !== -1 || s.indexOf("nvim") !== -1) return ICONS.neovim;
+    if (s.indexOf("linux") !== -1) return ICONS.linux;
+    if (s.indexOf("git") !== -1) return ICONS.git;
+    if (s.indexOf("figma") !== -1) return ICONS.figma;
+    if (s.indexOf("kicad") !== -1 || s.indexOf("pcb") !== -1) return ICONS.kicad;
+    if (s.indexOf("gimp") !== -1) return ICONS.gimp;
+    if (s.indexOf("sql") !== -1) return ICONS.sqlite;
+    if (s.indexOf("docker") !== -1) return ICONS.docker;
+    return ICONS.fallback;
+  }
+
+  function decorateToolPills() {
+    document.querySelectorAll(".projects-grid .tech-stack span, .projects-grid .tools-used span").forEach(function (sp) {
+      if (sp.querySelector(".proj-tool-icon")) return;
+      var icon = pickIcon(sp.textContent.trim());
+      var wrap = document.createElement("span");
+      wrap.className = "proj-tool-icon";
+      wrap.style.color = icon.color;
+      wrap.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">' + icon.svg + '</svg>';
+      sp.insertAdjacentElement("afterbegin", wrap);
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", decorateToolPills);
+  } else {
+    decorateToolPills();
+  }
+  setTimeout(decorateToolPills, 900);
+  setTimeout(decorateToolPills, 2100);
+})();
