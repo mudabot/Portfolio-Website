@@ -1129,6 +1129,38 @@ document.addEventListener("DOMContentLoaded", function () {
     return c;
   }
 
+  function normalizeCard(card, fallbackCat) {
+    var cat = normCat(card.dataset.category || fallbackCat);
+    card.dataset.category = cat;
+    card.classList.add("project-card");
+
+    // Normalize image wrapper
+    var imgWrap = card.querySelector(".project-image, .project-media, .design-image, .hardware-image, .graphic-image");
+    if (imgWrap) imgWrap.classList.add("project-image");
+
+    // Normalize content wrapper
+    var content = card.querySelector(".project-content, .design-content, .design-info, .hardware-content, .graphic-content");
+    if (content) content.classList.add("project-content");
+
+    // Normalize links wrapper & drop dead locus-design.html anchor
+    var links = card.querySelector(".project-links, .design-links, .hardware-links, .graphic-links");
+    if (links) {
+      links.classList.add("project-links");
+      links.querySelectorAll('a[href*="locus-design.html"]').forEach(function (a) {
+        a.remove();
+      });
+    } else if (content) {
+      links = document.createElement("div");
+      links.className = "project-links";
+      content.appendChild(links);
+    }
+
+    // Remove any dead locus-design.html links anywhere inside the card
+    card.querySelectorAll('a[href*="locus-design.html"]').forEach(function (a) {
+      a.remove();
+    });
+  }
+
   function consolidateProjects() {
     var grids = Array.from(document.querySelectorAll(".projects-grid"));
     if (!grids.length) return;
@@ -1136,36 +1168,31 @@ document.addEventListener("DOMContentLoaded", function () {
     var mainGrid = grids[0];
     var mainSection = mainGrid.closest("section");
 
-    // Ensure every card keeps its true category from its original section before moving
-    document.querySelectorAll("section[id] .project-card, .project-card").forEach(function (card) {
+    var cardSelector = ".project-card, .design-card, .hardware-card, .graphic-card";
+    document.querySelectorAll(cardSelector).forEach(function (card) {
       var sec = card.closest("section[id]");
-      if (!card.dataset.category && sec) {
-        card.dataset.category = normCat(sec.id);
-      } else if (card.dataset.category) {
-        card.dataset.category = normCat(card.dataset.category);
-      }
+      var fallbackCat = sec ? sec.id : "";
+      normalizeCard(card, fallbackCat);
 
       if (card.parentElement !== mainGrid) {
         mainGrid.appendChild(card);
       }
     });
 
-    // Make sure main section stays visible and hide now-empty category sections
+    // Ensure main section stays visible and hide now-empty category sections
     if (mainSection) {
       mainSection.style.display = "";
       mainSection.classList.add("active");
     }
     ["hardware", "design", "graphics"].forEach(function (id) {
       var sec = document.getElementById(id);
-      if (sec && sec !== mainSection && sec.querySelectorAll(".project-card").length === 0) {
+      if (sec && sec !== mainSection && sec.querySelectorAll(cardSelector).length === 0) {
         sec.style.display = "none";
       }
     });
 
     // Wire category dock buttons to filter cards inside the single grid
     var dockBtns = document.querySelectorAll(".project-categories a, .project-categories button, .category-btn");
-    if (!dockBtns.length) return;
-
     dockBtns.forEach(function (btn) {
       if (btn.dataset.singleSectionWired === "1") return;
       btn.dataset.singleSectionWired = "1";
@@ -1182,20 +1209,32 @@ document.addEventListener("DOMContentLoaded", function () {
 
         mainGrid.querySelectorAll(".project-card").forEach(function (card) {
           var cat = normCat(card.dataset.category || "");
-          if (target === "all" || cat === target) {
-            card.style.display = "";
-          } else {
-            card.style.display = "none";
-          }
+          card.style.display = (target === "all" || cat === target) ? "" : "none";
         });
       });
+    });
+
+    // Ensure every consolidated card gets its unclickable category tag pill in .project-links
+    var LABELS = { software: "Software", hardware: "Hardware", design: "UI/UX Design", graphics: "Graphic Design" };
+    mainGrid.querySelectorAll(".project-card").forEach(function (card) {
+      var links = card.querySelector(".project-links");
+      if (!links) return;
+      var tag = card.querySelector(".proj-cat-badge");
+      if (!tag) {
+        var label = LABELS[normCat(card.dataset.category)] || "Project";
+        tag = document.createElement("span");
+        tag.className = "proj-cat-badge proj-tag-pill";
+        tag.setAttribute("aria-disabled", "true");
+        tag.textContent = label;
+        links.appendChild(tag);
+      } else if (tag.parentElement !== links) {
+        links.appendChild(tag);
+      }
     });
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", function () {
-      setTimeout(consolidateProjects, 20);
-    });
+    document.addEventListener("DOMContentLoaded", function () { setTimeout(consolidateProjects, 20); });
   } else {
     setTimeout(consolidateProjects, 20);
   }
