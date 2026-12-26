@@ -476,7 +476,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     /* ---- rotating hero subtitle (typing effect) ---- */
-    var roleEl = document.querySelector(".intro span[data-roles], .hero-roles span[data-roles]");
+    var roleEl = document.querySelector(".intro span[data-roles], .intro-roles span[data-roles]");
     if (roleEl) {
       var roles;
       try { roles = JSON.parse(roleEl.getAttribute("data-roles")); } catch (e) { roles = null; }
@@ -851,3 +851,23 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 })();
 /* VISIBLE-FIXES:END */
+
+/* === THEME PERSISTENCE FIX === */
+(function () {
+  var KEY = "theme";
+  function applySaved() {
+    var saved = localStorage.getItem(KEY);
+    if (saved === "dark") document.body.classList.add("dark-theme");
+    else if (saved === "light") document.body.classList.remove("dark-theme");
+  }
+  applySaved();
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest && e.target.closest(".theme-toggle");
+    if (!btn) return;
+    // Wait until existing toggle handler flips the class, then persist it
+    setTimeout(function () {
+      var isDark = document.body.classList.contains("dark-theme");
+      localStorage.setItem(KEY, isDark ? "dark" : "light");
+    }, 0);
+  });
+})();
