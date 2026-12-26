@@ -1026,65 +1026,179 @@ document.addEventListener("DOMContentLoaded", function () {
 })();
 
 /* === PROJECTS COLORED TOOL ICONS === */
+
+/* === PROJ_TAG_NEXT_TO_LINK_START === */
 (function () {
-  var ICONS = {
-    python:     { color: "#3776ab", svg: '<path fill="currentColor" d="M12 2c-3.2 0-3 1.4-3 1.4V6h3.2v1H6.5S4 6.7 4 10.5s2.2 3.7 2.2 3.7H8v-1.9s-.1-2.2 2.1-2.2h3.5s2-.03 2-1.9V4.8S15.9 2 12 2zm-1.7 1.6a.65.65 0 1 1 0 1.3.65.65 0 0 1 0-1.3zM12 22c3.2 0 3-1.4 3-1.4V18h-3.2v-1h5.7s2.5.3 2.5-3.5-2.2-3.7-2.2-3.7H16v1.9s.1 2.2-2.1 2.2h-3.5s-2 .03-2 1.9v3.4S8.1 22 12 22zm1.7-1.6a.65.65 0 1 1 0-1.3.65.65 0 0 1 0 1.3z"/>' },
-    javascript: { color: "#eab308", svg: '<rect width="20" height="20" x="2" y="2" rx="3" fill="currentColor"/><text x="12" y="16" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1a1a1a" font-family="sans-serif">JS</text>' },
-    html:       { color: "#e34f26", svg: '<path fill="currentColor" d="M3 2l1.6 18L12 22l7.4-2L21 2H3zm14.3 5.7H8.8l.2 2.3h8.1l-.6 6.8L12 18.1l-4.5-1.3-.3-3.4h2.1l.2 1.7 2.5.7 2.5-.7.3-2.9H7l-.6-6.7h11.1l-.2 2.2z"/>' },
-    css:        { color: "#2563eb", svg: '<path fill="currentColor" d="M3 2l1.6 18L12 22l7.4-2L21 2H3zm14.2 5.6l-.2 2.2H9.3l.2 2.1h7.3l-.6 6.2L12 19.3l-4.2-1.2-.3-3.2h2.1l.1 1.6 2.3.6 2.3-.6.2-2.5H7.2l-.6-6.4h10.6z"/>' },
-    react:      { color: "#06b6d4", svg: '<circle cx="12" cy="12" r="2" fill="currentColor"/><ellipse cx="12" cy="12" rx="9" ry="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(60 12 12)" fill="none" stroke="currentColor" stroke-width="1.5"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(120 12 12)" fill="none" stroke="currentColor" stroke-width="1.5"/>' },
-    fastapi:    { color: "#009688", svg: '<path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-.6 15.5v-5H8.5L13 5.5v5h2.9l-4.5 7z"/>' },
-    node:       { color: "#16a34a", svg: '<path fill="currentColor" d="M12 2L3 7v10l9 5 9-5V7l-9-5zm0 2.3L18.8 8 12 11.7 5.2 8 12 4.3z"/>' },
-    lua:        { color: "#3b82f6", svg: '<circle cx="11" cy="13" r="7" fill="currentColor"/><circle cx="18.5" cy="5.5" r="2" fill="currentColor"/><circle cx="13.5" cy="10.5" r="1.4" fill="#fff"/>' },
-    neovim:     { color: "#57a143", svg: '<path fill="currentColor" d="M4 3l4 3.5V21l-4-4V3zm16 0l-4 3.5V21l4-4V3zM8 3l8 18h-3L5 3h3z"/>' },
-    linux:      { color: "#334155", svg: '<path fill="currentColor" d="M12 2c-1.8 0-3 1.4-3 3.2 0 .9.2 1.8.4 2.6-.9 1.5-2.1 3.3-2.5 5.4-.2 1.1.1 2.2.7 3.1-.5.4-1.3.7-1.6 1.3-.3.6 0 1.4.7 1.6 1.1.3 2.3.1 3.1-.4.7.3 1.5.4 2.2.4s1.5-.1 2.2-.4c.8.5 2 .7 3.1.4.7-.2 1-1 .7-1.6-.3-.6-1.1-.9-1.6-1.3.6-.9.9-2 .7-3.1-.4-2.1-1.6-3.9-2.5-5.4.2-.8.4-1.7.4-2.6C15 3.4 13.8 2 12 2z"/><ellipse fill="#fff" cx="12" cy="13.8" rx="3.2" ry="4.2"/>' },
-    git:        { color: "#f05032", svg: '<path fill="currentColor" d="M21.4 11.1L12.9 2.6a1.3 1.3 0 0 0-1.8 0L9.2 4.5l2.3 2.3a1.5 1.5 0 0 1 1.9 1.9l2.2 2.2a1.5 1.5 0 1 1-.9.9l-2-2v5.4a1.5 1.5 0 1 1-1.2-.1V9.6a1.5 1.5 0 0 1-.8-2L8.4 5.3 2.6 11.1a1.3 1.3 0 0 0 0 1.8l8.5 8.5a1.3 1.3 0 0 0 1.8 0l8.5-8.5a1.3 1.3 0 0 0 0-1.8z"/>' },
-    figma:      { color: "#e11d48", svg: '<path fill="#f24e1e" d="M8 2h4v6H8a3 3 0 0 1 0-6z"/><path fill="#ff7262" d="M12 2h4a3 3 0 0 1 0 6h-4V2z"/><path fill="#a259ff" d="M8 8h4v6H8a3 3 0 0 1 0-6z"/><circle fill="#1abcfe" cx="15" cy="11" r="3"/><path fill="#0acf83" d="M8 14h4v3a3 3 0 1 1-4-3z"/>' },
-    kicad:      { color: "#16a34a", svg: '<rect x="5" y="5" width="14" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>' },
-    gimp:       { color: "#78716c", svg: '<path fill="currentColor" d="M20.7 7.1a1 1 0 0 0-1.4-1.4l-9.6 9.6-1.9.5.5-1.9 9.6-9.6-1.4-1.4-9.8 9.8-1.4 5 5-1.4 10.4-9.2z"/>' },
-    sqlite:     { color: "#0284c7", svg: '<ellipse cx="12" cy="6" rx="8" ry="3" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>' },
-    docker:     { color: "#0ea5e9", svg: '<path fill="currentColor" d="M3 13h16c-.4 4.2-3.4 7-8.2 7C6 20 3.2 17.1 3 13zm3-4h3v3H6V9zm4 0h3v3h-3V9zm4 0h3v3h-3V9zm-4-4h3v3h-3V5z"/>' },
-    fallback:   { color: "#f39c12", svg: '<circle cx="12" cy="12" r="5" fill="currentColor"/>' }
+  const CAT_LABELS = {
+    software: "Software",
+    hardware: "Hardware",
+    design: "UI/UX Design",
+    "ui-ux": "UI/UX Design",
+    "ui/ux": "UI/UX Design",
+    graphics: "Graphic Design",
+    "graphic-design": "Graphic Design"
   };
 
-  function pickIcon(label) {
-    var s = (label || "").toLowerCase();
-    if (s.indexOf("python") !== -1) return ICONS.python;
-    if (s.indexOf("javascript") !== -1 || s === "js") return ICONS.javascript;
-    if (s.indexOf("html") !== -1) return ICONS.html;
-    if (s.indexOf("css") !== -1) return ICONS.css;
-    if (s.indexOf("react") !== -1) return ICONS.react;
-    if (s.indexOf("fastapi") !== -1) return ICONS.fastapi;
-    if (s.indexOf("node") !== -1) return ICONS.node;
-    if (s.indexOf("lua") !== -1) return ICONS.lua;
-    if (s.indexOf("neovim") !== -1 || s.indexOf("nvim") !== -1) return ICONS.neovim;
-    if (s.indexOf("linux") !== -1) return ICONS.linux;
-    if (s.indexOf("git") !== -1) return ICONS.git;
-    if (s.indexOf("figma") !== -1) return ICONS.figma;
-    if (s.indexOf("kicad") !== -1 || s.indexOf("pcb") !== -1) return ICONS.kicad;
-    if (s.indexOf("gimp") !== -1) return ICONS.gimp;
-    if (s.indexOf("sql") !== -1) return ICONS.sqlite;
-    if (s.indexOf("docker") !== -1) return ICONS.docker;
-    return ICONS.fallback;
-  }
+  function placeProjectTags() {
+    document.querySelectorAll(".projects-grid .project-card, .project-card").forEach(function (card) {
+      var links = card.querySelector(".project-links");
+      if (!links) return;
 
-  function decorateToolPills() {
-    document.querySelectorAll(".projects-grid .tech-stack span, .projects-grid .tools-used span").forEach(function (sp) {
-      if (sp.querySelector(".proj-tool-icon")) return;
-      var icon = pickIcon(sp.textContent.trim());
-      var wrap = document.createElement("span");
-      wrap.className = "proj-tool-icon";
-      wrap.style.color = icon.color;
-      wrap.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">' + icon.svg + '</svg>';
-      sp.insertAdjacentElement("afterbegin", wrap);
+      var tag = card.querySelector(".proj-cat-badge");
+      if (!tag) {
+        var cat = (card.dataset.category || "").toLowerCase().trim();
+        var section = card.closest("section[id]");
+        if (!cat && section) cat = section.id.toLowerCase();
+        var label = CAT_LABELS[cat] || (cat ? cat.charAt(0).toUpperCase() + cat.slice(1) : "");
+        if (!label) return;
+        tag = document.createElement("span");
+        tag.className = "proj-cat-badge";
+        tag.textContent = label;
+      } else if (tag.tagName.toLowerCase() === "a") {
+        // Ensure it is an unclickable span, not an anchor link
+        var span = document.createElement("span");
+        span.className = tag.className;
+        span.textContent = tag.textContent.trim();
+        tag.remove();
+        tag = span;
+      }
+
+      tag.classList.add("proj-tag-pill");
+      tag.setAttribute("aria-disabled", "true");
+      tag.removeAttribute("href");
+      tag.removeAttribute("tabindex");
+
+      if (tag.parentElement !== links) {
+        links.appendChild(tag);
+      }
     });
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", decorateToolPills);
+    document.addEventListener("DOMContentLoaded", function () {
+      setTimeout(placeProjectTags, 0);
+    });
   } else {
-    decorateToolPills();
+    setTimeout(placeProjectTags, 0);
   }
-  setTimeout(decorateToolPills, 900);
-  setTimeout(decorateToolPills, 2100);
+
+  window.addEventListener("load", placeProjectTags);
 })();
+/* === PROJ_TAG_NEXT_TO_LINK_END === */
+
+/* === PROJ_CARD_ORDER_START === */
+(function () {
+  function orderProjectCardContent() {
+    document.querySelectorAll(".projects-grid .project-card .project-content, .project-card .project-content").forEach(function (content) {
+      var title = content.querySelector("h3");
+      if (!title) return;
+
+      // Pick the actual description paragraph (skip any meta labels)
+      var desc = Array.from(content.querySelectorAll(":scope > p")).find(function (p) {
+        return !p.classList.contains("proj-meta-label") &&
+               !p.classList.contains("proj-worked-label") &&
+               !p.classList.contains("proj-tech-label");
+      });
+
+      if (desc && title.nextElementSibling !== desc) {
+        title.insertAdjacentElement("afterend", desc);
+      }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () {
+      setTimeout(orderProjectCardContent, 10);
+    });
+  } else {
+    setTimeout(orderProjectCardContent, 10);
+  }
+
+  window.addEventListener("load", orderProjectCardContent);
+})();
+/* === PROJ_CARD_ORDER_END === */
+
+/* === PROJ_SINGLE_SECTION_START === */
+(function () {
+  function normCat(raw) {
+    var c = (raw || "").toLowerCase().trim();
+    if (c.indexOf("software") !== -1) return "software";
+    if (c.indexOf("hardware") !== -1) return "hardware";
+    if (c.indexOf("design") !== -1 || c.indexOf("ui") !== -1 || c.indexOf("ux") !== -1) return "design";
+    if (c.indexOf("graphic") !== -1) return "graphics";
+    return c;
+  }
+
+  function consolidateProjects() {
+    var grids = Array.from(document.querySelectorAll(".projects-grid"));
+    if (!grids.length) return;
+
+    var mainGrid = grids[0];
+    var mainSection = mainGrid.closest("section");
+
+    // Ensure every card keeps its true category from its original section before moving
+    document.querySelectorAll("section[id] .project-card, .project-card").forEach(function (card) {
+      var sec = card.closest("section[id]");
+      if (!card.dataset.category && sec) {
+        card.dataset.category = normCat(sec.id);
+      } else if (card.dataset.category) {
+        card.dataset.category = normCat(card.dataset.category);
+      }
+
+      if (card.parentElement !== mainGrid) {
+        mainGrid.appendChild(card);
+      }
+    });
+
+    // Make sure main section stays visible and hide now-empty category sections
+    if (mainSection) {
+      mainSection.style.display = "";
+      mainSection.classList.add("active");
+    }
+    ["hardware", "design", "graphics"].forEach(function (id) {
+      var sec = document.getElementById(id);
+      if (sec && sec !== mainSection && sec.querySelectorAll(".project-card").length === 0) {
+        sec.style.display = "none";
+      }
+    });
+
+    // Wire category dock buttons to filter cards inside the single grid
+    var dockBtns = document.querySelectorAll(".project-categories a, .project-categories button, .category-btn");
+    if (!dockBtns.length) return;
+
+    dockBtns.forEach(function (btn) {
+      if (btn.dataset.singleSectionWired === "1") return;
+      btn.dataset.singleSectionWired = "1";
+
+      btn.addEventListener("click", function (e) {
+        e.preventDefault();
+        var raw = btn.dataset.category || btn.dataset.filter || (btn.getAttribute("href") || "").replace("#", "") || btn.textContent;
+        var target = raw.toLowerCase().trim() === "all" ? "all" : normCat(raw);
+
+        dockBtns.forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+
+        if (mainSection) mainSection.style.display = "";
+
+        mainGrid.querySelectorAll(".project-card").forEach(function (card) {
+          var cat = normCat(card.dataset.category || "");
+          if (target === "all" || cat === target) {
+            card.style.display = "";
+          } else {
+            card.style.display = "none";
+          }
+        });
+      });
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () {
+      setTimeout(consolidateProjects, 20);
+    });
+  } else {
+    setTimeout(consolidateProjects, 20);
+  }
+  window.addEventListener("load", consolidateProjects);
+})();
+/* === PROJ_SINGLE_SECTION_END === */

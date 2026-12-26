@@ -3868,3 +3868,506 @@ section.projects-section {
     aspect-ratio: 16 / 10 !important;
   }
 }
+
+/* === PROJECTS CARDS FINAL (EXACT HTML SELECTORS) === */
+section#software,
+section#hardware,
+section#design,
+section#graphics {
+  width: 100% !important;
+  max-width: none !important;
+  padding-inline: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.projects-grid {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 1.65rem !important;
+  width: min(var(--site-max-w, 1200px), calc(100% - (var(--site-gutter, 1.5rem) * 2))) !important;
+  max-width: var(--site-max-w, 1200px) !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.projects-grid .project-card {
+  display: grid !important;
+  grid-template-columns: minmax(320px, 44%) minmax(0, 1fr) !important;
+  gap: 1.85rem !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  min-height: 300px !important;
+  padding: 1.2rem !important;
+  border-radius: 22px !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+
+body:not(.dark-theme) .projects-grid .project-card {
+  background: linear-gradient(145deg, #ffffff 0%, #f4f7f9 100%) !important;
+  border: 1.5px solid rgba(44, 62, 80, 0.14) !important;
+  box-shadow: 0 12px 30px rgba(44, 62, 80, 0.10) !important;
+}
+
+body.dark-theme .projects-grid .project-card {
+  background: linear-gradient(135deg, #1b2c40 0%, #2c3e50 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28) !important;
+}
+
+.projects-grid .project-image,
+.projects-grid .project-media {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 265px !important;
+  border-radius: 16px !important;
+  overflow: hidden !important;
+  background: #0f172a !important;
+  margin: 0 !important;
+}
+
+.projects-grid .project-image img,
+.projects-grid .project-media img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+  border-radius: 16px !important;
+}
+
+.projects-grid .project-content {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  gap: 0.65rem !important;
+  min-width: 0 !important;
+  padding: 0.35rem 0.5rem 0.35rem 0 !important;
+  text-align: left !important;
+}
+
+/* Exact order: Title -> Worked on -> Scope Pills -> Tech Label -> Tech Pills -> Desc -> Tags -> Links */
+.projects-grid .project-content h3 { order: 1 !important; margin: 0 !important; font-size: clamp(1.35rem, 2.2vw, 1.75rem) !important; font-weight: 700 !important; }
+.projects-grid .project-content .proj-worked-label { order: 2 !important; }
+.projects-grid .project-content .proj-scope-pills { order: 3 !important; }
+.projects-grid .project-content .proj-tech-label { order: 4 !important; }
+.projects-grid .project-content .tech-stack,
+.projects-grid .project-content .tools-used { order: 5 !important; display: flex !important; flex-wrap: wrap !important; gap: 0.45rem !important; margin: 0 !important; }
+.projects-grid .project-content p:not(.proj-meta-label) { order: 6 !important; margin: 0.25rem 0 0 !important; line-height: 1.55 !important; font-size: 0.94rem !important; }
+.projects-grid .project-content .proj-cat-badge { order: 7 !important; display: inline-flex !important; margin-top: 0.1rem !important; }
+.projects-grid .project-content .project-links { order: 8 !important; display: flex !important; flex-wrap: wrap !important; gap: 0.6rem !important; margin-top: 0.4rem !important; }
+
+body:not(.dark-theme) .projects-grid .project-content h3 { color: #2c3e50 !important; }
+body.dark-theme .projects-grid .project-content h3 { color: #ffffff !important; }
+body:not(.dark-theme) .projects-grid .project-content p:not(.proj-meta-label) { color: #334155 !important; }
+body.dark-theme .projects-grid .project-content p:not(.proj-meta-label) { color: rgba(248, 250, 252, 0.82) !important; }
+
+/* Outlined pill buttons matching CricTracker reference */
+.projects-grid .project-links a {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.45rem !important;
+  padding: 0.6rem 1.35rem !important;
+  border-radius: 999px !important;
+  font-size: 0.9rem !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease !important;
+}
+
+.projects-grid .project-links a:hover {
+  transform: translateY(-2px) !important;
+}
+
+body:not(.dark-theme) .projects-grid .project-links a {
+  color: #2c3e50 !important;
+  border: 1.5px solid #2c3e50 !important;
+  background: transparent !important;
+}
+
+body:not(.dark-theme) .projects-grid .project-links a:hover {
+  background: #2c3e50 !important;
+  color: #ffffff !important;
+}
+
+body.dark-theme .projects-grid .project-links a {
+  color: #f8fafc !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.45) !important;
+  background: transparent !important;
+}
+
+body.dark-theme .projects-grid .project-links a:hover {
+  background: rgba(243, 156, 18, 0.18) !important;
+  border-color: #f39c12 !important;
+}
+
+@media (max-width: 820px) {
+  .projects-grid .project-card {
+    grid-template-columns: 1fr !important;
+    min-height: auto !important;
+    padding: 1rem !important;
+  }
+  .projects-grid .project-image,
+  .projects-grid .project-media {
+    min-height: 200px !important;
+    height: auto !important;
+    aspect-ratio: 16 / 10 !important;
+  }
+  .projects-grid .project-content {
+    padding: 0 !important;
+  }
+}
+
+/* === TECH_PILL_CLEAN_START === */
+.project-card .tech-stack {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  width: 100% !important;
+  margin: 0.35rem 0 0.75rem !important;
+  padding: 0 !important;
+}
+
+.project-card .tech-stack > span {
+  display: inline-flex !important;
+  align-items: center !important;
+  width: auto !important;
+  padding: 0.35rem 0.85rem !important;
+  margin: 0 !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: inherit !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 999px !important;
+  font-size: 0.82rem !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  box-shadow: none !important;
+}
+
+.project-card .tech-stack span::before,
+.project-card .tech-stack span::after {
+  content: none !important;
+  display: none !important;
+}
+
+body:not(.dark-theme) .project-card .tech-stack > span {
+  background: #2c3e50 !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+}
+/* === TECH_PILL_CLEAN_END === */
+
+/* === PROJ_TAG_NEXT_TO_LINK_CSS_START === */
+.project-card .project-links {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 0.7rem !important;
+  margin: 0.9rem 0 0 !important;
+  padding: 0 !important;
+}
+
+.project-card .project-links > a,
+.project-card .project-links > .proj-cat-badge,
+.project-card .project-links > .proj-tag-pill {
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.45rem !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  padding: 0 1.25rem !important;
+  margin: 0 !important;
+  border-radius: 999px !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.35) !important;
+  background: transparent !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+  font-size: 0.88rem !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  letter-spacing: 0 !important;
+  text-decoration: none !important;
+  vertical-align: middle !important;
+  white-space: nowrap !important;
+  position: static !important;
+  width: auto !important;
+}
+
+.project-card .project-links > a {
+  cursor: pointer !important;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease !important;
+}
+
+.project-card .project-links > a:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-color: rgba(255, 255, 255, 0.6) !important;
+  transform: translateY(-1px) !important;
+}
+
+.project-card .project-links > .proj-cat-badge,
+.project-card .project-links > .proj-tag-pill {
+  pointer-events: none !important;
+  cursor: default !important;
+  user-select: none !important;
+}
+
+body:not(.dark-theme) .project-card .project-links > a,
+body:not(.dark-theme) .project-card .project-links > .proj-cat-badge,
+body:not(.dark-theme) .project-card .project-links > .proj-tag-pill {
+  border-color: rgba(44, 62, 80, 0.35) !important;
+  background: transparent !important;
+  color: #2c3e50 !important;
+}
+
+body:not(.dark-theme) .project-card .project-links > a:hover {
+  background: rgba(44, 62, 80, 0.08) !important;
+  border-color: rgba(44, 62, 80, 0.6) !important;
+}
+/* === PROJ_TAG_NEXT_TO_LINK_CSS_END === */
+
+/* === PROJ_CARD_ORDER_CSS_START === */
+.project-card .project-content {
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.project-card .project-content > h3 {
+  order: 1 !important;
+}
+
+.project-card .project-content > p:not(.proj-meta-label):not(.proj-worked-label):not(.proj-tech-label) {
+  order: 2 !important;
+  margin-top: 0.35rem !important;
+  margin-bottom: 0.75rem !important;
+}
+
+.project-card .project-content > .proj-worked-label,
+.project-card .project-content > p.proj-worked-label {
+  order: 3 !important;
+}
+
+.project-card .project-content > .worked-on,
+.project-card .project-content > .proj-worked-on,
+.project-card .project-content > .proj-worked-list,
+.project-card .project-content > .project-scope,
+.project-card .project-content > .proj-scope,
+.project-card .project-content > .worked-pills {
+  order: 4 !important;
+}
+
+.project-card .project-content > .proj-tech-label,
+.project-card .project-content > p.proj-tech-label {
+  order: 5 !important;
+}
+
+.project-card .project-content > .tech-stack,
+.project-card .project-content > .tools-used {
+  order: 6 !important;
+}
+
+.project-card .project-content > .project-links {
+  order: 7 !important;
+}
+/* === PROJ_CARD_ORDER_CSS_END === */
+
+/* === PROJ_IMAGE_SIZE_START === */
+.projects-grid .project-card {
+  grid-template-columns: minmax(260px, 34%) minmax(0, 1fr) !important;
+  align-items: center !important;
+  gap: 1.5rem !important;
+}
+
+.projects-grid .project-card .project-image,
+.projects-grid .project-card .project-media {
+  width: 100% !important;
+  height: 240px !important;
+  max-height: 240px !important;
+  aspect-ratio: 4 / 3 !important;
+  border-radius: 14px !important;
+  overflow: hidden !important;
+  align-self: center !important;
+}
+
+.projects-grid .project-card .project-image img,
+.projects-grid .project-card .project-media img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+@media (max-width: 768px) {
+  .projects-grid .project-card {
+    grid-template-columns: 1fr !important;
+  }
+
+  .projects-grid .project-card .project-image,
+  .projects-grid .project-card .project-media {
+    height: 200px !important;
+    max-height: 200px !important;
+  }
+}
+/* === PROJ_IMAGE_SIZE_END === */
+
+/* === PROJ_CARD_FONT_SCALE_START === */
+.project-card .project-content > h3 {
+  font-size: 1.3rem !important;
+  line-height: 1.2 !important;
+  margin-bottom: 0.25rem !important;
+}
+
+.project-card .project-content > p:not(.proj-meta-label):not(.proj-worked-label):not(.proj-tech-label) {
+  font-size: 0.88rem !important;
+  line-height: 1.5 !important;
+}
+
+.project-card .proj-meta-label,
+.project-card .proj-worked-label,
+.project-card .proj-tech-label {
+  font-size: 0.74rem !important;
+  letter-spacing: 0.02em !important;
+}
+
+.project-card .worked-on span,
+.project-card .proj-worked-on span,
+.project-card .proj-worked-list span,
+.project-card .project-scope span,
+.project-card .proj-scope span,
+.project-card .worked-pills span,
+.project-card .tech-stack > span,
+.project-card .tools-used > span {
+  font-size: 0.75rem !important;
+  padding: 0.28rem 0.72rem !important;
+}
+
+.project-card .project-links > a,
+.project-card .project-links > .proj-cat-badge,
+.project-card .project-links > .proj-tag-pill {
+  height: 34px !important;
+  min-height: 34px !important;
+  padding: 0 1.05rem !important;
+  font-size: 0.8rem !important;
+}
+/* === PROJ_CARD_FONT_SCALE_END === */
+
+/* === PROJ_CARD_COMPACT_START === */
+.projects-grid .project-card {
+  padding: 0.9rem 1.15rem !important;
+  min-height: 0 !important;
+  gap: 1.25rem !important;
+  align-items: center !important;
+}
+
+.projects-grid .project-card .project-image,
+.projects-grid .project-card .project-media {
+  height: 200px !important;
+  max-height: 200px !important;
+}
+
+.project-card .project-content {
+  padding: 0 !important;
+  gap: 0.22rem !important;
+  line-height: 1.25 !important;
+}
+
+.project-card .project-content > h3 {
+  line-height: 1.15 !important;
+  margin: 0 0 0.12rem !important;
+}
+
+.project-card .project-content > p:not(.proj-meta-label):not(.proj-worked-label):not(.proj-tech-label) {
+  line-height: 1.32 !important;
+  margin: 0 0 0.32rem !important;
+}
+
+.project-card .proj-meta-label,
+.project-card .proj-worked-label,
+.project-card .proj-tech-label {
+  line-height: 1.1 !important;
+  margin: 0.22rem 0 0.12rem !important;
+}
+
+.project-card .worked-on,
+.project-card .proj-worked-on,
+.project-card .proj-worked-list,
+.project-card .project-scope,
+.project-card .proj-scope,
+.project-card .worked-pills,
+.project-card .tech-stack,
+.project-card .tools-used {
+  gap: 0.38rem !important;
+  margin: 0 0 0.22rem !important;
+}
+
+.project-card .worked-on span,
+.project-card .proj-worked-on span,
+.project-card .proj-worked-list span,
+.project-card .project-scope span,
+.project-card .proj-scope span,
+.project-card .worked-pills span,
+.project-card .tech-stack > span,
+.project-card .tools-used > span {
+  padding: 0.22rem 0.65rem !important;
+  line-height: 1 !important;
+}
+
+.project-card .project-links {
+  margin: 0.4rem 0 0 !important;
+  gap: 0.55rem !important;
+}
+
+.project-card .project-links > a,
+.project-card .project-links > .proj-cat-badge,
+.project-card .project-links > .proj-tag-pill {
+  height: 32px !important;
+  min-height: 32px !important;
+}
+/* === PROJ_CARD_COMPACT_END === */
+
+/* === PROJ_FIXED_DOCK_START === */
+.project-categories {
+  position: fixed !important;
+  bottom: 1.25rem !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 999 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  max-width: calc(100vw - 2rem) !important;
+  overflow-x: auto !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+#software,
+#hardware,
+#design,
+#graphics {
+  padding-top: 0.75rem !important;
+  margin-top: 0 !important;
+}
+
+main {
+  padding-bottom: 5.5rem !important;
+}
+/* === PROJ_FIXED_DOCK_END === */
+
+/* === PROJ_SINGLE_SECTION_CSS_START === */
+.projects-grid {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1.25rem !important;
+  width: 100% !important;
+  max-width: var(--site-max-w, 1200px) !important;
+  margin: 0 auto !important;
+}
+/* === PROJ_SINGLE_SECTION_CSS_END === */
