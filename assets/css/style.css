@@ -4343,9 +4343,7 @@ body:not(.dark-theme) .project-card .project-links > a:hover {
   flex-wrap: nowrap !important;
   max-width: calc(100vw - 2rem) !important;
   overflow-x: auto !important;
-  opacity: 1 !important;
-  visibility: visible !important;
-  pointer-events: auto !important;
+  /* scroll-reveal restored */
 }
 
 #software,
@@ -4363,11 +4361,66 @@ main {
 
 /* === PROJ_SINGLE_SECTION_CSS_START === */
 .projects-grid {
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 1.25rem !important;
-  width: 100% !important;
-  max-width: var(--site-max-w, 1200px) !important;
-  margin: 0 auto !important;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
 }
 /* === PROJ_SINGLE_SECTION_CSS_END === */
+
+
+/* === TECH-STACK-COLOR-ICONS === */
+.tech-stack span,
+.tools-used span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.tech-stack span i,
+.tools-used span i {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.tool-ui   { color: #f472b6; }
+.tool-dash { color: #38bdf8; }
+.tool-cv   { color: #34d399; }
+
+[data-theme="dark"] .devicon-linux-plain.colored,
+body.dark-theme .devicon-linux-plain.colored {
+  color: #f8fafc;
+}
+
+/* === WORKED-ON-TEXT-COLOR === */
+/* Match .intro-float-pill style on BOTH homepage and projects page */
+html body .proj-scope-pills span,
+html body .featured-grid .proj-scope-pills span,
+html body .projects-grid .project-card .proj-scope-pills span {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.45rem !important;
+  padding: 0.38rem 0.88rem !important;
+  border-radius: 999px !important;
+  font-weight: 600 !important;
+  font-size: 0.82rem !important;
+  white-space: nowrap !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18) !important;
+}
+
+/* Light mode: yellow/amber only (matches .intro-float-pill.pill-l2) */
+html body:not(.dark-theme) .proj-scope-pills span,
+html body:not(.dark-theme) .featured-grid .proj-scope-pills span,
+html body:not(.dark-theme) .projects-grid .project-card .proj-scope-pills span {
+  background-color: #f39c12 !important;
+  color: #1a252f !important;
+  border: 1px solid rgba(26, 37, 47, 0.15) !important;
+}
+
+/* Dark mode: match body.dark-theme .intro-float-pill */
+html body.dark-theme .proj-scope-pills span,
+html body.dark-theme .featured-grid .proj-scope-pills span,
+html body.dark-theme .projects-grid .project-card .proj-scope-pills span {
+  background-color: #ffffff !important;
+  color: #1e293b !important;
+  border: none !important;
+}

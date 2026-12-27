@@ -927,7 +927,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     dock.querySelectorAll("a").forEach(function (a) {
       var f = normalizeCat(a.getAttribute("data-filter") || (a.getAttribute("href") || "").replace("#", ""));
-      a.classList.toggle("active-filter", f === target);
+      a.classList.toggle("active", f === target);
     });
   }
 
@@ -951,13 +951,16 @@ document.addEventListener("DOMContentLoaded", function () {
     var t = (title || "").toLowerCase();
     var c = (cat || "").toLowerCase();
     if (t.indexOf("neovim") !== -1 || t.indexOf("nvim") !== -1) {
-      return ["Editor Setup", "Dotfiles"];
+      return ["Editor Setup", "Dotfiles", "Lua Config", "Keybindings", "Workflow", "CLI"];
     }
     if (t.indexOf("portfolio") !== -1 && t.indexOf("api") !== -1) {
       return ["Backend API", "REST API"];
     }
+    if (t.indexOf("vialis") !== -1) {
+      return ["AI / ML", "Computer Vision", "Backend API", "UI / UX", "Dashboard"];
+    }
     if (t.indexOf("portfolio") !== -1) {
-      return ["Website", "UI / UX"];
+      return ["Website", "UI / UX", "REST API", "Backend", "SQLite", "Responsive"];
     }
     if (c.indexOf("hardware") !== -1 || c.indexOf("pcb") !== -1) {
       return ["Hardware", "PCB Design"];
@@ -1025,7 +1028,6 @@ document.addEventListener("DOMContentLoaded", function () {
   setTimeout(addProjectLabels, 2000);
 })();
 
-/* === PROJECTS COLORED TOOL ICONS === */
 
 /* === PROJ_TAG_NEXT_TO_LINK_START === */
 (function () {
@@ -1241,3 +1243,51 @@ document.addEventListener("DOMContentLoaded", function () {
   window.addEventListener("load", consolidateProjects);
 })();
 /* === PROJ_SINGLE_SECTION_END === */
+
+
+/* === DOCK-HIDE-AT-BOTTOM === */
+(function () {
+  function initDockBottomHide() {
+    const dock = document.querySelector(".project-categories");
+    if (!dock) return;
+
+    let lastY = window.scrollY || window.pageYOffset;
+    let ticking = false;
+    const BOTTOM_THRESHOLD = 140; // px from bottom of page
+
+    function update() {
+      const y = window.scrollY || window.pageYOffset;
+      const docHeight = Math.max(
+        document.body.scrollHeight,
+        document.documentElement.scrollHeight
+      );
+      const distFromBottom = docHeight - (y + window.innerHeight);
+      const scrollingUp = y < lastY - 4;
+      const scrollingDown = y > lastY + 4;
+
+      if (distFromBottom <= BOTTOM_THRESHOLD && !scrollingUp) {
+        dock.classList.add("dock-hidden-bottom");
+      } else if (scrollingUp || (scrollingDown && distFromBottom > BOTTOM_THRESHOLD)) {
+        dock.classList.remove("dock-hidden-bottom");
+      }
+
+      lastY = y;
+      ticking = false;
+    }
+
+    window.addEventListener("scroll", () => {
+      if (!ticking) {
+        requestAnimationFrame(update);
+        ticking = true;
+      }
+    }, { passive: true });
+
+    update();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initDockBottomHide);
+  } else {
+    initDockBottomHide();
+  }
+})();
