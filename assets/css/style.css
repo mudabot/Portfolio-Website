@@ -4424,3 +4424,83 @@ html body.dark-theme .projects-grid .project-card .proj-scope-pills span {
   color: #1e293b !important;
   border: none !important;
 }
+
+
+/* === CONTACT-CONNECT-REDESIGN === */
+html body .connect-with-me {
+  padding: 4.5rem 1.25rem;
+  text-align: center;
+}
+
+html body .connect-with-me .connect-inner {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+html body .connect-with-me h2 {
+  font-size: clamp(1.85rem, 3.6vw, 2.6rem);
+  font-weight: 700;
+  color: #f39c12 !important;
+  margin: 0 0 2rem;
+  letter-spacing: -0.02em;
+}
+
+html body .connect-pills-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+}
+
+html body .connect-email-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.95rem;
+}
+
+html body .connect-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.7rem 1.45rem;
+  border-radius: 999px;
+  font-size: 0.98rem;
+  font-weight: 600;
+  text-decoration: none;
+  background: #ffffff;
+  color: var(--brand, #1e293b);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+html body .connect-pill i {
+  font-size: 1.15rem;
+  color: var(--brand, #1e293b);
+}
+
+html body .connect-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.28);
+}
+
+html body .connect-pill-email {
+  padding: 0.75rem 1.75rem;
+  max-width: 100%;
+  word-break: break-all;
+}
+
+/* Light mode polish to match site palette */
+html body:not(.dark-theme) .connect-with-me h2 {
+  color: #2c3e50 !important;
+}
+
+html body:not(.dark-theme) .connect-pill {
+  box-shadow: 0 6px 18px rgba(44, 62, 80, 0.12);
+}
+
+/* Dark mode matches Figma screenshot */
+html body.dark-theme .connect-with-me {
+  background: #0b0b0c;
+}
