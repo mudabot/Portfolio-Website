@@ -4502,5 +4502,42 @@ html body:not(.dark-theme) .connect-pill {
 
 /* Dark mode matches Figma screenshot */
 html body.dark-theme .connect-with-me {
-  background: #0b0b0c;
+  background: transparent !important;
+}
+
+
+/* === CONTACT-HEADING-MATCH === */
+html body .contact-container h1,
+html body .contact-container h2 {
+  text-align: center !important;
+  font-size: clamp(1.85rem, 3.6vw, 2.6rem) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  margin: 0 auto 2rem !important;
+}
+
+html body:not(.dark-theme) .contact-container h1,
+html body:not(.dark-theme) .contact-container h2 {
+  color: #2c3e50 !important;
+}
+
+html body.dark-theme .contact-container h1,
+html body.dark-theme .contact-container h2 {
+  color: #f39c12 !important;
+}
+
+html body.dark-theme .connect-with-me { background: transparent !important; }
+
+/* === DOCK-HIDE-AT-BOTTOM === */
+html body #Projects.project-categories,
+html body .project-categories {
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease !important;
+}
+
+html body #Projects.project-categories.dock-hidden-bottom,
+html body .project-categories.dock-hidden-bottom {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform: translateX(-50%) translateY(28px) !important;
 }

@@ -1244,44 +1244,35 @@ document.addEventListener("DOMContentLoaded", function () {
 })();
 /* === PROJ_SINGLE_SECTION_END === */
 
-
 /* === DOCK-HIDE-AT-BOTTOM === */
 (function () {
   function initDockBottomHide() {
-    const dock = document.querySelector(".project-categories");
+    const dock = document.querySelector("#Projects.project-categories, .project-categories");
+    const footer = document.querySelector("footer");
     if (!dock) return;
 
     let lastY = window.scrollY || window.pageYOffset;
-    let ticking = false;
-    const BOTTOM_THRESHOLD = 140; // px from bottom of page
 
     function update() {
       const y = window.scrollY || window.pageYOffset;
-      const docHeight = Math.max(
-        document.body.scrollHeight,
-        document.documentElement.scrollHeight
-      );
-      const distFromBottom = docHeight - (y + window.innerHeight);
-      const scrollingUp = y < lastY - 4;
-      const scrollingDown = y > lastY + 4;
+      const scrollingUp = y < lastY;
+      const nearBottom = footer
+        ? footer.getBoundingClientRect().top <= window.innerHeight + 16
+        : (document.documentElement.scrollHeight - (y + window.innerHeight)) <= 180;
 
-      if (distFromBottom <= BOTTOM_THRESHOLD && !scrollingUp) {
+      if (scrollingUp) {
+        dock.classList.remove("dock-hidden-bottom");
+      } else if (nearBottom) {
         dock.classList.add("dock-hidden-bottom");
-      } else if (scrollingUp || (scrollingDown && distFromBottom > BOTTOM_THRESHOLD)) {
+      } else {
         dock.classList.remove("dock-hidden-bottom");
       }
 
       lastY = y;
-      ticking = false;
     }
 
-    window.addEventListener("scroll", () => {
-      if (!ticking) {
-        requestAnimationFrame(update);
-        ticking = true;
-      }
-    }, { passive: true });
-
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update, { passive: true });
     update();
   }
 
