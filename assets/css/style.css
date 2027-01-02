@@ -4541,3 +4541,509 @@ html body .project-categories.dock-hidden-bottom {
   pointer-events: none !important;
   transform: translateX(-50%) translateY(28px) !important;
 }
+
+
+/* === ABOUT-FIGMA-REDESIGN === */
+html body .ab-hero,
+html body .ab-section {
+  max-width: 1040px;
+  margin: 0 auto 3.25rem;
+  padding: 0 1.25rem;
+}
+
+html body .ab-section-title {
+  text-align: center;
+  font-size: clamp(1.9rem, 3.6vw, 2.55rem);
+  font-weight: 700;
+  color: #f39c12 !important;
+  margin: 0 0 1.75rem;
+  letter-spacing: -0.02em;
+}
+
+html body:not(.dark-theme) .ab-section-title {
+  color: #2c3e50 !important;
+}
+
+/* Top row: I Love + 2 stat cards */
+html body .ab-top-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 1.15rem;
+  margin-bottom: 1.15rem;
+}
+
+html body .ab-love-card,
+html body .ab-stat-card,
+html body .ab-bio-card {
+  border-radius: 22px;
+  padding: 1.4rem 1.5rem;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: #ffffff;
+  color: #1e293b;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+html body.dark-theme .ab-love-card,
+html body.dark-theme .ab-stat-card,
+html body.dark-theme .ab-bio-card {
+  background: #121212;
+  color: #e5e7eb;
+  border-color: rgba(255, 255, 255, 0.09);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+
+html body .ab-love-head {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+html body .ab-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #f39c12;
+}
+
+html body .ab-love-head h2 {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #f39c12;
+}
+
+html body .ab-love-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+html body .ab-love-pills span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.38rem 0.82rem;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+html body .ab-love-pills span i {
+  color: #f39c12;
+}
+
+html body .ab-stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.3rem;
+}
+
+html body .ab-stat-num {
+  font-size: clamp(2.1rem, 4vw, 2.8rem);
+  font-weight: 800;
+  line-height: 1;
+  color: #f39c12;
+}
+
+html body .ab-stat-label {
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+html body .ab-bio-card p {
+  margin: 0 0 0.85rem;
+  line-height: 1.7;
+  font-size: 0.97rem;
+}
+
+html body .ab-bio-card p:last-child {
+  margin-bottom: 0;
+}
+
+html body .ab-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem;
+  margin-top: 1.4rem;
+}
+
+html body .ab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.68rem 1.45rem;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+html body .ab-btn:hover {
+  transform: translateY(-2px);
+}
+
+html body .ab-btn-outline {
+  color: #f39c12;
+  border: 1.5px solid #f39c12;
+  background: rgba(243, 156, 18, 0.08);
+}
+
+html body .ab-btn-solid {
+  background: #f39c12;
+  color: #111827;
+  border: 1.5px solid #f39c12;
+}
+
+/* Shared white Figma cards (Education, Experience, Certificates) */
+html body .ab-card {
+  background: #ffffff;
+  color: #111827;
+  border-radius: 20px;
+  padding: 1.35rem 1.45rem;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.14);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+html body .ab-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.18);
+}
+
+html body .ab-card h3 {
+  margin: 0.65rem 0 0.55rem;
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+html body .ab-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+/* Education grid */
+html body .ab-edu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+
+html body .ab-date-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #111827;
+  color: #f39c12;
+  padding: 0.3rem 0.72rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+html body .ab-level-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.72rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  background: #f1f5f9;
+  color: #334155;
+}
+
+html body .ab-mini-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.85rem;
+}
+
+html body .ab-mini-tags span {
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 0.22rem 0.62rem;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+html body .ab-meta-line {
+  margin: 0.35rem 0;
+  font-size: 0.9rem;
+  color: #334155;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+html body .ab-meta-line i {
+  color: #d97706;
+  width: 1rem;
+  text-align: center;
+}
+
+html body .ab-view-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.9rem;
+  padding: 0.38rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.28);
+  background: transparent;
+  color: #0f172a;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+html body .ab-view-btn:hover {
+  background: #111827;
+  color: #f39c12;
+  border-color: #111827;
+}
+
+html body .ab-view-btn-pending {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Experience list */
+html body .ab-exp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+html body .ab-org-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: #111827;
+  color: #f8fafc;
+  padding: 0.45rem 0.95rem 0.45rem 0.5rem;
+  border-radius: 999px;
+}
+
+html body .ab-org-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #111827;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+}
+
+html body .ab-org-pill strong {
+  display: block;
+  font-size: 0.88rem;
+  color: #f39c12;
+  line-height: 1.2;
+}
+
+html body .ab-org-pill small {
+  display: block;
+  font-size: 0.74rem;
+  color: #e2e8f0;
+}
+
+html body .ab-exp-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.34rem 0.82rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: #fef3c7;
+  color: #1f2937;
+}
+
+html body .ab-role {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 1rem !important;
+}
+
+html body .ab-role i {
+  color: #d97706;
+}
+
+html body .ab-bullets {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+  color: #334155;
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+/* Certificates 2-column grid */
+html body .ab-cert-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+
+html body .ab-issuer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.34rem 0.85rem;
+  border-radius: 999px;
+  background: #111827;
+  color: #f39c12;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+html body .ab-cert-ribbon {
+  font-size: 1.35rem;
+  color: #d97706;
+}
+
+html body .ab-cert-sub {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #475569;
+}
+
+html body .ab-cert-note {
+  text-align: center;
+  margin: 1rem 0 0;
+  font-size: 0.88rem;
+  opacity: 0.75;
+}
+
+@media (max-width: 900px) {
+  html body .ab-top-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  html body .ab-love-card {
+    grid-column: 1 / -1;
+  }
+  html body .ab-edu-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  html body .ab-top-grid,
+  html body .ab-cert-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* === ABOUT-INTRO-SUMMARY === */
+html body .about-intro-band .intro-content {
+  display: grid !important;
+  grid-template-columns: auto minmax(0, 1fr) !important;
+  align-items: center !important;
+  gap: 2.5rem !important;
+  text-align: left !important;
+}
+
+/* Picture on the left, no glow */
+html body .about-intro-band .intro-visual-stage {
+  order: -1 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  filter: none !important;
+}
+
+html body .about-intro-band .intro-visual-stage::before,
+html body .about-intro-band .intro-visual-stage::after,
+html body .about-intro-band .intro-portrait-circle::before,
+html body .about-intro-band .intro-portrait-circle::after {
+  content: none !important;
+  display: none !important;
+  box-shadow: none !important;
+  background: none !important;
+}
+
+html body .about-intro-band .intro-portrait-circle {
+  width: 240px !important;
+  height: 240px !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  box-shadow: none !important;
+  filter: none !important;
+  background: transparent !important;
+  border: 2px solid rgba(148, 163, 184, 0.25) !important;
+}
+
+html body .about-intro-band .intro-portrait-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+/* Summary & buttons on the right */
+html body .about-intro-band .intro-copy-stack {
+  text-align: left !important;
+  align-items: flex-start !important;
+}
+
+html body .about-intro-band .ab-intro-summary {
+  max-width: 60ch;
+  margin: 0.75rem 0 1.25rem;
+  line-height: 1.7;
+  font-size: 0.98rem;
+  opacity: 0.92;
+  text-align: left;
+}
+
+html body .about-intro-band .ab-intro-summary p {
+  margin: 0 0 0.75rem;
+}
+
+html body .about-intro-band .ab-intro-summary p:last-child {
+  margin-bottom: 0;
+}
+
+html body .about-intro-band .intro-cta-group {
+  justify-content: flex-start !important;
+}
+
+@media (max-width: 900px) {
+  html body .about-intro-band .intro-content {
+    grid-template-columns: 1fr !important;
+    justify-items: center !important;
+    text-align: center !important;
+    gap: 1.5rem !important;
+  }
+  html body .about-intro-band .intro-portrait-circle {
+    width: 190px !important;
+    height: 190px !important;
+  }
+  html body .about-intro-band .intro-copy-stack,
+  html body .about-intro-band .ab-intro-summary {
+    text-align: center !important;
+    align-items: center !important;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  html body .about-intro-band .intro-cta-group {
+    justify-content: center !important;
+  }
+}
