@@ -1,0 +1,437 @@
+/* ==========================================================================
+   FIGMA REDESIGN THEME — CLEANED & FIXED
+   Branch: redesign
+   ========================================================================== */
+
+:root {
+    --rd-bg: #f5f5f5;
+    --rd-surface: #ffffff;
+    --rd-border: rgba(0, 0, 0, 0.09);
+    --rd-text: #111111;
+    --rd-muted: #555555;
+    --rd-heading: #111111;
+    --rd-gold: #f5b800;
+    --rd-gold-hover: #ffc928;
+    --rd-radius-card: 22px;
+    --rd-radius-pill: 9999px;
+    --accent: #f5b800;
+}
+
+body.dark-theme {
+    --rd-bg: #0a0a0a;
+    --rd-surface: #141414;
+    --rd-border: rgba(255, 255, 255, 0.1);
+    --rd-text: #f2f2f2;
+    --rd-muted: #b5b5b5;
+    --rd-heading: #f5b800;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--rd-bg);
+    color: var(--rd-text);
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Header Bar (Clean Obsidian Glass, No Double-Pill Contact Button) */
+header {
+    background-color: rgba(12, 12, 12, 0.92) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25);
+}
+
+header .logo a,
+header nav ul li a {
+    color: #f5f5f5;
+}
+
+header nav ul li a {
+    border-radius: var(--rd-radius-pill);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+header nav ul li a:hover {
+    color: var(--rd-gold);
+}
+
+header nav ul li a.active {
+    color: var(--rd-gold) !important;
+}
+
+/* Single Clean Pill for Header Contact Button */
+.contact-button a {
+    border-radius: var(--rd-radius-pill) !important;
+    background-color: var(--rd-gold) !important;
+    color: #0a0a0a !important;
+    border: 0 !important;
+    font-weight: 600;
+    box-shadow: 0 6px 18px rgba(245, 184, 0, 0.25);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.contact-button a span,
+.contact-button a p {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: #0a0a0a !important;
+    transform: none !important;
+    padding: 0 !important;
+}
+
+.contact-button a:hover {
+    background-color: var(--rd-gold-hover) !important;
+    transform: translateY(-1px);
+}
+
+/* Primary Pill Buttons (targeted cleanly to <a> / <button>, never wrapper divs) */
+.cta-button {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+.cta-button a,
+.submit-btn,
+.btn-primary {
+    border-radius: var(--rd-radius-pill) !important;
+    background-color: var(--rd-gold) !important;
+    color: #0a0a0a !important;
+    border: 1px solid var(--rd-gold) !important;
+    font-weight: 600;
+    box-shadow: 0 6px 18px rgba(245, 184, 0, 0.2);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.cta-button a:hover,
+.submit-btn:hover,
+.btn-primary:hover {
+    background-color: var(--rd-gold-hover) !important;
+    transform: translateY(-2px);
+}
+
+/* Headings: Gold on dark, crisp charcoal on light */
+h1, h2,
+.project-section h2,
+.career-gallery h2 {
+    color: var(--rd-heading);
+    letter-spacing: -0.02em;
+}
+
+/* Intro Banners (always dark obsidian with gold heading & readable light text) */
+.intro,
+.projects-intro,
+.intro-service,
+.about-intro,
+.contact-intro {
+    background:
+        radial-gradient(circle at 50% 0%, rgba(245, 184, 0, 0.14), transparent 55%),
+        #0a0a0a !important;
+    color: #f5f5f5 !important;
+}
+
+.intro h1,
+.projects-intro h1,
+.intro-service h1,
+.about-intro h1,
+.contact-intro h1 {
+    color: var(--rd-gold) !important;
+}
+
+.intro p,
+.projects-intro p,
+.intro-service p,
+.about-intro p,
+.contact-intro p {
+    color: #d6d6d6 !important;
+}
+
+/* True Circular Hero & Profile Portraits (fixes 808x912 oval stretch) */
+.intro-image img,
+.profile-image img {
+    width: min(320px, 80vw);
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 50%;
+    border: 4px solid var(--rd-gold);
+    box-shadow: 0 0 0 10px rgba(245, 184, 0, 0.1), 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+/* Theme-Aware Elevated Surfaces (explicit text color so nothing disappears) */
+.professional-summary,
+.philosophy-section,
+.about-details,
+.hl-stat,
+.hl-tools,
+.contact-option {
+    background-color: var(--rd-surface) !important;
+    color: var(--rd-text) !important;
+    border: 1px solid var(--rd-border) !important;
+    border-radius: var(--rd-radius-card) !important;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.1);
+}
+
+.professional-summary p,
+.philosophy-section p,
+.about-details p,
+.hl-stat p,
+.hl-tools p,
+.contact-option p {
+    color: var(--rd-muted) !important;
+}
+
+body.dark-theme .professional-summary,
+body.dark-theme .philosophy-section,
+body.dark-theme .about-details,
+body.dark-theme .hl-stat,
+body.dark-theme .hl-tools,
+body.dark-theme .contact-option {
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+/* Crisp White Cards (Education / Experience / Services / Skills / Certificates) */
+.experience-item,
+.education-item,
+.skill-card,
+.service-card,
+.cert-showcase .career-item {
+    background-color: #ffffff !important;
+    color: #111111 !important;
+    border-radius: var(--rd-radius-card) !important;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.14);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.experience-item:nth-child(even),
+.education-item:nth-child(even),
+.service-card:nth-child(even) {
+    background:
+        radial-gradient(circle at 50% 45%, rgba(245, 184, 0, 0.22), transparent 68%),
+        #f5f5f5 !important;
+}
+
+.experience-item h3,
+.education-item h3,
+.skill-card h3,
+.service-card h3,
+.experience-item .worked-with-label,
+.experience-item .platform-btn,
+.experience-item .exp-btn,
+.skill-card .icon,
+.service-card .icon {
+    color: #111111 !important;
+}
+
+.experience-item p,
+.education-item p,
+.skill-card p,
+.service-card p,
+.experience-item li {
+    color: #333333 !important;
+}
+
+.experience-item:hover,
+.education-item:hover,
+.skill-card:hover,
+.service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 32px rgba(245, 184, 0, 0.18);
+}
+
+/* Showcase Project & Featured Cards */
+.project-card,
+.featured-card,
+.design-card,
+.graphic-item {
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--rd-radius-card) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+    background: linear-gradient(145deg, #0e2245 0%, #101827 100%) !important;
+    color: #f5f5f5 !important;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.3);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.project-card:nth-child(3n+2),
+.featured-card:nth-child(3n+2),
+.design-card:nth-child(3n+2) {
+    background: linear-gradient(145deg, #450d26 0%, #1f0f19 100%) !important;
+}
+
+.project-card:nth-child(3n),
+.featured-card:nth-child(3n),
+.design-card:nth-child(3n) {
+    background: linear-gradient(145deg, #1b2430 0%, #0f141a 100%) !important;
+}
+
+.project-card h3,
+.featured-card h3,
+.design-card h3 {
+    color: #ffffff !important;
+}
+
+.project-card p,
+.featured-card p,
+.design-card p {
+    color: rgba(255, 255, 255, 0.84) !important;
+}
+
+.project-content,
+.featured-body,
+.design-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.project-content .tech-stack,
+.featured-body .featured-tags,
+.design-content .tools-used {
+    margin: auto 0 0 0;
+    padding-top: 16px;
+}
+
+body .project-card .tech-stack span,
+body .featured-card .tech-stack span,
+body .featured-card .featured-tags li,
+body .design-card .tools-used span,
+body.dark-theme .project-card .tech-stack span,
+body.dark-theme .featured-card .tech-stack span,
+body.dark-theme .featured-card .featured-tags li,
+body.dark-theme .design-card .tools-used span,
+body.dark-theme .tech-stack span,
+body.dark-theme .tools-used span {
+    background-color: #ffffff !important;
+    color: #111111 !important;
+    border-radius: var(--rd-radius-pill) !important;
+    font-weight: 600;
+    padding: 5px 12px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    list-style: none;
+}
+
+.project-content .project-links,
+.design-content .case-study-link {
+    margin-top: 14px;
+    padding-top: 0;
+}
+
+.project-links a,
+.case-study-link a,
+.featured-card a.read-more {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    border-radius: var(--rd-radius-pill) !important;
+    padding: 8px 18px !important;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.project-links a:hover,
+.case-study-link a:hover,
+.featured-card a.read-more:hover {
+    background-color: var(--rd-gold) !important;
+    border-color: var(--rd-gold) !important;
+    color: #0a0a0a !important;
+}
+
+/* Floating Category Dock & Filter Pills */
+.project-categories {
+    background-color: rgba(14, 14, 14, 0.92) !important;
+    border: 1px solid rgba(245, 184, 0, 0.25) !important;
+    border-radius: var(--rd-radius-pill) !important;
+}
+
+.project-categories a.active,
+.filter-btn.active,
+body.dark-theme .filter-btn.active {
+    background-color: var(--rd-gold) !important;
+    border-color: var(--rd-gold) !important;
+    color: #0a0a0a !important;
+    font-weight: 600;
+}
+
+.filter-btn {
+    border-radius: var(--rd-radius-pill) !important;
+}
+
+/* View-only Certificate Image Protection */
+.cert-showcase .career-item img {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
+}
+
+/* Footer */
+footer {
+    background-color: #0a0a0a !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    color: #b0b0b0;
+}
+
+footer .social-icon {
+    background-color: #ffffff;
+    color: #111111 !important;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+footer .social-icon:hover {
+    background-color: var(--rd-gold);
+    transform: translateY(-2px);
+}
+
+/* Even 3rem Floating Buttons */
+.theme-toggle,
+.back-to-top {
+    box-sizing: border-box !important;
+    width: 3rem !important;
+    height: 3rem !important;
+    min-width: 3rem !important;
+    min-height: 3rem !important;
+    border-radius: 50% !important;
+    padding: 0 !important;
+    background-color: #181818 !important;
+    color: var(--rd-gold) !important;
+    border: 1px solid rgba(245, 184, 0, 0.35) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.theme-toggle:hover,
+.back-to-top:hover {
+    background-color: var(--rd-gold) !important;
+    color: #0a0a0a !important;
+}
+
+@media (max-width: 767px) {
+    .theme-toggle {
+        right: 1rem !important;
+        bottom: 1rem !important;
+    }
+
+    .back-to-top {
+        right: 1rem !important;
+        bottom: 4.75rem !important;
+    }
+}

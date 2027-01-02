@@ -476,8 +476,8 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     /* ---- rotating hero subtitle (typing effect) ---- */
-    var roleEl = document.querySelector(".intro h1 span[data-roles]");
-    if (roleEl && !reduceMotion) {
+    var roleEl = document.querySelector(".intro span[data-roles], .intro-roles span[data-roles]");
+    if (roleEl) {
       var roles;
       try { roles = JSON.parse(roleEl.getAttribute("data-roles")); } catch (e) { roles = null; }
       if (roles && roles.length > 1) {
@@ -511,7 +511,7 @@ document.addEventListener("DOMContentLoaded", function () {
             } else { pos += deleting ? -1 : 1; delay = deleting ? 35 : 70; }
             setTimeout(tick, delay);
           }
-          setTimeout(tick, 2200);
+          setTimeout(tick, 1000);
         };
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(run); else run();
       }
@@ -851,3 +851,434 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 })();
 /* VISIBLE-FIXES:END */
+
+/* === THEME PERSISTENCE FIX === */
+(function () {
+  var KEY = "theme";
+  function applySaved() {
+    var saved = localStorage.getItem(KEY);
+    if (saved === "dark") document.body.classList.add("dark-theme");
+    else if (saved === "light") document.body.classList.remove("dark-theme");
+  }
+  applySaved();
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest && e.target.closest(".theme-toggle");
+    if (!btn) return;
+    // Wait until existing toggle handler flips the class, then persist it
+    setTimeout(function () {
+      var isDark = document.body.classList.contains("dark-theme");
+      localStorage.setItem(KEY, isDark ? "dark" : "light");
+    }, 0);
+  });
+})();
+
+/* === PROJECTS DOCK TAG FILTER === */
+(function () {
+  var dock = document.querySelector(".project-categories");
+  if (!dock) return;
+
+  function normalizeCat(val) {
+    var s = (val || "").toLowerCase().replace(/[^a-z]/g, "");
+    if (s.indexOf("software") !== -1) return "software";
+    if (s.indexOf("hardware") !== -1 || s.indexOf("pcb") !== -1) return "hardware";
+    if (s.indexOf("ui") !== -1 || s.indexOf("ux") !== -1) return "uiux";
+    if (s.indexOf("graphic") !== -1) return "graphics";
+    if (s === "all") return "all";
+    return s;
+  }
+
+  function ensureTags() {
+    var secs = document.querySelectorAll("section[id]");
+    secs.forEach(function (sec) {
+      var cat = normalizeCat(sec.id);
+      if (!cat || cat === "all") return;
+      var label = cat === "uiux" ? "UI/UX" : cat.charAt(0).toUpperCase() + cat.slice(1);
+      sec.querySelectorAll(".project-card").forEach(function (card) {
+        if (!card.getAttribute("data-category")) card.setAttribute("data-category", cat);
+        if (!card.querySelector(".proj-cat-badge")) {
+          var h = card.querySelector("h2, h3");
+          if (h) {
+            var badge = document.createElement("span");
+            badge.className = "proj-cat-badge";
+            badge.textContent = label;
+            h.insertAdjacentElement("afterend", badge);
+          }
+        }
+      });
+    });
+  }
+
+  function applyFilter(filter) {
+    ensureTags();
+    var target = normalizeCat(filter) || "all";
+    var secs = document.querySelectorAll("section[id]");
+    secs.forEach(function (sec) {
+      var cards = sec.querySelectorAll(".project-card");
+      if (!cards.length) return;
+      var visible = 0;
+      cards.forEach(function (card) {
+        var cat = normalizeCat(card.getAttribute("data-category") || sec.id);
+        var show = (target === "all" || cat === target);
+        card.style.display = show ? "" : "none";
+        if (show) visible++;
+      });
+      sec.style.display = (target === "all" || visible > 0) ? "" : "none";
+    });
+
+    dock.querySelectorAll("a").forEach(function (a) {
+      var f = normalizeCat(a.getAttribute("data-filter") || (a.getAttribute("href") || "").replace("#", ""));
+      a.classList.toggle("active", f === target);
+    });
+  }
+
+  dock.addEventListener("click", function (e) {
+    var link = e.target.closest && e.target.closest("a");
+    if (!link) return;
+    e.preventDefault();
+    var raw = link.getAttribute("data-filter") || (link.getAttribute("href") || "").replace("#", "");
+    applyFilter(raw);
+    window.scrollTo({ top: 280, behavior: "smooth" });
+  });
+
+  // Re-apply after async /api/projects fetch populates cards
+  setTimeout(ensureTags, 800);
+  setTimeout(ensureTags, 2000);
+})();
+
+/* === PROJECTS CARD META LABELS === */
+(function () {
+  function getScopePills(title, cat) {
+    var t = (title || "").toLowerCase();
+    var c = (cat || "").toLowerCase();
+    if (t.indexOf("neovim") !== -1 || t.indexOf("nvim") !== -1) {
+      return ["Editor Setup", "Dotfiles", "Lua Config", "Keybindings", "Workflow", "CLI"];
+    }
+    if (t.indexOf("portfolio") !== -1 && t.indexOf("api") !== -1) {
+      return ["Backend API", "REST API"];
+    }
+    if (t.indexOf("vialis") !== -1) {
+      return ["AI / ML", "Computer Vision", "Backend API", "UI / UX", "Dashboard"];
+    }
+    if (t.indexOf("portfolio") !== -1) {
+      return ["Website", "UI / UX", "REST API", "Backend", "SQLite", "Responsive"];
+    }
+    if (c.indexOf("hardware") !== -1 || c.indexOf("pcb") !== -1) {
+      return ["Hardware", "PCB Design"];
+    }
+    if (c.indexOf("ui") !== -1 || c.indexOf("ux") !== -1) {
+      return ["UI / UX", "Prototype"];
+    }
+    if (c.indexOf("graphic") !== -1) {
+      return ["Branding", "Graphic Design"];
+    }
+    return ["Software", "Development"];
+  }
+
+  function addProjectLabels() {
+    document.querySelectorAll(".projects-grid .project-card").forEach(function (card) {
+      var titleEl = card.querySelector("h2, h3");
+      var titleText = titleEl ? titleEl.textContent.trim() : "";
+      var cat = card.getAttribute("data-category") || "";
+      var badge = card.querySelector(".proj-cat-badge");
+
+      // Ensure "Worked on" label + scope pills right after the title / badge
+      if (!card.querySelector(".proj-scope-pills")) {
+        var anchor = badge || titleEl;
+        if (anchor) {
+          var wLabel = card.querySelector(".proj-worked-label");
+          if (!wLabel) {
+            wLabel = document.createElement("p");
+            wLabel.className = "proj-meta-label proj-worked-label";
+            wLabel.textContent = "Worked on";
+            anchor.insertAdjacentElement("beforebegin", wLabel);
+          }
+          var scopes = document.createElement("div");
+          scopes.className = "proj-scope-pills";
+          getScopePills(titleText, cat).forEach(function (name) {
+            var sp = document.createElement("span");
+            sp.textContent = name;
+            scopes.appendChild(sp);
+          });
+          if (badge) {
+            badge.style.display = "inline-flex";
+            badge.insertAdjacentElement("afterend", scopes);
+          } else {
+            wLabel.insertAdjacentElement("afterend", scopes);
+          }
+        }
+      }
+
+      // Ensure "Technologies I have used" label right before .tech-stack / .tools-used
+      var stack = card.querySelector(".tech-stack, .tools-used");
+      if (stack && !card.querySelector(".proj-tech-label")) {
+        var t = document.createElement("p");
+        t.className = "proj-meta-label proj-tech-label";
+        t.textContent = "Technologies I have used";
+        stack.insertAdjacentElement("beforebegin", t);
+      }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", addProjectLabels);
+  } else {
+    addProjectLabels();
+  }
+  setTimeout(addProjectLabels, 800);
+  setTimeout(addProjectLabels, 2000);
+})();
+
+
+/* === PROJ_TAG_NEXT_TO_LINK_START === */
+(function () {
+  const CAT_LABELS = {
+    software: "Software",
+    hardware: "Hardware",
+    design: "UI/UX Design",
+    "ui-ux": "UI/UX Design",
+    "ui/ux": "UI/UX Design",
+    graphics: "Graphic Design",
+    "graphic-design": "Graphic Design"
+  };
+
+  function placeProjectTags() {
+    document.querySelectorAll(".projects-grid .project-card, .project-card").forEach(function (card) {
+      var links = card.querySelector(".project-links");
+      if (!links) return;
+
+      var tag = card.querySelector(".proj-cat-badge");
+      if (!tag) {
+        var cat = (card.dataset.category || "").toLowerCase().trim();
+        var section = card.closest("section[id]");
+        if (!cat && section) cat = section.id.toLowerCase();
+        var label = CAT_LABELS[cat] || (cat ? cat.charAt(0).toUpperCase() + cat.slice(1) : "");
+        if (!label) return;
+        tag = document.createElement("span");
+        tag.className = "proj-cat-badge";
+        tag.textContent = label;
+      } else if (tag.tagName.toLowerCase() === "a") {
+        // Ensure it is an unclickable span, not an anchor link
+        var span = document.createElement("span");
+        span.className = tag.className;
+        span.textContent = tag.textContent.trim();
+        tag.remove();
+        tag = span;
+      }
+
+      tag.classList.add("proj-tag-pill");
+      tag.setAttribute("aria-disabled", "true");
+      tag.removeAttribute("href");
+      tag.removeAttribute("tabindex");
+
+      if (tag.parentElement !== links) {
+        links.appendChild(tag);
+      }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () {
+      setTimeout(placeProjectTags, 0);
+    });
+  } else {
+    setTimeout(placeProjectTags, 0);
+  }
+
+  window.addEventListener("load", placeProjectTags);
+})();
+/* === PROJ_TAG_NEXT_TO_LINK_END === */
+
+/* === PROJ_CARD_ORDER_START === */
+(function () {
+  function orderProjectCardContent() {
+    document.querySelectorAll(".projects-grid .project-card .project-content, .project-card .project-content").forEach(function (content) {
+      var title = content.querySelector("h3");
+      if (!title) return;
+
+      // Pick the actual description paragraph (skip any meta labels)
+      var desc = Array.from(content.querySelectorAll(":scope > p")).find(function (p) {
+        return !p.classList.contains("proj-meta-label") &&
+               !p.classList.contains("proj-worked-label") &&
+               !p.classList.contains("proj-tech-label");
+      });
+
+      if (desc && title.nextElementSibling !== desc) {
+        title.insertAdjacentElement("afterend", desc);
+      }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () {
+      setTimeout(orderProjectCardContent, 10);
+    });
+  } else {
+    setTimeout(orderProjectCardContent, 10);
+  }
+
+  window.addEventListener("load", orderProjectCardContent);
+})();
+/* === PROJ_CARD_ORDER_END === */
+
+/* === PROJ_SINGLE_SECTION_START === */
+(function () {
+  function normCat(raw) {
+    var c = (raw || "").toLowerCase().trim();
+    if (c.indexOf("software") !== -1) return "software";
+    if (c.indexOf("hardware") !== -1) return "hardware";
+    if (c.indexOf("design") !== -1 || c.indexOf("ui") !== -1 || c.indexOf("ux") !== -1) return "design";
+    if (c.indexOf("graphic") !== -1) return "graphics";
+    return c;
+  }
+
+  function normalizeCard(card, fallbackCat) {
+    var cat = normCat(card.dataset.category || fallbackCat);
+    card.dataset.category = cat;
+    card.classList.add("project-card");
+
+    // Normalize image wrapper
+    var imgWrap = card.querySelector(".project-image, .project-media, .design-image, .hardware-image, .graphic-image");
+    if (imgWrap) imgWrap.classList.add("project-image");
+
+    // Normalize content wrapper
+    var content = card.querySelector(".project-content, .design-content, .design-info, .hardware-content, .graphic-content");
+    if (content) content.classList.add("project-content");
+
+    // Normalize links wrapper & drop dead locus-design.html anchor
+    var links = card.querySelector(".project-links, .design-links, .hardware-links, .graphic-links");
+    if (links) {
+      links.classList.add("project-links");
+      links.querySelectorAll('a[href*="locus-design.html"]').forEach(function (a) {
+        a.remove();
+      });
+    } else if (content) {
+      links = document.createElement("div");
+      links.className = "project-links";
+      content.appendChild(links);
+    }
+
+    // Remove any dead locus-design.html links anywhere inside the card
+    card.querySelectorAll('a[href*="locus-design.html"]').forEach(function (a) {
+      a.remove();
+    });
+  }
+
+  function consolidateProjects() {
+    var grids = Array.from(document.querySelectorAll(".projects-grid"));
+    if (!grids.length) return;
+
+    var mainGrid = grids[0];
+    var mainSection = mainGrid.closest("section");
+
+    var cardSelector = ".project-card, .design-card, .hardware-card, .graphic-card";
+    document.querySelectorAll(cardSelector).forEach(function (card) {
+      var sec = card.closest("section[id]");
+      var fallbackCat = sec ? sec.id : "";
+      normalizeCard(card, fallbackCat);
+
+      if (card.parentElement !== mainGrid) {
+        mainGrid.appendChild(card);
+      }
+    });
+
+    // Ensure main section stays visible and hide now-empty category sections
+    if (mainSection) {
+      mainSection.style.display = "";
+      mainSection.classList.add("active");
+    }
+    ["hardware", "design", "graphics"].forEach(function (id) {
+      var sec = document.getElementById(id);
+      if (sec && sec !== mainSection && sec.querySelectorAll(cardSelector).length === 0) {
+        sec.style.display = "none";
+      }
+    });
+
+    // Wire category dock buttons to filter cards inside the single grid
+    var dockBtns = document.querySelectorAll(".project-categories a, .project-categories button, .category-btn");
+    dockBtns.forEach(function (btn) {
+      if (btn.dataset.singleSectionWired === "1") return;
+      btn.dataset.singleSectionWired = "1";
+
+      btn.addEventListener("click", function (e) {
+        e.preventDefault();
+        var raw = btn.dataset.category || btn.dataset.filter || (btn.getAttribute("href") || "").replace("#", "") || btn.textContent;
+        var target = raw.toLowerCase().trim() === "all" ? "all" : normCat(raw);
+
+        dockBtns.forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+
+        if (mainSection) mainSection.style.display = "";
+
+        mainGrid.querySelectorAll(".project-card").forEach(function (card) {
+          var cat = normCat(card.dataset.category || "");
+          card.style.display = (target === "all" || cat === target) ? "" : "none";
+        });
+      });
+    });
+
+    // Ensure every consolidated card gets its unclickable category tag pill in .project-links
+    var LABELS = { software: "Software", hardware: "Hardware", design: "UI/UX Design", graphics: "Graphic Design" };
+    mainGrid.querySelectorAll(".project-card").forEach(function (card) {
+      var links = card.querySelector(".project-links");
+      if (!links) return;
+      var tag = card.querySelector(".proj-cat-badge");
+      if (!tag) {
+        var label = LABELS[normCat(card.dataset.category)] || "Project";
+        tag = document.createElement("span");
+        tag.className = "proj-cat-badge proj-tag-pill";
+        tag.setAttribute("aria-disabled", "true");
+        tag.textContent = label;
+        links.appendChild(tag);
+      } else if (tag.parentElement !== links) {
+        links.appendChild(tag);
+      }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { setTimeout(consolidateProjects, 20); });
+  } else {
+    setTimeout(consolidateProjects, 20);
+  }
+  window.addEventListener("load", consolidateProjects);
+})();
+/* === PROJ_SINGLE_SECTION_END === */
+
+/* === DOCK-HIDE-AT-BOTTOM === */
+(function () {
+  function initDockBottomHide() {
+    const dock = document.querySelector("#Projects.project-categories, .project-categories");
+    const footer = document.querySelector("footer");
+    if (!dock) return;
+
+    let lastY = window.scrollY || window.pageYOffset;
+
+    function update() {
+      const y = window.scrollY || window.pageYOffset;
+      const scrollingUp = y < lastY;
+      const nearBottom = footer
+        ? footer.getBoundingClientRect().top <= window.innerHeight + 16
+        : (document.documentElement.scrollHeight - (y + window.innerHeight)) <= 180;
+
+      if (scrollingUp) {
+        dock.classList.remove("dock-hidden-bottom");
+      } else if (nearBottom) {
+        dock.classList.add("dock-hidden-bottom");
+      } else {
+        dock.classList.remove("dock-hidden-bottom");
+      }
+
+      lastY = y;
+    }
+
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update, { passive: true });
+    update();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initDockBottomHide);
+  } else {
+    initDockBottomHide();
+  }
+})();

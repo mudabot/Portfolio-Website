@@ -23,21 +23,21 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Projects - Mudasir Ayuba">
     <meta name="twitter:description" content="Projects by Mudasir Ayuba across web development, design and engineering.">
-    <meta name="twitter:image" content="https://mudabot.github.io/Portfolio-Website/assets/images/social-card.png">
-<link rel="stylesheet" href="../assets/css/indexstyle.css">
-    <link rel="stylesheet" href="../assets/css/projectstyle.css">
-    <link rel="stylesheet" href="../assets/css/servicesstyle.css">
-    <link rel="stylesheet" href="../assets/css/aboutstyle.css">
-    <link rel="stylesheet" href="../assets/css/contact.css">    
+    <meta name="twitter:image" content="https://mudabot.github.io/Portfolio-Website/assets/images/social-card.png">    
     <!-- SPEED:FONTS:START -->
     <link rel="preload" href="../assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../assets/fonts/poppins-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../assets/css/fonts.css">
     <!-- SPEED:FONTS:END -->
     <link rel="stylesheet" href="../assets/css/icons.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css?v=90">
 </head>
 <body data-projects-api="/api/projects">
+  <script id="theme-init">(function(){try{var t=localStorage.getItem("theme");if(t==="dark")document.body.classList.add("dark-theme");else if(t==="light")document.body.classList.remove("dark-theme");}catch(e){}})();</script>
     <header>
         <div class="logo"><a href="../index.html" class="logo"><img width="526" height="270" src="../assets/images/muda-logo.svg" alt="MUDA's logo" class="logo"></a></div>
         <nav aria-label="Main">
@@ -48,35 +48,36 @@
                 <li><a href="about.html" aria-label="About"><span><i class="fas fa-user-circle"></i></span><p>About</p></a></li>
             </ul>
         </nav>
-        <div class="contact-button">
+        <div class="header-actions">
+            <div class="contact-button">
             <a href="contact.html" aria-label="Contact"><span><i class="fas fa-phone"></i></span><p>Contact</p></a>
+        </div>
+            
         </div>
     </header>
 
     <main id="main" tabindex="-1">
 
     <!-- Projects intro Section -->
-    <section class="projects-intro">
+    <section class="projects-intro intro-band page-intro-band">
         <h1>My Projects</h1>
         <p class="lead-text">Exploring the intersection of Hardware and Software</p>
     </section>
 
     <!-- Project Categories Navigation -->
     <nav id="Projects" class="project-categories" aria-label="Project categories">
-        <ul>
-            <li><a href="#software">Software</a></li>
-            <li><a href="#hardware">Hardware</a></li>
-            <li><a href="#design">UI/UX Design</a></li>
-            <li><a href="#graphics">Graphic Design</a></li>
-        </ul>
-    </nav>
+  <ul>
+    <li><a href="#all-projects" data-filter="all" class="active">All</a></li>
+    <li><a href="#all-projects" data-filter="software">Software</a></li>
+    <li><a href="#all-projects" data-filter="hardware">Hardware</a></li>
+    <li><a href="#all-projects" data-filter="graphics">Graphic Design</a></li>
+  </ul>
+</nav>
 
     <!-- Software Projects Section -->
-    <section id="software" class="project-section">
-        <h2><i class="fas fa-code"></i> Software Projects</h2>
-        
-        <div class="projects-grid">
-            <div class="project-card">
+    <section id="all-projects" class="project-section">
+  <div class="projects-grid">
+<div class="project-card" data-category="software">
                 <div class="project-image">
                     <img src="https://raw.githubusercontent.com/mudabot/nvim/main/assets/dashboard.png" alt="Neovim Configuration" loading="lazy">
                 </div>
@@ -84,11 +85,11 @@
                     <h3>Neovim Configuration</h3>
                     <p>A personalized Neovim configuration built with Lua, custom plugins, LSP support, and streamlined terminal workflows.</p>
                     <div class="tech-stack">
-                        <span>Lua</span>
-                        <span>Neovim</span>
-                        <span>Linux</span>
-                        <span>Git</span>
-                    </div>
+  <span><i class="devicon-lua-plain colored" aria-hidden="true"></i> Lua</span>
+  <span><i class="devicon-neovim-plain colored" aria-hidden="true"></i> Neovim</span>
+  <span><i class="devicon-linux-plain colored" aria-hidden="true"></i> Linux</span>
+  <span><i class="devicon-git-plain colored" aria-hidden="true"></i> Git</span>
+</div>
                     <div class="project-links">
                         <a href="https://github.com/mudabot/nvim" target="_blank" rel="noopener noreferrer">
                             <i class="fab fa-github"></i> View on GitHub
@@ -96,331 +97,127 @@
                     </div>
                 </div>
             </div>
-            <!-- Example Software Project Card -->
-            <div class="project-card">
-                <div class="project-image">
-                    <img width="1366" height="768" src="../assets/projects/portwebhome.webp" alt="Portfolio Website" fetchpriority="high" decoding="async">
-                </div>
-                <div class="project-content">
-                    <h3>Portfolio Website</h3>
-                    <p> A modern portfolio website showcasing my projects and skills. Features responsive design, theme switching, and interactive elements with a clean, minimalist approach.</p>
-                    <div class="tech-stack">
-                        <span>HTML</span>
-                        <span>CSS</span>
-                        <span>JavaScript</span>
-                    </div>
-                    
-                    <div class="project-links">
-                        <a href="https://github.com/mudabot/Portfolio-Website.git" target="_blank" rel="noopener noreferrer">
-                            <i class="fab fa-github"></i> View on GitHub
-                        </a>
-                    </div>
-                </div>
-            </div>
-            <div class="project-card" data-placeholder>
-                <div class="project-image">
-                    <img width="1920" height="1280" src="../assets/images/intro.webp" alt="Portfolio Website" loading="lazy" decoding="async">
-                </div>
-                <div class="project-content">
-                    <h3>Project Name</h3>
-                    <p>Brief project description explaining the key features and technologies used.</p>
-                    <div class="tech-stack">
-                        <span>React</span>
-                        <span>Node.js</span>
-                        <span>MongoDB</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="#" class="github-link"><i class="fab fa-github"></i> View Code</a>
-                        <a href="#" class="demo-link"><i class="fas fa-external-link-alt"></i> Live Demo</a>
-                    </div>
-                </div>
-            </div>
-            <div class="project-card" data-placeholder>
-                <div class="project-image">
-                    <img width="1920" height="1280" src="../assets/images/intro.webp" alt="Portfolio Website" loading="lazy" decoding="async">
-                </div>
-                <div class="project-content">
-                    <h3>Project Name</h3>
-                    <p>Brief project description explaining the key features and technologies used.</p>
-                    <div class="tech-stack">
-                        <span>React</span>
-                        <span>Node.js</span>
-                        <span>MongoDB</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="#" class="github-link"><i class="fab fa-github"></i> View Code</a>
-                        <a href="#" class="demo-link"><i class="fas fa-external-link-alt"></i> Live Demo</a>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Add more software project cards -->
-        
-            
-            <div class="project-card">
-                <div class="project-image">
-                    <img src="https://opengraph.githubassets.com/1/mudabot/portfolio-api" alt="Portfolio API" loading="lazy">
-                </div>
-                <div class="project-content">
-                    <h3>Portfolio API</h3>
-                    <p>FastAPI backend powering contact form email forwarding via Gmail SMTP, Google Drive gallery syncing, and automated GitHub project listings.</p>
-                    <div class="tech-stack">
-                        <span>Python</span>
-                        <span>FastAPI</span>
-                        <span>SQLite</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/mudabot/portfolio-api" target="_blank" rel="noopener noreferrer">
-                            <i class="fab fa-github"></i> View on GitHub
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-<!-- PLATFORM-LINK:software:START -->
-        <div class="platform-more">
-            <a class="platform-btn platform-btn--wide" href="https://github.com/mudabot" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> See more software work on GitHub</a>
-        </div>
-        <!-- PLATFORM-LINK:software:END -->
-    </section>
 
-    <!-- Hardware Projects Section -->
-    <section id="hardware" class="project-section">
-        <h2><i class="fas fa-microchip"></i> Hardware Projects</h2>
-        <p class="section-empty">New projects coming soon.</p>
-        <div class="projects-grid">
-            <!-- Example Hardware Project Card -->
-            <div class="project-card" data-placeholder>
-                <!-- TODO: add a real video, then restore this block:
-                <div class="project-media">
-                    <video controls>
-                        <source src="path-to-video.mp4" type="video/mp4">
-                        Your browser does not support the video tag.
-                    </video>
-                </div>
-                -->
-                <div class="project-content">
-                    <h3>Hardware Project Name</h3>
-                    <p>Description of the hardware project including components and functionality.</p>
-                    <div class="tech-stack">
-                        <span>Arduino</span>
-                        <span>PCB Design</span>
-                        <span>3D Printing</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="#" class="documentation-link"><i class="fas fa-file-alt"></i> Documentation</a>
-                        <a href="#" class="gallery-link"><i class="fas fa-images"></i> Gallery</a>
-                    </div>
-                </div>
-            </div>
-            <div class="project-card" data-placeholder>
-                <!-- TODO: add a real video, then restore this block:
-                <div class="project-media">
-                    <video controls>
-                        <source src="path-to-video.mp4" type="video/mp4">
-                        Your browser does not support the video tag.
-                    </video>
-                </div>
-                -->
-                <div class="project-content">
-                    <h3>Hardware Project Name</h3>
-                    <p>Description of the hardware project including components and functionality.</p>
-                    <div class="tech-stack">
-                        <span>Arduino</span>
-                        <span>PCB Design</span>
-                        <span>3D Printing</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="#" class="documentation-link"><i class="fas fa-file-alt"></i> Documentation</a>
-                        <a href="#" class="gallery-link"><i class="fas fa-images"></i> Gallery</a>
-                    </div>
-                </div>
-            </div>
-            <div class="project-card" data-placeholder>
-                <!-- TODO: add a real video, then restore this block:
-                <div class="project-media">
-                    <video controls>
-                        <source src="path-to-video.mp4" type="video/mp4">
-                        Your browser does not support the video tag.
-                    </video>
-                </div>
-                -->
-                <div class="project-content">
-                    <h3>Hardware Project Name</h3>
-                    <p>Description of the hardware project including components and functionality.</p>
-                    <div class="tech-stack">
-                        <span>Arduino</span>
-                        <span>PCB Design</span>
-                        <span>3D Printing</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="#" class="documentation-link"><i class="fas fa-file-alt"></i> Documentation</a>
-                        <a href="#" class="gallery-link"><i class="fas fa-images"></i> Gallery</a>
-                    </div>
-                </div>
-            </div>
-            <!-- Add more hardware project cards -->
-        </div>
-        <!-- PLATFORM-LINK:hardware:START -->
-        <div class="platform-more">
-            <a class="platform-btn platform-btn--wide" href="https://hackaday.io/mudabot" target="_blank" rel="noopener noreferrer"><i class="fas fa-microchip" aria-hidden="true"></i> See more hardware work on Hackaday</a>
-        </div>
-        <!-- PLATFORM-LINK:hardware:END -->
-    </section>
+<div class="project-card" data-category="software">
+  <div class="project-image">
+    <img src="../assets/projects/portwebhome.webp" alt="Full-Stack Portfolio Platform preview" loading="lazy">
+  </div>
+  <div class="project-content">
+    <h3>Portfolio Platform (Full-Stack)</h3>
+    <p>Personal portfolio website powered by a custom REST API for serving dynamic project entries, contact submissions, and updates.</p>
+    <div class="tech-stack">
+      <span><i class="devicon-html5-plain colored" aria-hidden="true"></i> HTML</span>
+      <span><i class="devicon-css3-plain colored" aria-hidden="true"></i> CSS</span>
+      <span><i class="devicon-javascript-plain colored" aria-hidden="true"></i> JavaScript</span>
+      <span><i class="devicon-python-plain colored" aria-hidden="true"></i> Python</span>
+      <span><i class="devicon-fastapi-plain colored" aria-hidden="true"></i> FastAPI</span>
+      <span><i class="devicon-sqlite-plain colored" aria-hidden="true"></i> SQLite</span>
+    </div>
+    <div class="project-links">
+      <a href="https://github.com/mudabot/Portfolio-Website" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-github" aria-hidden="true"></i> Frontend
+      </a>
+      <a href="https://github.com/mudabot/portfolio-api" target="_blank" rel="noopener noreferrer">
+        <i class="fas fa-server" aria-hidden="true"></i> Backend API
+      </a>
+    </div>
+  </div>
+</div>
 
-    <!-- UI/UX Design Projects -->
-    <section id="design" class="project-section">
-        <h2><i class="fas fa-paint-brush"></i> UI/UX Design</h2>
-        <p class="section-empty">New projects coming soon.</p>
-        <div class="design-grid">
-            <div class="design-card">
-                <div class="design-image">
-                    <img width="900" height="479" src="../assets/projects/locus/cover.webp" alt="Locus dashboard: a floor plan of a room with tracked chairs, camera coverage and a missing chair" loading="lazy" decoding="async">
-                </div>
-                <div class="design-content">
-                    <h3>Locus: Indoor Asset Tracking Dashboard</h3>
-                    <p>Five-screen dashboard design for my indoor asset detection and tracking project: live floor plan, camera views, alerts and camera calibration.</p>
-                    <div class="tools-used">
-                        <span>UI Design</span>
-                        <span>Dashboard</span>
-                        <span>Computer Vision</span>
-                    </div>
-                    <div class="case-study-link">
-                        <a href="locus-design.html"><i class="fas fa-folder"></i> Case Study</a>
-                        <a href="https://github.com/mudabot/indoor-asset-tracking-yolo" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
-                    </div>
-                </div>
-            </div>
-            <!-- Example Design Project -->
-            <div class="design-card" data-placeholder>
-                <div class="design-image">
-                    <img src="../assets/images/background.avif" alt="Design Project Name" loading="lazy" decoding="async">
-                </div>
-                <div class="design-content">
-                    <h3>Design Project Name</h3>
-                    <p>Brief description of the design project and its goals.</p>
-                    <div class="tools-used">
-                        <span>Figma</span>
-                        <span>Adobe XD</span>
-                    </div>
-                    <div class="case-study-link">
-                        <a href="#" ><i class="fas fa-folder"></i> Case Study</a>
-                        <a href="#" ><i class="fas fa-file"></i>View File</a>
-                    </div>
-                </div>
-            </div>
-            <div class="design-card" data-placeholder>
-                <div class="design-image">
-                    <img src="../assets/images/background.avif" alt="Design Project Name" loading="lazy" decoding="async">
-                </div>
-                <div class="design-content">
-                    <h3>Design Project Name</h3>
-                    <p>Brief description of the design project and its goals.</p>
-                    <div class="tools-used">
-                        <span>Figma</span>
-                        <span>Adobe XD</span>
-                    </div>
-                    <div class="case-study-link">
-                        <a href="#" ><i class="fas fa-folder"></i> Case Study</a>
-                        <a href="#" ><i class="fas fa-file"></i>View File</a>
-                    </div>
-                </div>
-            </div>
-            <div class="design-card" data-placeholder>
-                <div class="design-image">
-                    <img src="../assets/images/background.avif" alt="Design Project Name" loading="lazy" decoding="async">
-                </div>
-                <div class="design-content">
-                    <h3>Design Project Name</h3>
-                    <p>Brief description of the design project and its goals.</p>
-                    <div class="tools-used">
-                        <span>Figma</span>
-                        <span>Adobe XD</span>
-                    </div>
-                    <div class="case-study-link">
-                        <a href="#" ><i class="fas fa-folder"></i> Case Study</a>
-                        <a href="#" ><i class="fas fa-file"></i>View File</a>
-                    </div>
-                </div>
-            </div>
-                                 <!-- Add more design projects -->
-        </div>
-        <!-- PLATFORM-LINK:design:START -->
-        <div class="platform-more">
-            <a class="platform-btn platform-btn--wide" href="https://www.figma.com/files/team/1469191547798271372/user/1469191546198759003?fuid=1469191546198759003" target="_blank" rel="noopener noreferrer"><i class="fab fa-figma" aria-hidden="true"></i> See more ui/ux work on Figma</a>
-        </div>
-        <!-- PLATFORM-LINK:design:END -->
-    </section>
 
-    <!-- Graphic Design Projects -->
-    <section id="graphics" class="project-section">
-        <h2><i class="fas fa-palette"></i> Graphic Design</h2>
-        <p class="section-empty">New projects coming soon.</p>
-        <div class="graphics-grid">
-            <!-- Example Graphic Design Item -->
-            <div class="graphic-item" data-placeholder>
-                <img src="../assets/images/background.avif" alt="Graphic Design Work" loading="lazy" decoding="async">
-                <div class="graphic-overlay">
-                    <h3>Design Title</h3>
-                    <p>Brief description</p>
-                </div>
-            </div>
-            <div class="graphic-item" data-placeholder>
-                <img src="../assets/images/background.avif" alt="Graphic Design Work" loading="lazy" decoding="async">
-                <div class="graphic-overlay">
-                    <h3>Design Title</h3>
-                    <p>Brief description</p>
-                </div>
-            </div>
-            <div class="graphic-item" data-placeholder>
-                <img src="../assets/images/background.avif" alt="Graphic Design Work" loading="lazy" decoding="async">
-                <div class="graphic-overlay">
-                    <h3>Design Title</h3>
-                    <p>Brief description</p>
-                </div>
-            </div>
-            
-                     <!-- Add more graphic design items -->
-        </div>
-        <!-- PLATFORM-LINK:graphics:START -->
-        <div class="platform-more">
-            <a class="platform-btn platform-btn--wide" href="https://www.behance.net/mudasirayuba" target="_blank" rel="noopener noreferrer"><i class="fab fa-behance" aria-hidden="true"></i> See more graphic design work on Behance</a>
-        </div>
-        <!-- PLATFORM-LINK:graphics:END -->
-    </section>
 
-    <!-- Contact CTA Section -->
-    <section class="projects-cta">
-        <div class="cta-content">
-            <h2>Interested in collaborating?</h2>
-            <p>Let's discuss how we can work together</p>
-            <a href="contact.html" class="cta-button">
-                <i class="fas fa-envelope"></i> Get in Touch
-            </a>
-        </div>
-    </section>
+<div class="project-card" data-category="software">
+  <div class="project-image">
+    <img src="https://github.com/mudabot/indoor-asset-tracking-yolo/raw/main/ui/assets/vialis-logo-dark.svg" alt="VIALIS Indoor Asset Tracking logo" loading="lazy">
+  </div>
+  <div class="project-content">
+    <h3>VIALIS — Indoor Asset Tracking</h3>
+    <p>AI-powered indoor asset tracking with YOLO11, FastAPI, and a custom UI dashboard.</p>
+    <div class="tech-stack">
+      <span><i class="devicon-python-plain colored" aria-hidden="true"></i> Python</span>
+      <span><i class="fas fa-eye tool-cv" aria-hidden="true"></i> YOLO11 & ByteTrack</span>
+      <span><i class="devicon-fastapi-plain colored" aria-hidden="true"></i> FastAPI</span>
+      <span><i class="devicon-sqlite-plain colored" aria-hidden="true"></i> SQLite</span>
+      <span><i class="devicon-html5-plain colored" aria-hidden="true"></i> HTML</span>
+      <span><i class="devicon-css3-plain colored" aria-hidden="true"></i> CSS</span>
+      <span><i class="devicon-javascript-plain colored" aria-hidden="true"></i> JavaScript</span>
+      <span><i class="fas fa-palette tool-ui" aria-hidden="true"></i> UI/UX Design</span>
+    </div>
+    <div class="project-links">
+      <a href="https://github.com/mudabot/indoor-asset-tracking-yolo" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-github" aria-hidden="true"></i> View on GitHub
+      </a>
+    </div>
+  </div>
+</div>
+  <p class="section-empty" id="projects-empty" hidden>No projects in this category yet.</p>
+</section>
+
+<section class="call-to-action cta-match-exp">
+  <div class="cta-content">
+    <h2>Interested in collaborating?</h2>
+    <p>Let's discuss how we can work together</p>
+    <a href="contact.html#Contact-Options" class="primary-button"><svg class="cta-touch-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#f39c12" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg> Get in Touch</a>
+  </div>
+</section>
 
     </main>
 
     <footer>
-        <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
-            <i class="fas fa-sun sun-icon"></i>
-            <i class="fas fa-moon moon-icon"></i>
-        </button>
-
-        <div class="social-links">
-            <ul>
-                <li><a href="https://www.linkedin.com/in/mudasir-ayuba-0a2093274/" class="social-icon" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i></a></li>
-                <li><a href="https://github.com/mudabot" class="social-icon" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a></li>
-                <li><a href="https://x.com/mudda_15" class="social-icon" aria-label="X" target="_blank" rel="noopener noreferrer"><i class="fab fa-x-twitter"></i></a></li>
-                <li data-placeholder><a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a></li>
-                <li data-placeholder><a href="#" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook"></i></a></li>
-            </ul>
-        </div>
-    </footer>
+<div class="footer-social-row">
+    <a href="https://www.linkedin.com/in/mudasir-ayuba-0a2093274/" class="footer-social-pill" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg><span>LinkedIn</span></a>
+    <a href="#" class="footer-social-pill" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a>
+    <a href="https://x.com/mudda_15" class="footer-social-pill" aria-label="Twitter" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>Twitter</span></a>
+    <a href="https://t.me/mudda15" class="footer-social-pill" aria-label="Telegram" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg><span>Telegram</span></a>
+    <a href="https://wa.me/233241891874" class="footer-social-pill" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.01c-.24.68-1.41 1.31-1.95 1.39-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.2-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36.19 0 .38 0 .55.01.18.01.42-.07.65.5.24.58.82 2 .89 2.14.07.15.12.32.02.51-.1.2-.14.32-.29.49-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.2.72-.84.91-1.13.2-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/></svg><span>WhatsApp</span></a>
+    <a href="mailto:sir.muda1505@gmail.com" class="footer-social-pill" aria-label="Gmail"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>Gmail</span></a>
+    <a href="https://github.com/mudabot" class="footer-social-pill" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.01 11.01 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span>GitHub</span></a>
+  </div>
+  <div class="footer-top-row"><a href="#top" class="footer-back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">Back to top <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></a>
+    </div>
+</footer>
 
 
     <script src="../assets/config.js"></script>
-    <script src="../assets/script.js"></script>
+    <script src="../assets/script.js?v=21"></script>
+  <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+            <i class="fas fa-sun sun-icon"></i>
+            <i class="fas fa-moon moon-icon"></i>
+        </button>
+<script>
+/* SINGLE_SECTION_FILTER */
+document.addEventListener("DOMContentLoaded", () => {
+  const dock = document.querySelector(".project-categories");
+  const cards = Array.from(document.querySelectorAll("#all-projects .project-card"));
+  const emptyMsg = document.getElementById("projects-empty");
+  if (!dock || !cards.length) return;
+
+  function applyFilter(raw) {
+    const target = (raw || "all").toLowerCase();
+    let visible = 0;
+    cards.forEach((card) => {
+      const cat = (card.dataset.category || "").toLowerCase();
+      const show = target === "all" || cat.split(/\s+/).includes(target);
+      card.hidden = !show;
+      card.style.display = show ? "" : "none";
+      if (show) visible++;
+    });
+    if (emptyMsg) emptyMsg.hidden = visible > 0;
+    dock.querySelectorAll("a[data-filter]").forEach((a) => {
+      a.classList.toggle("active", a.dataset.filter === target);
+    });
+  }
+
+  dock.addEventListener("click", (e) => {
+    const link = e.target.closest("a[data-filter]");
+    if (!link) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    applyFilter(link.dataset.filter);
+  }, true);
+
+  applyFilter("all");
+});
+</script>
 </body>
 </html>

@@ -23,21 +23,20 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Contact | Mudasir Ayuba">
     <meta name="twitter:description" content="Get in touch with Mudasir Ayuba about projects, roles and collaborations.">
-    <meta name="twitter:image" content="https://mudabot.github.io/Portfolio-Website/assets/images/social-card.png">
-    <link rel="stylesheet" href="../assets/css/indexstyle.css">
-    <link rel="stylesheet" href="../assets/css/projectstyle.css">
-    <link rel="stylesheet" href="../assets/css/servicesstyle.css">
-    <link rel="stylesheet" href="../assets/css/aboutstyle.css">
-    <link rel="stylesheet" href="../assets/css/contact.css">    
+    <meta name="twitter:image" content="https://mudabot.github.io/Portfolio-Website/assets/images/social-card.png">    
     <!-- SPEED:FONTS:START -->
     <link rel="preload" href="../assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../assets/fonts/poppins-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../assets/css/fonts.css">
     <!-- SPEED:FONTS:END -->
 <link rel="stylesheet" href="../assets/css/icons.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css?v=88">
 </head>
 <body>
+  <script id="theme-init">(function(){try{var t=localStorage.getItem("theme");if(t==="dark")document.body.classList.add("dark-theme");else if(t==="light")document.body.classList.remove("dark-theme");}catch(e){}})();</script>
     <a class="skip-link" href="#main">Skip to content</a>
     <header>
         <div class="logo"><a href="../index.html" class="logo"><img width="526" height="270" src="../assets/images/muda-logo.svg" alt="MUDA's logo" class="logo"></a></div>
@@ -49,15 +48,18 @@
                 <li><a href="about.html" aria-label="About"><span><i class="fas fa-user-circle"></i></span><p>About</p></a></li>
             </ul>
         </nav>
-        <div class="contact-button">
+        <div class="header-actions">
+            <div class="contact-button">
             <a href="contact.html" class="active" aria-label="Contact"><span><i class="fas fa-phone"></i></span><p>Contact</p></a>
+        </div>
+            
         </div>
     </header>
 
     <main id="main" tabindex="-1">
     
     <div class="contact-container">
-        <h1>Contact <span class="highlight">Me</span></h1>
+        <h1>Leave a Message</h1>
         
         <!-- Contact Form -->
         <div class="contact-form">
@@ -103,49 +105,60 @@
         </div>
 
         <!-- Contact Options -->
-        <div id="Contact-Options" class="contact-options">
-            <div class="contact-option whatsapp">
-                <i class="fab fa-whatsapp"></i>
-                <a href="https://wa.me/233241891874" target="_blank" rel="noopener noreferrer">
-                    Chat on WhatsApp
-                </a>
-            </div>
-
-            <div class="contact-option telegram">
-                <i class="fab fa-telegram-plane"></i>
-                <a href="https://t.me/mudda15" target="_blank" rel="noopener noreferrer">
-                    Chat on Telegram
-                </a>
-            </div>
-
-            <div class="contact-option phone">
-                <i class="fas fa-phone"></i>
-                <a href="tel:+233241891874">
-                    Call me 
-                </a>
-            </div>
-        </div>
+        
     </div>
 
-    </main>
+    
+<div id="Contact-Options"></div>
+<section id="connect-with-me" class="connect-with-me">
+  <div class="connect-inner">
+    <h2>Connect With Me</h2>
+    <div class="connect-pills-grid">
+      <a class="connect-pill" href="https://www.linkedin.com/in/mudasir-ayuba-0a2093274/" target="_blank" rel="noopener noreferrer" style="--brand:#0a66c2">
+        <i class="fab fa-linkedin" aria-hidden="true"></i>
+        <span>LinkedIn</span>
+      </a>
+      <a class="connect-pill" href="https://github.com/mudabot/nvim" target="_blank" rel="noopener noreferrer" style="--brand:#181717">
+        <i class="fab fa-github" aria-hidden="true"></i>
+        <span>GitHub</span>
+      </a>
+      <a class="connect-pill" href="https://t.me/mudda15" target="_blank" rel="noopener noreferrer" style="--brand:#229ed9">
+        <i class="fab fa-telegram-plane" aria-hidden="true"></i>
+        <span>Telegram</span>
+      </a>
+      <a class="connect-pill" href="https://x.com/mudda_15" target="_blank" rel="noopener noreferrer" style="--brand:#0f172a">
+        <i class="fab fa-x-twitter" aria-hidden="true"></i>
+        <span>Twitter</span>
+      </a>
+      <a class="connect-pill" href="https://wa.me/233241891874" target="_blank" rel="noopener noreferrer" style="--brand:#25d366">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+        <span>WhatsApp</span>
+      </a>
+      <a class="connect-pill" href="tel:+233241891874" style="--brand:#16a34a">
+        <i class="fas fa-phone" aria-hidden="true"></i>
+        <span>+233241891874</span>
+      </a>
+    </div>
+    <div class="connect-email-row">
+      <a class="connect-pill connect-pill-email" href="mailto:sir.muda1505@gmail.com" style="--brand:#ea4335">
+        <i class="fas fa-envelope" aria-hidden="true"></i>
+        <span>sir.muda1505@gmail.com</span>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
 
     <footer>
-        <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+
+  <div class="footer-top-row"><a href="#top" class="footer-back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">Back to top <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></a>
+    </div>
+</footer>
+    <script src="../assets/config.js"></script>
+    <script src="../assets/script.js?v=20"></script>
+  <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
             <i class="fas fa-sun sun-icon"></i>
             <i class="fas fa-moon moon-icon"></i>
         </button>
-
-        <div class="social-links">
-            <ul>
-                <li><a href="https://www.linkedin.com/in/mudasir-ayuba-0a2093274/" class="social-icon" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i></a></li>
-                <li><a href="https://github.com/mudabot" class="social-icon" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a></li>
-                <li><a href="https://x.com/mudda_15" class="social-icon" aria-label="X" target="_blank" rel="noopener noreferrer"><i class="fab fa-x-twitter"></i></a></li>
-                <li data-placeholder><a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a></li>
-                <li data-placeholder><a href="#" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook"></i></a></li>
-            </ul>
-        </div>
-    </footer>
-    <script src="../assets/config.js"></script>
-    <script src="../assets/script.js"></script>
 </body>
 </html>
